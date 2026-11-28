@@ -11,7 +11,7 @@ search:
   <div class="airs-wrap--narrow">
     <p class="airs-eyebrow airs-eyebrow--accent airs-hero__eyebrow">A framework for running AI safely</p>
     <h1 class="airs-hero__title">Governance decides what AI <em class="is-muted">should</em> do. MASO verifies what your agents <em class="is-accent">actually</em> do.</h1>
-    <p class="airs-hero__lead"><strong>Multi-Agent Security Operations</strong> is the heart of AIRS: risk-proportionate runtime controls for systems where many AI agents collaborate, built on the same three layers proven on single systems.</p>
+    <p class="airs-hero__lead"><strong>Multi-Agent Security Operations</strong> is the heart of AIRS: risk-proportionate runtime controls for systems where many AI agents collaborate, built on three control patterns already used in production.</p>
     <div class="airs-btns">
       <a class="airs-btn airs-btn--primary" href="/maso/">Enter MASO &rarr;</a>
       <a class="airs-btn airs-btn--secondary" href="/maso/demo/">&#9654; Try the interactive demo</a>
