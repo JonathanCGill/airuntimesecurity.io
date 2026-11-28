@@ -247,7 +247,7 @@ def render_latest(items: list[NewsItem], count: int = 3) -> str:
         cards.append(
             f'<a class="airs-rd-news__item" href="/news/#{it.anchor}">'
             f'<span class="airs-rd-verdict airs-rd-verdict--{VERDICT_CLASS[it.vtype]}">'
-            f'{"MASO" if it.kind == "verdict" else "Coverage"}: {html.escape(it.label)}</span>'
+            f'{"MASO verdict" if it.kind == "verdict" else "Research"}: {html.escape(it.label)}</span>'
             f'<span class="airs-rd-news__date">{_fmt_date(it.date)}</span>'
             f'<span class="airs-rd-news__title">{html.escape(it.title)}</span>'
             f'<span class="airs-rd-news__bottom">{html.escape(it.bottom_line)}</span>'
@@ -260,13 +260,28 @@ def render_latest(items: list[NewsItem], count: int = 3) -> str:
     )
 
 
-def scoreline(items: list[NewsItem]) -> str:
+def _verdict_summary(items: list[NewsItem]) -> tuple[list[NewsItem], dict[str, int], list[NewsItem], str]:
+    """Incidents, their verdict counts, the excluded coverage items, and the date span of the incidents."""
     v = [i for i in items if i.kind == "verdict"]
+    c = [i for i in items if i.kind == "coverage"]
     counts = {k: sum(1 for i in v if i.vtype == k) for k in VERDICT_CLASS}
-    return (
-        f"Across the {len(v)} incidents on the news page: MASO would have prevented "
-        f"{counts['success']}, contained {counts['warning']}, and not prevented {counts['danger']}."
+    span = f"{_fmt_date(min(i.date for i in v))} to {_fmt_date(max(i.date for i in v))}" if v else ""
+    return v, counts, c, span
+
+
+def scoreline(items: list[NewsItem]) -> str:
+    v, n, c, span = _verdict_summary(items)
+    line = (
+        f"Retrospective assessment of the {len(v)} incidents on the news page ({span}): "
+        f"MASO implemented as specified would have prevented {n['success']}, "
+        f"contained {n['warning']}, and not prevented {n['danger']}."
     )
+    if c:
+        line += (
+            f" The {len(c)} research, guidance, and product items, including those rated "
+            "Partly covered, are not counted."
+        )
+    return line
 
 
 def render_scoreboard(items: list[NewsItem]) -> str:
@@ -305,13 +320,19 @@ SCOPE_SRC = "core/scope-and-responsibilities.md"
 
 
 def render_scoreline_md(items: list[NewsItem]) -> str:
-    v = [i for i in items if i.kind == "verdict"]
-    n = {k: sum(1 for i in v if i.vtype == k) for k in VERDICT_CLASS}
-    return (
-        f"Of the **{len(v)} incidents** on this page, MASO implemented as specified would have "
+    v, n, c, span = _verdict_summary(items)
+    out = (
+        f"Of the **{len(v)} incidents** on this page ({span}), MASO implemented as specified would have "
         f"**prevented {n['success']}** and **contained {n['warning']}**. "
-        f"It would **not have prevented {n['danger']}**."
+        f"It would **not have prevented {n['danger']}**. These are retrospective assessments made "
+        "from public reporting, not results from a deployment."
     )
+    if c:
+        out += (
+            f" The {len(c)} research, guidance, and product items carry a coverage rating "
+            "(Covered, Partly covered, Not covered) and are not part of this count."
+        )
+    return out
 
 
 def render_top_controls(items: list[NewsItem], limit: int = 6) -> str:
