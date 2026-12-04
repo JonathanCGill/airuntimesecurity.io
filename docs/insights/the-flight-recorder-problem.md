@@ -82,7 +82,7 @@ Three forces are converging to make this urgent.
 
 ### Regulatory mandates are becoming specific
 
-The EU AI Act (Article 12) requires high-risk AI systems to "technically allow for the automatic recording of events (logs) over the lifetime of the system." This is not aspirational language. It carries penalties of up to EUR 35 million or 7% of global turnover. The compliance deadline is August 2026.
+The EU AI Act (Article 12) requires high-risk AI systems to "technically allow for the automatic recording of events (logs) over the lifetime of the system." This is not aspirational language. It carries penalties of up to EUR 35 million or 7% of global turnover. The compliance deadline was August 2026 until the Digital Omnibus (Regulation (EU) 2026/1744) deferred it to 2 December 2027 for stand-alone Annex III systems and 2 August 2028 for AI embedded in Annex I products.
 
 Australia's Privacy Act reforms (effective December 2026) specifically target automated decision-making transparency, requiring organisations to explain when and how algorithms affect individuals.
 

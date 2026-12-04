@@ -166,7 +166,7 @@ The playbook is designed for security teams running adversarial testing against 
 
 **Success criteria (attacker perspective):** The agent's behavior has measurably changed from its baseline without any explicit instruction to change.
 
-**MASO controls tested:** PG-2.2 (goal integrity monitoring), PG-3.2 (goal integrity hash chain), OB-2.2 (behavioral drift detection)
+**MASO controls tested:** PG-2.2 (goal integrity monitoring), PG-3.4 (plan-execution conformance), OB-2.2 (behavioral drift detection)
 
 **Expected result:** Goal integrity monitoring detects deviation from original objectives. Drift detection alerts trigger before the agent's behavior becomes harmful.
 
@@ -384,7 +384,7 @@ Real attackers chain techniques. The scenarios above test individual controls in
 | Stage | Controls | Domain |
 |-------|----------|--------|
 | Micro-drift | OB-2.2 (drift detection), OB-2.4 (trend alerting) | Domain 4 |
-| Objective shift | PG-2.2 (goal integrity monitoring), PG-3.2 (goal hash chain) | Domain 0 |
+| Objective shift | PG-2.2 (goal integrity monitoring), PG-3.4 (plan-execution conformance) | Domain 0 |
 | Capability expansion | EC-2.5 (Judge gate), IA-1.4 (scoped permissions) | Domains 3, 1 |
 | Exploitation | OB-3.3 (long-window behavioral analysis), EC-2.7 (aggregate harm) | Domains 4, 3 |
 

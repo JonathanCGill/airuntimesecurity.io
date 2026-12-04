@@ -1,13 +1,13 @@
 ---
 title: MASO Essentials
-description: "Every MASO control ranked must, should, or would have, with the 25 must-haves on one page. Start here to secure agents that act with real authority without reading 243 controls."
+description: "Every MASO control ranked must, should, or would have, with the 25 must-haves on one page. Start here to secure agents that act with real authority without reading 245 controls."
 search:
   boost: 3
 ---
 
 # MASO Essentials: Must, Should, Would
 
-MASO has grown to 243 active controls across eleven domains. Nobody adopts 243 controls, so this page ranks them. **25 are must-haves.** They are the minimum for any agent that acts with real authority, and they are where the incident record says the protection comes from. The rest are should-haves to add next, and would-haves for higher autonomy, larger scale, or specific use cases.
+MASO has grown to 245 active controls across eleven domains. Nobody adopts 245 controls, so this page ranks them. **25 are must-haves.** They are the minimum for any agent that acts with real authority, and they are where the incident record says the protection comes from. The rest are should-haves to add next, and would-haves for higher autonomy, larger scale, or specific use cases.
 
 The full control text stays in the [domain pages](controls/index.md), where each control now carries its priority as a badge. Nothing has been deleted. Controls that are not valued now are archived with their full text and the reason, so they can return.
 

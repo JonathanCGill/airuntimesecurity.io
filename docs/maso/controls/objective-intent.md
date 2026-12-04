@@ -336,7 +336,7 @@ Objective Intent evaluation intensity scales with risk classification:
 | **PA-2.2** Judge calibration | Judge OISpecs make calibration criteria explicit and evaluable, not just accuracy targets |
 | **OB-2.2** Anomaly scoring | Intent alignment score becomes an additional signal in the anomaly scoring vector |
 | **OB-2.3** Drift detection | The behavioural baseline is the empirical counterpart to the OISpec's normative one. Declared intent says what an agent is for; the baseline says what it actually does. Intent without a baseline catches only the failures someone thought to specify; a baseline without intent flags the unusual and cannot say whether it was wrong. Both are inputs to the same escalation decision. See [Intent Versus Action](../../insights/intent-versus-action.md) |
-| **Agentic Task Mandate** (AT-1.4, AT-2.6, AT-2.7) | OISpec declares what the agent should achieve; the mandate governs the means it may use to get there, and the four-state deviation model is the comparison of the two made operational. Creative substitution, correct outcome by unauthorised means, is invisible to intent evaluation that stops at the outcome |
+| **Agentic Task Mandate** (AT-2.6, AT-2.7, with tool allow-lists in EC-1.2) | OISpec declares what the agent should achieve; the mandate governs the means it may use to get there, and the four-state deviation model is the comparison of the two made operational. Creative substitution, correct outcome by unauthorised means, is invisible to intent evaluation that stops at the outcome |
 | **Reviewing controls** (semantic firewall, independent verification, Model-as-Judge, human review) | OISpec's typed success/failure criteria let each criterion be routed to the reviewing control that can actually verify it, rather than sending every check to an LLM Judge. See [Matching Reviewing Controls to Intent Criteria](#matching-reviewing-controls-to-intent-criteria) |
 | **The Intent Layer** (post-execution evaluation) | OISpec provides the structured "Intent Specification" that the post-execution reviewing controls evaluate against, now extended to every agent and every judge |
 
@@ -346,7 +346,7 @@ Objective Intent evaluation intensity scales with risk classification:
 
 Specifying what an agent should do in sufficient detail for machine evaluation is non-trivial. Vague OISpecs ("produce good analysis") are unevaluable. Overly specific OISpecs ("respond with exactly these fields in this order") are brittle. The right level of specificity depends on the use case and risk tier.
 
-**Mitigation:** Start with HIGH/CRITICAL risk workflows. Use the cross-workflow learning feedback loop (OI-3.3) to improve OISpec templates over time. Accept that for LOW risk, minimal OISpecs are appropriate. [Judge Precedents](../../extensions/technical/judge-precedents.md) address this directly: worked examples of how criteria apply to specific cases make abstract OISpecs concrete and evaluable.
+**Mitigation:** Start with HIGH/CRITICAL risk workflows. Use the mandate review cycle (AT-2.2) to improve OISpec templates over time. Accept that for LOW risk, minimal OISpecs are appropriate. [Judge Precedents](../../extensions/technical/judge-precedents.md) address this directly: worked examples of how criteria apply to specific cases make abstract OISpecs concrete and evaluable.
 
 **2. An agent can satisfy the letter of its OISpec while violating the spirit.**
 

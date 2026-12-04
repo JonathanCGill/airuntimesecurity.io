@@ -501,8 +501,7 @@ controls:
     priority: archived
     reason: Depends on model providers supplying interpretability evidence or white-box access, which most deployers cannot obtain. Likely to return if regulation or procurement practice makes the evidence available.
   MC-1.3:
-    priority: archived
-    reason: Depends on model providers supplying interpretability evidence or white-box access, which most deployers cannot obtain. Likely to return if regulation or procurement practice makes the evidence available.
+    priority: would
   MC-1.4:
     priority: archived
     reason: Depends on model providers supplying interpretability evidence or white-box access, which most deployers cannot obtain. Likely to return if regulation or procurement practice makes the evidence available.
@@ -519,8 +518,7 @@ controls:
   MC-2.3:
     priority: would
   MC-2.4:
-    priority: archived
-    reason: A documentation step folded into MC-2.7, which already requires the residual risk to be declared and accepted.
+    priority: would
   MC-2.5:
     priority: would
   MC-2.6:

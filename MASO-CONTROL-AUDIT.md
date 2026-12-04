@@ -17,11 +17,11 @@ _Not part of the published site (lives outside `docs/`)._
 | Supply Chain | SC | 22 |
 | Objective Intent | OI | 15 |
 | Privileged Agent Governance | PA | 19 |
-| Model Cognition Assurance | MC | 9 |
+| Model Cognition Assurance | MC | 11 |
 | Agentic Task Mandate | AT | 27 |
-| **Core total (11 domains)** | | **243** |
+| **Core total (11 domains)** | | **245** |
 | Environment Containment (cross-cutting) | ENV | 24 |
-| **With ENV** | | **267** |
+| **With ENV** | | **269** |
 
 ## Summary
 
@@ -260,11 +260,13 @@ _Not part of the published site (lives outside `docs/`)._
 - [ ] **PA-3.6** Observer self-test
 - [ ] **PA-3.7** Cross-level evaluation
 
-## Model Cognition Assurance (MC) — 9
+## Model Cognition Assurance (MC) — 11
 
+- [ ] **MC-1.3** Interpretability access classification
 - [ ] **MC-1.5** CoT logging and review
 - [ ] **MC-1.6** Task completion verification
 - [ ] **MC-2.3** Adversarial CoT consistency testing
+- [ ] **MC-2.4** CoT sufficiency classification
 - [ ] **MC-2.5** Behavioural baseline for reward hacking
 - [ ] **MC-2.6** Reward hacking anomaly detection
 - [ ] **MC-2.7** Third-party activation-layer residual risk
@@ -335,8 +337,8 @@ Controls are numbered by tier: X-1.n = Tier 1 (Supervised), X-2.n = Tier 2 (Mana
 
 | Tier | Adds | Cumulative |
 |---|--:|--:|
-| Tier 1 (Supervised) | 64 | 64 |
-| Tier 2 (Managed) | 124 | 188 |
-| Tier 3 (Autonomous) | 55 | 243 |
+| Tier 1 (Supervised) | 65 | 65 |
+| Tier 2 (Managed) | 125 | 190 |
+| Tier 3 (Autonomous) | 55 | 245 |
 
-A Tier 1 deployment applies 64 controls, not 243. The full catalogue is the Tier-3 maximum.
+A Tier 1 deployment applies 65 controls, not 245. The full catalogue is the Tier-3 maximum.
