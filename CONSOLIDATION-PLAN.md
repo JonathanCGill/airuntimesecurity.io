@@ -50,6 +50,15 @@ What retiring it costs, and how to limit that:
 - **Inbound links and past citations.** The specification stays published as *MASO 1.0 (December 2026)*, frozen, with a banner saying so, a tagged release and a PDF. Links keep working.
 - **The news history.** Archived verdicts keep their MASO control links, which resolve to the frozen specification.
 
+## Terminology
+
+One rule, used on every kept page and in the news:
+
+- **Monitoring agent:** a model that reads logs and telemetry across agents and applications and **warns**. It does not block anything. This is the default use of AI in runtime security.
+- **Judge:** a model that **decides**: it gates, blocks or approves an action. Reserved for high-risk applications.
+
+The site currently uses "Model-as-Judge" on about 147 pages, mostly for what this rule calls monitoring. Kept pages are rewritten to the rule; frozen and archived pages keep their wording.
+
 ## Target structure
 
 Seven sections, about 75 pages in the navigation, down from about 320 across both sites.
@@ -72,13 +81,13 @@ One page, about 2,000 words: the core principles of AI security, with runtime as
 | 1 | Decide whether AI is the right tool before securing it | `should-you-use-ai`, `strategy/use-case-filter` |
 | 2 | Know what you deploy: the model, the data, the tools, and where each came from | SbD model selection and provenance pages, `insights/you-dont-know-what-youre-deploying` |
 | 3 | Prevention will fail, so record what every agent and application does, and manage the risk while the system runs | `what-is-ai-runtime-security`, `insights/why-ai-security-is-a-runtime-problem`, `insights/why-guardrails-arent-enough`, `insights/the-flight-recorder-problem`, `extensions/technical/runtime-telemetry-reference` |
-| 4 | Layer the controls: prevent, detect, decide, contain | `architecture`, `aso/index`, `core/controls` |
+| 4 | Layer the controls: prevent, monitor, decide, contain. Guardrails prevent, monitoring agents warn, the owner (or, at high risk, a judge) decides, the breaker contains | `architecture`, `aso/index`, `core/controls` |
 | 5 | Contain with infrastructure, not instructions, and prove what you can before the action | `insights/why-containment-beats-evaluation`, `insights/infrastructure-beats-instructions`, SbD `core/injection-resistant-design`, `maso/controls/formal-action-verification` |
 | 6 | Every agent has its own identity, and authority does not pass down a chain | `insights/when-agents-talk-to-agents`, `insights/the-orchestrator-problem`, `core/iam-governance` |
 | 7 | Define what the system is for, and let that purpose set its limits. Enforce the purpose structurally first (access, tools, skills, data). Watch behaviour against the purpose through the logs (principle 8), and add model-based monitoring where its inferences add value enough to justify the cost | `insights/containment-through-intent`, `insights/intent-versus-action`, `maso/controls/agentic-task-mandate` |
-| 8 | AI reads the logs; a rule or a person decides. The value of AI in security is reading logs quickly across agents and applications and pointing out the anomalies that need attention. It costs money and time and fails in its own ways, so it informs the decision; a rule or a person makes it, and a person is accountable | `insights/judge-detects-not-decides` (revised), `insights/humans-remain-accountable`, `extensions/technical/behavioral-anomaly-detection`, `extensions/technical/log-analysis-pipeline` |
+| 8 | Monitoring agents warn; judges decide, and only where the risk earns it. Like reading the cockpit voice recorder and the flight data recorder live, a monitoring agent reads the logs across agents and applications and asks whether what the system was told and meant to do matches what it actually did. It warns, giving the application owner the discretion and the reasons to make a choice. A judge, a model that gates or blocks an action, is reserved for high-risk applications, because it costs more, adds delay and makes the call itself. A person remains accountable either way | `maso/controls/comoverlay` (expected vs real), `insights/judge-detects-not-decides` (rewritten), `insights/the-flight-recorder-problem`, `insights/humans-remain-accountable`, `extensions/technical/behavioral-anomaly-detection` |
 | 9 | Know who can stop it, and what happens when they do | `pace-resilience`, PACE sections |
-| 10 | Scale the controls to consequence and autonomy | `insights/risk-tier-is-use-case`, `core/risk-tiers`, MASO tiers |
+| 10 | Scale the controls to consequence and autonomy. Monitoring suits most systems; judges, human approval and proof before action are added as the consequence rises | `insights/risk-tier-is-use-case`, `core/risk-tiers`, MASO tiers |
 
 The supporting essays linked from the page stay in Analysis or the frozen reference; the page itself does not depend on them.
 
@@ -115,7 +124,7 @@ The section an architect would use in their own work. Sources: SbD `getting-star
 
 ### 5. Operate (about 10 pages)
 
-From `extensions/technical`: model-as-judge implementation, distill judge SLM, runtime telemetry reference, SOC integration, behavioural anomaly detection, NHI lifecycle, cost and latency. Plus `extensions/templates/ai-incident-playbook` and `maso/red-team/red-team-playbook` (rewritten against the principles). The SDK stays as one entry (`sdk/*`), because it is working code.
+**Monitoring agents: expected vs real**, rewritten from `maso/controls/comoverlay` as the practical page for principle 8. From `extensions/technical`: behavioural anomaly detection, log analysis pipeline, model-as-judge implementation (for high-risk use), distill judge SLM, runtime telemetry reference, SOC integration, behavioural anomaly detection, NHI lifecycle, cost and latency. Plus `extensions/templates/ai-incident-playbook` and `maso/red-team/red-team-playbook` (rewritten against the principles). The SDK stays as one entry (`sdk/*`), because it is working code.
 
 ### 6. News and Analysis (the live section)
 
