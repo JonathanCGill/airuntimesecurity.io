@@ -52,7 +52,7 @@ For retiring it:
 
 What retiring it costs, and how to limit that:
 
-- **A named artefact helps standing.** People cite named things. The principles get a short, stable name and a numbered list that can be cited ("Principle 5").
+- **A named artefact helps standing.** People cite named things. The principles get a short, stable name and a numbered list that can be cited ("Principle 6").
 - **Inbound links and past citations.** The specification stays published as *MASO 1.0 (December 2026)*, frozen, with a banner saying so, a tagged release and a PDF. Links keep working.
 - **The news history.** Archived verdicts keep their MASO control links, which resolve to the frozen specification.
 
@@ -67,7 +67,7 @@ The site currently uses "Model-as-Judge" on about 147 pages, mostly for what thi
 
 ## Target structure
 
-Seven top-level sections, about 85 pages in the navigation, down from about 320 across both sites.
+Seven top-level sections, about 88 pages in the navigation, down from about 320 across both sites.
 
 | Navigation | Contents |
 |---|---|
@@ -89,22 +89,23 @@ Seven top-level sections, about 85 pages in the navigation, down from about 320 
 
 ### 2. Principles (1 page, new)
 
-One page, about 2,000 words: the core principles of AI security, with runtime as the emphasis. Each principle gets a number, one sentence, a short paragraph on why it holds, one line on how to check you meet it, its OWASP, NIST and ISO 42001 references, a link to the Secure page that puts it into practice, and a "Seen in the wild" count from the news. Numbered anchors (`#p5`) make each principle citable and give news verdicts a target. Written first, because it fixes the house position.
+One page, about 2,200 words, eleven principles: the core principles of AI security, with runtime as the emphasis. Each principle gets a number, one sentence, a short paragraph on why it holds, one line on how to check you meet it, its OWASP, NIST and ISO 42001 references, a link to the Secure page that puts it into practice, and a "Seen in the wild" count from the news. Numbered anchors (`#p5`) make each principle citable and give news verdicts a target. Written first, because it fixes the house position.
 
 | # | Principle | Drawn from |
 |---|---|---|
 | 1 | Decide whether AI is the right tool before securing it | `should-you-use-ai`, `strategy/use-case-filter` |
-| 2 | Know what you deploy: the model, the data, the tools, and where each came from | SbD model selection and provenance pages, `insights/you-dont-know-what-youre-deploying` |
-| 3 | Prevention will fail, so record what every agent and application does, and manage the risk while the system runs | `what-is-ai-runtime-security`, `insights/why-ai-security-is-a-runtime-problem`, `insights/why-guardrails-arent-enough`, `insights/the-flight-recorder-problem` |
-| 4 | Build on the traditional controls, then layer the AI-specific ones: prevent, monitor, decide, contain. Guardrails prevent, monitoring agents warn, the owner (or, at high risk, a judge) decides, the breaker contains | `architecture`, `core/controls`, `infrastructure/README` |
-| 5 | Contain with infrastructure, not instructions, and prove what you can before the action | `insights/why-containment-beats-evaluation`, `insights/infrastructure-beats-instructions`, SbD `core/injection-resistant-design`, `maso/controls/formal-action-verification` |
-| 6 | Every agent has its own identity, and authority does not pass down a chain | `insights/when-agents-talk-to-agents`, `insights/the-orchestrator-problem`, `core/iam-governance` |
-| 7 | Define what the system is for, and let that purpose set its limits. Enforce it structurally first (access, tools, skills, data); watch behaviour against it through the logs, and add model-based monitoring where its inferences justify the cost | `insights/containment-through-intent`, `insights/intent-versus-action`, `maso/controls/agentic-task-mandate` |
-| 8 | Monitoring agents warn; judges decide, and only where the risk earns it. Like reading the cockpit voice recorder and flight data recorder live, a monitoring agent reads the logs across agents and applications and asks whether what the system was told and meant to do matches what it did. It gives the application owner the discretion and the reasons to make a choice. A judge, which gates or blocks, is for high-risk applications. A person remains accountable either way | `maso/controls/comoverlay`, `insights/judge-detects-not-decides` (rewritten), `insights/humans-remain-accountable` |
-| 9 | Know who can stop it, and what happens when they do | `pace-resilience`, PACE sections |
-| 10 | Scale the controls to consequence and autonomy. Monitoring suits most systems; judges, human approval and proof before action are added as the consequence rises | `insights/risk-tier-is-use-case`, `core/risk-tiers` |
+| 2 | Know what you deploy: the model, the tools, the skills, and where each came from | SbD model selection and provenance pages, `insights/you-dont-know-what-youre-deploying` |
+| 3 | Know the data the AI can reach, and protect its integrity. AI surfaces data from sources nobody realised were exposed: overshared files, forgotten stores, permissions that were wrong but never mattered because nobody looked. It also learns from and retrieves data that can be poisoned, in training, fine-tuning, retrieval and memory. Find and classify the data before the AI reaches it, enforce the user's permissions at retrieval, treat retrieved content as untrusted, and watch what data leaves | `insights/rag-is-your-biggest-attack-surface`, `insights/the-memory-problem`, `extensions/technical/rag-security`, `infrastructure/controls/data-protection`, `maso/controls/data-protection`, SbD `building/mlops/data-governance` |
+| 4 | Prevention will fail, so record what every agent and application does, and manage the risk while the system runs | `what-is-ai-runtime-security`, `insights/why-ai-security-is-a-runtime-problem`, `insights/why-guardrails-arent-enough`, `insights/the-flight-recorder-problem` |
+| 5 | Build on the traditional controls, then layer the AI-specific ones: prevent, monitor, decide, contain. Guardrails prevent, monitoring agents warn, the owner (or, at high risk, a judge) decides, the breaker contains | `architecture`, `core/controls`, `infrastructure/README` |
+| 6 | Contain with infrastructure, not instructions, and prove what you can before the action | `insights/why-containment-beats-evaluation`, `insights/infrastructure-beats-instructions`, SbD `core/injection-resistant-design`, `maso/controls/formal-action-verification` |
+| 7 | Every agent has its own identity, and authority does not pass down a chain | `insights/when-agents-talk-to-agents`, `insights/the-orchestrator-problem`, `core/iam-governance` |
+| 8 | Define what the system is for, and let that purpose set its limits. Enforce it structurally first (access, tools, skills, data); watch behaviour against it through the logs, and add model-based monitoring where its inferences justify the cost | `insights/containment-through-intent`, `insights/intent-versus-action`, `maso/controls/agentic-task-mandate` |
+| 9 | Monitoring agents warn; judges decide, and only where the risk earns it. Like reading the cockpit voice recorder and flight data recorder live, a monitoring agent reads the logs across agents and applications and asks whether what the system was told and meant to do matches what it did. It gives the application owner the discretion and the reasons to make a choice. A judge, which gates or blocks, is for high-risk applications. A person remains accountable either way | `maso/controls/comoverlay`, `insights/judge-detects-not-decides` (rewritten), `insights/humans-remain-accountable` |
+| 10 | Know who can stop it, and what happens when they do | `pace-resilience`, PACE sections |
+| 11 | Scale the controls to consequence and autonomy. Monitoring suits most systems; judges, human approval and proof before action are added as the consequence rises | `insights/risk-tier-is-use-case`, `core/risk-tiers` |
 
-### 3. Secure (about 18 pages)
+### 3. Secure (about 21 pages)
 
 The core of the site. Every Prevent, Detect and Respond page follows the same four steps, so a reviewer can scan it fast:
 
@@ -115,7 +116,7 @@ The core of the site. Every Prevent, Detect and Respond page follows the same fo
 
 | Group | Page | Source |
 |---|---|---|
-| Foundations | Traditional controls AI depends on | New overview from `infrastructure/controls/*` (7 domains) and `infrastructure/handoff-matrix`: identity and access, secrets, network segmentation, data protection, logging, change and configuration management, vulnerability and supply chain, incident response. What each must already do before AI is added |
+| Foundations | Traditional controls AI depends on | New overview from `infrastructure/controls/*` (7 domains) and `infrastructure/handoff-matrix`: identity and access, secrets, network segmentation, data protection and classification, logging, change and configuration management, vulnerability and supply chain, incident response. What each must already do before AI is added |
 | Foundations | Infrastructure control catalogue | `infrastructure/reference`, catalogue, policy as code, platform patterns (AWS, Microsoft, Databricks). Kept as reference, not frozen: it is the detailed answer to "which traditional controls" |
 | Prevent | Guardrails: what they catch and what they miss | SbD `how-to/selecting-guardrails`, SbD `building/secure-design-guardrails`, `insights/practical-guardrails`, `core/controls/semantic-firewall` |
 | Prevent | Limiting what an agent can do: access, tools, skills, data | `constraining-agents`, `infrastructure/agentic/tool-access-controls`, `infrastructure/agentic/sandbox-patterns` |
@@ -123,8 +124,11 @@ The core of the site. Every Prevent, Detect and Respond page follows the same fo
 | Prevent | Designing against prompt injection | SbD `core/injection-resistant-design` |
 | Prevent | Proving actions before they run | `maso/controls/formal-action-verification`, condensed |
 | Prevent | Knowing what you deploy: models, tools, skills, MCP servers | `infrastructure/agentic/supply-chain`, SbD model provenance pages, `insights/the-mcp-problem` |
+| Prevent | Data the AI can reach: discovery, classification and permission-aware retrieval | New. AI surfaces overshared and forgotten data; find it and fix permissions before connecting the AI, and enforce the user's own permissions at retrieval. Draws on `infrastructure/controls/data-protection`, `maso/controls/data-protection`, `insights/rag-is-your-biggest-attack-surface` |
+| Prevent | Data integrity: poisoning in training, fine-tuning, retrieval and memory | `extensions/technical/rag-security`, `core/memory-and-context`, `insights/the-memory-problem`, SbD `building/mlops/data-governance`, `insights/when-learning-goes-wrong` |
 | Detect | Logging and expected telemetry | SbD `getting-started/expected-telemetry`, `extensions/technical/runtime-telemetry-reference` |
-| Detect | Monitoring agents: expected vs real | `maso/controls/comoverlay`, rewritten as the practical page for principle 8 |
+| Detect | Monitoring agents: expected vs real | `maso/controls/comoverlay`, rewritten as the practical page for principle 9 |
+| Detect | Watching what data leaves: outputs, tool calls and egress | New, short. DLP extended to model outputs, tool arguments and agent egress. Draws on `infrastructure/controls/data-protection`, `infrastructure/controls/network-and-segmentation` |
 | Detect | Anomaly detection and the SOC | `extensions/technical/behavioral-anomaly-detection`, `soc-integration`, `log-analysis-pipeline` |
 | Detect | Judges, for high-risk applications | `extensions/technical/model-as-judge-implementation`, `distill-judge-slm`, `core/judge-assurance`, `core/when-the-judge-can-be-fooled`, condensed |
 | Detect | Cost and latency of AI monitoring | `extensions/technical/cost-and-latency` |
@@ -154,7 +158,7 @@ Using AI tooling to make the reviewer faster without making the call for them. S
 
 | Page | Content |
 |---|---|
-| Using AI in security review | What AI tooling is good at (reading a lot fast, finding what to look at) and what it is not. The same rule as principle 8: it warns and drafts, a person decides and signs |
+| Using AI in security review | What AI tooling is good at (reading a lot fast, finding what to look at) and what it is not. The same rule as principle 9: it warns and drafts, a person decides and signs |
 | Threat modelling with AI | Feeding a design to a model, getting a structured threat model, checking it against a method, catching what it misses |
 | Design review with AI | Reviewing documents, diagrams and IaC against the principles and your organisation's standards. Deterministic checks first, AI for the rest |
 | Risk assessment with AI | Drafting assessments, testing assumptions, keeping the scoring with a person |
@@ -164,7 +168,7 @@ Using AI tooling to make the reviewer faster without making the call for them. S
 
 ### 6. News (the live section)
 
-- **News** keeps its current cadence. Verdict blocks change from "MASO verdict" with control IDs to **"Which principle would have stopped it"**, linking to the principle's anchor (for example `principles.md#p5`), naming the failure point, and giving the traditional control that should have been there, the AI-specific control that was missing, and the matching OWASP or regulatory reference.
+- **News** keeps its current cadence. Verdict blocks change from "MASO verdict" with control IDs to **"Which principle would have stopped it"**, linking to the principle's anchor (for example `principles.md#p6`), naming the failure point, and giving the traditional control that should have been there, the AI-specific control that was missing, and the matching OWASP or regulatory reference.
 - **Analysis:** `under-the-headlines` style pieces drawn from the news, plus about six kept essays: `where-the-attacks-landed`, `the-verification-gap`, `the-visibility-problem`, `the-evidence-gap`, `the-model-is-optional`, `walkthrough-chevrolet-1-dollar`.
 - The principles page shows a **"Seen in the wild"** count per principle, built from the news.
 
