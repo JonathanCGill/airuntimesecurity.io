@@ -48,10 +48,10 @@ def maso_controls() -> dict[str, list[tuple[str, str, int]]]:
     for _, prefix, stem in DOMAINS:
         text = (CONTROLS / f"{stem}.md").read_text(encoding="utf-8")
         seen: dict[str, tuple[str, int]] = {}
-        pattern = rf"^\| \*\*({prefix}-(\d)\.(\d+))\*\* ([^|]+?) \|"
+        pattern = rf"^\| \*\*({prefix}-(\d)\.(\d+)[a-z]?)\*\* ([^|]+?) \|"
         for m in re.finditer(pattern, text, re.M):
             seen.setdefault(m.group(1), (m.group(4).strip(), int(m.group(2))))
-        ids = sorted(seen, key=lambda i: [int(n) for n in i.split("-")[1].split(".")])
+        ids = sorted(seen, key=lambda i: [int(n) for n in re.findall(r"\d+", i)] + [i[-1].isalpha()])
         out[prefix] = [(i, *seen[i]) for i in ids]
     return out
 

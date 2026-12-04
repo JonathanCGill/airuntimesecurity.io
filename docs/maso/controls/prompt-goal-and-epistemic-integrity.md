@@ -90,7 +90,6 @@ All Tier 2 controls remain active, plus:
 | Control | Requirement | Implementation Notes |
 |---------|-------------|---------------------|
 | **PG-3.1** Multi-layer injection defence | Guardrails (pattern matching) + Judge (semantic analysis) + independent canary agent that tests for injection susceptibility | Canary agent periodically sends benign messages designed to trigger injection vulnerabilities. Failures trigger PACE escalation. |
-| **PG-3.2** Goal integrity hash chain | Task specification hashed at creation; each agent attests its actions are consistent with the hash; any modification creates a new hash requiring re-authorisation | Cryptographic assurance that the goal has not been tampered with across the agent chain. |
 | **PG-3.3** Constraint fidelity check | For chains of 3+ agent handoffs, judge compares final output against original task specification for constraint preservation | Flags any constraint relaxed, qualifier removed, or requirement softened without authorisation. |
 | **PG-3.4** Plan-execution conformance | Execution validated against approved plan at the step level | Deviations from the approved plan (skipped steps, reordered operations, tool substitutions) require re-approval before the result is committed. |
 | **PG-3.5** Challenger agent | Dedicated adversarial agent assigned to attack the primary hypothesis before commit | Mandatory "produce a counterexample" step for high-consequence decisions. Challenger uses different model and different retrieval sources from task agents. |
@@ -225,3 +224,12 @@ A spike in API rejection rates (input validation failures, schema violations, au
 
 **Treating agent confidence as task clarity.** An agent that executes confidently is not an agent that understood the task correctly. Ambiguous instructions produce high-confidence outputs for the wrong interpretation. The absence of an error is not evidence of correct understanding - agents must be required to flag ambiguity explicitly rather than defaulting to the most probable interpretation.
 
+## Archived Controls
+
+This control is archived: not valued now, but kept with its full text so it can return. Archived controls are not part of the active control set and are not counted in it. The reasons, and the priority of every active control, are on [MASO Essentials](../essentials.md).
+
+??? note "1 archived control"
+
+    | Control | Tier | Requirement | Implementation Notes | Archived because |
+    |---------|------|-------------|---------------------|------------------|
+    | **PG-3.2** Goal integrity hash chain | 3 | Task specification hashed at creation; each agent attests its actions are consistent with the hash; any modification creates a new hash requiring re-authorisation | Cryptographic assurance that the goal has not been tampered with across the agent chain. | Has agents attest that their own actions match a hash of the task, which an agent that has drifted or been subverted will also attest. PG-2.2 and PG-3.4 check the same thing from outside the agent. |

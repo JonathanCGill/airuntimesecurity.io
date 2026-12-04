@@ -72,7 +72,6 @@ All Tier 2 controls remain active, plus:
 | Control | Requirement | Implementation Notes |
 |---------|-------------|---------------------|
 | **IA-3.1** Sub-hour rotation (all) | No agent holds credentials longer than 60 minutes | High-privilege agents rotate every 15 minutes. |
-| **IA-3.2** Behavioral binding | NHI includes a behavioral profile; deviations flagged independently of drift detection | Second detection layer if behavior doesn't match identity profile. |
 | **IA-3.3** Delegation mandates | Signed mandates define scope, max permissions, time limit, and expected output for each delegation | Agent B cannot exceed the mandate scope. |
 | **IA-3.4** Automated credential revocation | Anomaly detection triggers credential revocation within 30 seconds | Faster than full PACE transition; immediate containment. |
 | **IA-3.5** Sender-constrained tokens | Access tokens issued to agents are bound to the agent's NHI key and restricted to a single audience, so a token copied out of an agent cannot be replayed from another host or against another service | Use mutual-TLS certificate-bound tokens ([RFC 8705](https://www.rfc-editor.org/rfc/rfc8705)) or DPoP ([RFC 9449](https://www.rfc-editor.org/rfc/rfc9449)) with an `aud` claim per tool. Bearer tokens remain usable by whoever holds them; bound tokens are not. |
@@ -217,6 +216,16 @@ Add a resource policy on the secret that denies every principal except this role
 **Forwarding the agent's token to the application.** It looks like single sign-on and it is token passthrough: the downstream API cannot tell the MCP server from the agent, and a token stolen from one service works at the other. Use the server's own credential or exchange the token for one issued to the downstream audience (IA-2.11).
 
 **Removing a leaked secret instead of rotating it.** Deleting a key from a prompt, a skill, or a repository does not un-leak it. Logs, caches, model provider retention, and every copy of a distributed skill package may still hold it. Once a secret has been anywhere outside the managed store, revoke and reissue it.
+
+## Archived Controls
+
+This control is archived: not valued now, but kept with its full text so it can return. Archived controls are not part of the active control set and are not counted in it. The reasons, and the priority of every active control, are on [MASO Essentials](../essentials.md).
+
+??? note "1 archived control"
+
+    | Control | Tier | Requirement | Implementation Notes | Archived because |
+    |---------|------|-------------|---------------------|------------------|
+    | **IA-3.2** Behavioral binding | 3 | NHI includes a behavioral profile; deviations flagged independently of drift detection | Second detection layer if behavior doesn't match identity profile. | Overlaps OB-2.2 anomaly scoring and AT-3.1 drift detection without a mechanism of its own. Identity is not where behaviour is measured. |
 
 !!! info "References"
     - [RFC 8705: OAuth 2.0 Mutual-TLS Client Authentication and Certificate-Bound Access Tokens](https://www.rfc-editor.org/rfc/rfc8705)

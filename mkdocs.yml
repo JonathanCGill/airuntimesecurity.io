@@ -40,6 +40,7 @@ theme:
 
 hooks:
   - hooks/news.py
+  - hooks/maso_priorities.py
 
 plugins:
   - search
@@ -133,6 +134,7 @@ nav:
       - Distributed Security Architecture: maso/distributed-architecture.md
     - Implement:
       - maso/implement/index.md
+      - "Essentials: Must, Should, Would": maso/essentials.md
       - Objective Intent: maso/controls/objective-intent.md
       - Control Domains:
         - maso/controls/index.md

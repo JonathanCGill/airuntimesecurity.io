@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **Controls ranked must, should, would; 21 archived.** Every MASO control now has one priority in `maso/controls/priorities.yaml`, and the domain pages show it as a badge. The new **MASO Essentials** page (`maso/essentials.md`) puts the 25 must-haves on one page, grouped by what they do, with the 70 should-haves by domain and the 148 would-haves behind collapsible lists. The lists are generated at build time by `hooks/maso_priorities.py`, which also warns when a control has no priority or an archived control is still in an active table. Twenty-one controls were archived, not deleted: eleven Model Cognition Assurance controls that depend on interpretability evidence providers do not supply to deployers, five that duplicate another control (AT-1.4, AT-2.14, AT-2.15, OB-2.5a, MC-2.4), and five Tier 3 controls that overlap others or are not yet operable (IA-3.2, PG-3.2, OI-3.2, OI-3.3, OI-3.4). Each keeps its full text in an Archived Controls section at the foot of its domain page. MASO now has 243 active controls (Tier 1: 64).
+
+### Fixed
+- **Lettered control IDs counted.** `readme_facts.py` now counts controls such as EC-2.7a, which it previously skipped.
+
 ### Fixed
 - **Advisory-only monitor carried through.** The red team playbook (RT-12) and the Observability domain intro still said the independent observability agent could trigger Emergency shutdown. Both now match the Comoverlay response rule: the monitor is advisory only, an unanswered escalation moves the workflow to its safe state (EC-2.22), and only a person can stop an agent. The committed `Downloads/MASO-Framework.pdf` was a March 2026 build that still had the old OB-T3.4 five-minute shutdown test; it is regenerated from source.
 - **Homepage claims.** The hero now says MASO is built on three control patterns already used in production, matching the validation status on `maturity.md`, rather than "proven on single systems". The news scoreline on the home and news pages now says it is a retrospective assessment, gives the date span of the incidents counted, and states that research and guidance items (including those rated Partly covered) are not in the count. Homepage cards label those items "Research" rather than "Coverage".

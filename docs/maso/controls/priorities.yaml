@@ -1,0 +1,613 @@
+# MASO control priorities: the single source for the MASO Essentials page and the
+# priority badges on each control domain page (hooks/maso_priorities.py).
+# Every control has one priority: must, should, would, or archived.
+# Archived controls keep their full text in an 'Archived controls' section at the
+# foot of their domain page. To bring one back, move its row back into its tier
+# table and change its priority here.
+version: 1
+reviewed: '2026-12-04'
+definitions:
+  must: Minimum for any agent that acts with real authority. Enforced outside the model, cheap relative to what it prevents, and either cited in incident verdicts or a prerequisite for controls that are.
+  should: Material risk reduction once agents are in production. Adopt as soon as the must-haves are in place.
+  would: Valuable at higher autonomy, larger scale, or in specific contexts such as regulated decisions or document extraction. Adopt when your risk tier or use case calls for it.
+  archived: 'Not valued now: depends on things deployers cannot get, duplicates another control, or is not yet operable. Kept, with its full text, at the foot of its domain page so it can return.'
+controls:
+  IA-1.1:
+    priority: must
+    group: Identity
+    why: Every action is attributable to one agent, so every other control has something to bind to.
+  IA-1.2:
+    priority: must
+    group: Identity
+    why: A shared credential makes one compromised agent every agent.
+  IA-1.3:
+    priority: should
+  IA-1.4:
+    priority: must
+    group: Identity
+    why: Least privilege sets the blast radius of every failure, whatever caused it. One of the two most-cited controls in the incident record.
+  IA-1.5:
+    priority: should
+  IA-1.6:
+    priority: should
+  IA-1.7:
+    priority: should
+  IA-2.1:
+    priority: should
+  IA-2.2:
+    priority: must
+    group: Identity
+    why: A stolen or leaked credential expires before it is reused. One of the two most-cited controls in the incident record.
+  IA-2.3:
+    priority: would
+  IA-2.4:
+    priority: must
+    group: Identity
+    why: Authority cannot leak down a delegation chain, which is the multi-agent version of privilege escalation.
+  IA-2.5:
+    priority: should
+  IA-2.6:
+    priority: must
+    group: Identity
+    why: A secret the model never sees cannot be talked out of it.
+  IA-2.7:
+    priority: must
+    group: Identity
+    why: Gateways and orchestrators hold no standing keys, so compromising the hub does not hand over every provider credential.
+  IA-2.8:
+    priority: should
+  IA-2.9:
+    priority: would
+  IA-2.10:
+    priority: should
+  IA-2.11:
+    priority: should
+  IA-3.1:
+    priority: would
+  IA-3.2:
+    priority: archived
+    reason: Overlaps OB-2.2 anomaly scoring and AT-3.1 drift detection without a mechanism of its own. Identity is not where behaviour is measured.
+  IA-3.3:
+    priority: would
+  IA-3.4:
+    priority: should
+  IA-3.5:
+    priority: would
+  IA-3.6:
+    priority: should
+  IA-3.7:
+    priority: would
+  DP-1.1:
+    priority: should
+  DP-1.2:
+    priority: should
+  DP-1.3:
+    priority: should
+  DP-1.4:
+    priority: would
+  DP-1.5:
+    priority: would
+  DP-1.6:
+    priority: would
+  DP-2.1:
+    priority: would
+  DP-2.2:
+    priority: would
+  DP-2.3:
+    priority: should
+  DP-2.4:
+    priority: should
+  DP-2.5:
+    priority: would
+  DP-3.1:
+    priority: would
+  DP-3.2:
+    priority: would
+  DP-3.3:
+    priority: would
+  DP-3.4:
+    priority: would
+  EI-1.1:
+    priority: would
+  EI-1.2:
+    priority: would
+  EI-1.3:
+    priority: would
+  EI-1.4:
+    priority: should
+  EI-1.5:
+    priority: would
+  EI-2.1:
+    priority: would
+  EI-2.2:
+    priority: would
+  EI-2.3:
+    priority: should
+  EI-2.4:
+    priority: would
+  EI-2.5:
+    priority: would
+  EI-2.6:
+    priority: would
+  EI-3.1:
+    priority: would
+  EI-3.2:
+    priority: would
+  EI-3.3:
+    priority: would
+  EI-3.4:
+    priority: would
+  EC-1.1:
+    priority: must
+    group: Action limits
+    why: Irreversible and state-changing actions wait for a person until the classification rules (EC-2.1) are trusted.
+  EC-1.2:
+    priority: must
+    group: Action limits
+    why: Tools not on the list do not exist for the agent.
+  EC-1.3:
+    priority: must
+    group: Action limits
+    why: Bounds runaway loops and agent-speed attacks with a single setting.
+  EC-1.4:
+    priority: should
+  EC-1.5:
+    priority: should
+  EC-1.5a:
+    priority: would
+  EC-1.6:
+    priority: must
+    group: Action limits
+    why: 'You cannot gate what you have not classified: irreversible actions are known before they run.'
+  EC-1.7:
+    priority: would
+  EC-1.8:
+    priority: should
+  EC-1.9:
+    priority: would
+  EC-1.10:
+    priority: should
+  EC-1.11:
+    priority: should
+  EC-2.1:
+    priority: must
+    group: Action limits
+    why: Turns approval from 'everything' or 'nothing' into auto-approve, escalate, or block by risk.
+  EC-2.2:
+    priority: must
+    group: Reach and containment
+    why: Code an agent runs, or a tool runs on its behalf, executes away from hosts and credentials.
+  EC-2.3:
+    priority: must
+    group: Action limits
+    why: Caps the damage per agent in records, money and calls, independently of why the agent misbehaved.
+  EC-2.4:
+    priority: must
+    group: Action limits
+    why: Repeated blocks pause the agent instead of letting it keep trying.
+  EC-2.5:
+    priority: should
+  EC-2.6:
+    priority: would
+  EC-2.7:
+    priority: should
+  EC-2.7a:
+    priority: should
+  EC-2.8:
+    priority: would
+  EC-2.9:
+    priority: should
+  EC-2.10:
+    priority: would
+  EC-2.11:
+    priority: would
+  EC-2.12:
+    priority: would
+  EC-2.13:
+    priority: should
+  EC-2.14:
+    priority: should
+  EC-2.15:
+    priority: would
+  EC-2.16:
+    priority: would
+  EC-2.17:
+    priority: would
+  EC-2.18:
+    priority: must
+    group: Reach and containment
+    why: The network an agent can actually reach is tested, not assumed. Behind every evaluation-escape incident on record.
+  EC-2.19:
+    priority: must
+    group: Reach and containment
+    why: The agent cannot edit the files that decide what it may run or who watches it.
+  EC-2.20:
+    priority: should
+  EC-2.21:
+    priority: should
+  EC-2.22:
+    priority: must
+    group: Reach and containment
+    why: When an alert goes unanswered, the workflow falls back to a designed, tested safe state rather than carrying on.
+  EC-2.23:
+    priority: would
+  EC-2.24:
+    priority: would
+  EC-2.25:
+    priority: would
+  EC-2.26:
+    priority: would
+  EC-2.27:
+    priority: would
+  EC-2.28:
+    priority: would
+  EC-3.1:
+    priority: should
+  EC-3.2:
+    priority: would
+  EC-3.3:
+    priority: would
+  EC-3.4:
+    priority: should
+  EC-3.5:
+    priority: would
+  EC-3.6:
+    priority: would
+  EC-3.7:
+    priority: would
+  EC-3.8:
+    priority: would
+  OB-1.1:
+    priority: must
+    group: Visibility and ownership
+    why: Every action, with agent, tool, parameters and result, is on record. Nothing else in the framework can be checked without it.
+  OB-1.2:
+    priority: should
+  OB-1.3:
+    priority: should
+  OB-1.4:
+    priority: would
+  OB-2.1:
+    priority: should
+  OB-2.2:
+    priority: should
+  OB-2.3:
+    priority: would
+  OB-2.4:
+    priority: must
+    group: Visibility and ownership
+    why: Agent events reach the people and playbooks that respond to incidents, not a dashboard nobody watches.
+  OB-2.5:
+    priority: should
+  OB-2.5a:
+    priority: archived
+    reason: Duplicates EC-1.9 (token budget monitoring). Kept there.
+  OB-2.6:
+    priority: should
+  OB-2.7:
+    priority: must
+    group: Visibility and ownership
+    why: Every workflow has a named human owner who answers for it.
+  OB-2.8:
+    priority: would
+  OB-2.9:
+    priority: would
+  OB-2.10:
+    priority: would
+  OB-2.11:
+    priority: should
+  OB-2.12:
+    priority: would
+  OB-2.13:
+    priority: would
+  OB-2.14:
+    priority: would
+  OB-3.1:
+    priority: would
+  OB-3.2:
+    priority: would
+  OB-3.3:
+    priority: should
+  OB-3.4:
+    priority: would
+  OB-3.5:
+    priority: would
+  OB-3.6:
+    priority: would
+  OB-3.7:
+    priority: would
+  PG-1.1:
+    priority: should
+  PG-1.2:
+    priority: should
+  PG-1.3:
+    priority: should
+  PG-1.4:
+    priority: must
+    group: Reach and containment
+    why: Content from tools, documents and other agents is data to process, never instructions to follow.
+  PG-1.5:
+    priority: would
+  PG-1.6:
+    priority: would
+  PG-2.1:
+    priority: should
+  PG-2.2:
+    priority: should
+  PG-2.3:
+    priority: would
+  PG-2.4:
+    priority: would
+  PG-2.5:
+    priority: would
+  PG-2.6:
+    priority: would
+  PG-2.7:
+    priority: would
+  PG-2.8:
+    priority: would
+  PG-2.9:
+    priority: would
+  PG-2.10:
+    priority: would
+  PG-2.11:
+    priority: would
+  PG-2.12:
+    priority: should
+  PG-3.1:
+    priority: would
+  PG-3.2:
+    priority: archived
+    reason: Has agents attest that their own actions match a hash of the task, which an agent that has drifted or been subverted will also attest. PG-2.2 and PG-3.4 check the same thing from outside the agent.
+  PG-3.3:
+    priority: would
+  PG-3.4:
+    priority: would
+  PG-3.5:
+    priority: would
+  PG-3.6:
+    priority: would
+  SC-1.1:
+    priority: must
+    group: Inventory
+    why: You cannot pin, patch or recall a model you have not listed.
+  SC-1.2:
+    priority: must
+    group: Inventory
+    why: Every tool and MCP server is listed with its version and scope, so 'which of ours are affected' has an answer on the day.
+  SC-1.3:
+    priority: should
+  SC-1.4:
+    priority: would
+  SC-1.5:
+    priority: should
+  SC-1.6:
+    priority: would
+  SC-2.1:
+    priority: should
+  SC-2.2:
+    priority: should
+  SC-2.3:
+    priority: must
+    group: Inventory
+    why: Agents connect only to MCP servers someone approved.
+  SC-2.4:
+    priority: should
+  SC-2.5:
+    priority: would
+  SC-2.6:
+    priority: should
+  SC-2.7:
+    priority: would
+  SC-2.8:
+    priority: should
+  SC-2.9:
+    priority: would
+  SC-2.10:
+    priority: should
+  SC-3.1:
+    priority: should
+  SC-3.2:
+    priority: would
+  SC-3.3:
+    priority: should
+  SC-3.4:
+    priority: would
+  SC-3.5:
+    priority: would
+  SC-3.6:
+    priority: would
+  OI-1.1:
+    priority: should
+  OI-1.2:
+    priority: would
+  OI-1.3:
+    priority: would
+  OI-1.4:
+    priority: would
+  OI-1.5:
+    priority: would
+  OI-2.1:
+    priority: would
+  OI-2.2:
+    priority: would
+  OI-2.3:
+    priority: would
+  OI-2.4:
+    priority: would
+  OI-2.5:
+    priority: would
+  OI-2.6:
+    priority: would
+  OI-2.7:
+    priority: would
+  OI-3.1:
+    priority: would
+  OI-3.2:
+    priority: archived
+    reason: Projecting whether a trajectory will satisfy intent at completion is a research problem, not an operable control today.
+  OI-3.3:
+    priority: archived
+    reason: A process for improving OISpec templates, not a runtime control. Belongs in the review cycle (AT-2.2).
+  OI-3.4:
+    priority: archived
+    reason: Depends on Judge rotation (PA-3.4), which is itself a would-have. Returns if rotation becomes common practice.
+  OI-3.5:
+    priority: would
+  OI-3.6:
+    priority: would
+  PA-1.1:
+    priority: should
+  PA-1.2:
+    priority: would
+  PA-1.3:
+    priority: should
+  PA-1.4:
+    priority: should
+  PA-2.1:
+    priority: would
+  PA-2.2:
+    priority: should
+  PA-2.3:
+    priority: should
+  PA-2.4:
+    priority: would
+  PA-2.5:
+    priority: would
+  PA-2.6:
+    priority: should
+  PA-2.7:
+    priority: would
+  PA-2.8:
+    priority: would
+  PA-3.1:
+    priority: would
+  PA-3.2:
+    priority: would
+  PA-3.3:
+    priority: would
+  PA-3.4:
+    priority: would
+  PA-3.5:
+    priority: would
+  PA-3.6:
+    priority: would
+  PA-3.7:
+    priority: would
+  MC-1.1:
+    priority: archived
+    reason: Depends on model providers supplying interpretability evidence or white-box access, which most deployers cannot obtain. Likely to return if regulation or procurement practice makes the evidence available.
+  MC-1.2:
+    priority: archived
+    reason: Depends on model providers supplying interpretability evidence or white-box access, which most deployers cannot obtain. Likely to return if regulation or procurement practice makes the evidence available.
+  MC-1.3:
+    priority: archived
+    reason: Depends on model providers supplying interpretability evidence or white-box access, which most deployers cannot obtain. Likely to return if regulation or procurement practice makes the evidence available.
+  MC-1.4:
+    priority: archived
+    reason: Depends on model providers supplying interpretability evidence or white-box access, which most deployers cannot obtain. Likely to return if regulation or procurement practice makes the evidence available.
+  MC-1.5:
+    priority: would
+  MC-1.6:
+    priority: should
+  MC-2.1:
+    priority: archived
+    reason: Depends on model providers supplying interpretability evidence or white-box access, which most deployers cannot obtain. Likely to return if regulation or procurement practice makes the evidence available.
+  MC-2.2:
+    priority: archived
+    reason: Depends on model providers supplying interpretability evidence or white-box access, which most deployers cannot obtain. Likely to return if regulation or procurement practice makes the evidence available.
+  MC-2.3:
+    priority: would
+  MC-2.4:
+    priority: archived
+    reason: A documentation step folded into MC-2.7, which already requires the residual risk to be declared and accepted.
+  MC-2.5:
+    priority: would
+  MC-2.6:
+    priority: would
+  MC-2.7:
+    priority: would
+  MC-2.8:
+    priority: archived
+    reason: Depends on model providers supplying interpretability evidence or white-box access, which most deployers cannot obtain. Likely to return if regulation or procurement practice makes the evidence available.
+  MC-2.9:
+    priority: would
+  MC-2.10:
+    priority: would
+  MC-3.1:
+    priority: archived
+    reason: Depends on model providers supplying interpretability evidence or white-box access, which most deployers cannot obtain. Likely to return if regulation or procurement practice makes the evidence available.
+  MC-3.2:
+    priority: archived
+    reason: Depends on model providers supplying interpretability evidence or white-box access, which most deployers cannot obtain. Likely to return if regulation or procurement practice makes the evidence available.
+  MC-3.3:
+    priority: would
+  MC-3.4:
+    priority: archived
+    reason: Quantifies a residual risk whose inputs mostly come from the archived interpretability controls. MC-2.7 keeps the risk declared and owned.
+  MC-3.5:
+    priority: archived
+    reason: Depends on model providers supplying interpretability evidence or white-box access, which most deployers cannot obtain. Likely to return if regulation or procurement practice makes the evidence available.
+  AT-1.1:
+    priority: would
+  AT-1.2:
+    priority: would
+  AT-1.3:
+    priority: would
+  AT-1.4:
+    priority: archived
+    reason: Duplicates EC-1.2 (tool allow-lists), which already requires structural blocking. Kept there.
+  AT-1.5:
+    priority: would
+  AT-1.6:
+    priority: should
+  AT-1.7:
+    priority: should
+  AT-1.8:
+    priority: would
+  AT-2.1:
+    priority: would
+  AT-2.2:
+    priority: would
+  AT-2.3:
+    priority: would
+  AT-2.4:
+    priority: would
+  AT-2.5:
+    priority: should
+  AT-2.6:
+    priority: would
+  AT-2.7:
+    priority: would
+  AT-2.8:
+    priority: would
+  AT-2.9:
+    priority: should
+  AT-2.10:
+    priority: would
+  AT-2.11:
+    priority: would
+  AT-2.12:
+    priority: would
+  AT-2.13:
+    priority: would
+  AT-2.14:
+    priority: archived
+    reason: Asks vendors for agentic behaviour disclosures they do not currently give. Returns alongside the interpretability controls if procurement leverage changes.
+  AT-2.15:
+    priority: archived
+    reason: Duplicates MC-2.7 (activation-layer residual risk). Kept there.
+  AT-2.16:
+    priority: would
+  AT-2.17:
+    priority: would
+  AT-2.18:
+    priority: should
+  AT-3.1:
+    priority: would
+  AT-3.2:
+    priority: would
+  AT-3.3:
+    priority: would
+  AT-3.4:
+    priority: would

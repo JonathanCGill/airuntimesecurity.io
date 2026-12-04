@@ -8,25 +8,25 @@ Trim entries that are sub-controls rather than top-level controls, then the head
 _Not part of the published site (lives outside `docs/`)._
 | Domain | Prefix | Count |
 |---|---|--:|
-| Identity & Access | IA | 25 |
+| Identity & Access | IA | 24 |
 | Data Protection | DP | 15 |
 | Extraction Integrity | EI | 15 |
-| Execution Control | EC | 47 |
+| Execution Control | EC | 49 |
 | Observability | OB | 25 |
-| Prompt, Goal & Epistemic Integrity | PG | 24 |
+| Prompt, Goal & Epistemic Integrity | PG | 23 |
 | Supply Chain | SC | 22 |
-| Objective Intent | OI | 18 |
+| Objective Intent | OI | 15 |
 | Privileged Agent Governance | PA | 19 |
-| Model Cognition Assurance | MC | 21 |
-| Agentic Task Mandate | AT | 30 |
-| **Core total (11 domains)** | | **261** |
+| Model Cognition Assurance | MC | 9 |
+| Agentic Task Mandate | AT | 27 |
+| **Core total (11 domains)** | | **243** |
 | Environment Containment (cross-cutting) | ENV | 24 |
-| **With ENV** | | **285** |
+| **With ENV** | | **267** |
 
 ## Summary
 
 
-## Identity & Access (IA) — 25
+## Identity & Access (IA) — 24
 
 - [ ] **IA-1.1** Agent identifier
 - [ ] **IA-1.2** No shared credentials
@@ -47,7 +47,6 @@ _Not part of the published site (lives outside `docs/`)._
 - [ ] **IA-2.10** MCP server credential custody
 - [ ] **IA-2.11** No MCP token passthrough
 - [ ] **IA-3.1** Sub-hour rotation (all)
-- [ ] **IA-3.2** Behavioral binding
 - [ ] **IA-3.3** Delegation mandates
 - [ ] **IA-3.4** Automated credential revocation
 - [ ] **IA-3.5** Sender-constrained tokens
@@ -90,13 +89,14 @@ _Not part of the published site (lives outside `docs/`)._
 - [ ] **EI-3.3** Field-level reconstructability
 - [ ] **EI-3.4** Synthetic document detection
 
-## Execution Control (EC) — 47
+## Execution Control (EC) — 49
 
 - [ ] **EC-1.1** Human approval gate
 - [ ] **EC-1.2** Tool allow-lists
 - [ ] **EC-1.3** Per-agent rate limits
 - [ ] **EC-1.4** Read auto-approval
 - [ ] **EC-1.5** Interaction timeout
+- [ ] **EC-1.5a** Agent spawn rate limit
 - [ ] **EC-1.6** Reversibility assessment
 - [ ] **EC-1.7** Agent health check
 - [ ] **EC-1.8** Output format verification
@@ -110,6 +110,7 @@ _Not part of the published site (lives outside `docs/`)._
 - [ ] **EC-2.5** Model-as-Judge gate
 - [ ] **EC-2.6** Decision commit protocol
 - [ ] **EC-2.7** Aggregate harm assessment
+- [ ] **EC-2.7a** Dry-run / simulation mode
 - [ ] **EC-2.8** Tool completion attestation
 - [ ] **EC-2.9** Latency SLOs and oversight SLA enforcement
 - [ ] **EC-2.10** Agent failover
@@ -168,7 +169,7 @@ _Not part of the published site (lives outside `docs/`)._
 - [ ] **OB-3.6** Continuous invariant checks
 - [ ] **OB-3.7** Control-chain detection
 
-## Prompt, Goal & Epistemic Integrity (PG) — 24
+## Prompt, Goal & Epistemic Integrity (PG) — 23
 
 - [ ] **PG-1.1** Input sanitisation per agent
 - [ ] **PG-1.2** System prompt isolation
@@ -189,7 +190,6 @@ _Not part of the published site (lives outside `docs/`)._
 - [ ] **PG-2.11** Assembled-context evaluation
 - [ ] **PG-2.12** Control-reasoning non-disclosure
 - [ ] **PG-3.1** Multi-layer injection defence
-- [ ] **PG-3.2** Goal integrity hash chain
 - [ ] **PG-3.3** Constraint fidelity check
 - [ ] **PG-3.4** Plan-execution conformance
 - [ ] **PG-3.5** Challenger agent
@@ -220,7 +220,7 @@ _Not part of the published site (lives outside `docs/`)._
 - [ ] **SC-3.5** CI/CD pipeline integrity
 - [ ] **SC-3.6** Behavioural skill evaluation
 
-## Objective Intent (OI) — 18
+## Objective Intent (OI) — 15
 
 - [ ] **OI-1.1** Agent OISpec declaration
 - [ ] **OI-1.2** Workflow OISpec declaration
@@ -235,9 +235,6 @@ _Not part of the published site (lives outside `docs/`)._
 - [ ] **OI-2.6** Intent alignment scoring
 - [ ] **OI-2.7** Combined action evaluation
 - [ ] **OI-3.1** Continuous intent compliance
-- [ ] **OI-3.2** Predictive intent analysis
-- [ ] **OI-3.3** Cross-workflow intent learning
-- [ ] **OI-3.4** Judge rotation with intent continuity
 - [ ] **OI-3.5** Adversarial intent testing
 - [ ] **OI-3.6** Intent decomposition validation
 
@@ -263,36 +260,23 @@ _Not part of the published site (lives outside `docs/`)._
 - [ ] **PA-3.6** Observer self-test
 - [ ] **PA-3.7** Cross-level evaluation
 
-## Model Cognition Assurance (MC) — 21
+## Model Cognition Assurance (MC) — 9
 
-- [ ] **MC-1.1** Interpretability attestation inventory
-- [ ] **MC-1.2** Internal behaviour disclosure log
-- [ ] **MC-1.3** Interpretability access classification
-- [ ] **MC-1.4** Emotion probe evidence request
 - [ ] **MC-1.5** CoT logging and review
 - [ ] **MC-1.6** Task completion verification
-- [ ] **MC-2.1** Interpretability evidence review
-- [ ] **MC-2.2** Alignment-relevant behaviour disclosure
 - [ ] **MC-2.3** Adversarial CoT consistency testing
-- [ ] **MC-2.4** CoT sufficiency classification
 - [ ] **MC-2.5** Behavioural baseline for reward hacking
 - [ ] **MC-2.6** Reward hacking anomaly detection
 - [ ] **MC-2.7** Third-party activation-layer residual risk
-- [ ] **MC-2.8** Vendor interpretability attestation
 - [ ] **MC-2.9** Material finding disclosure obligation
 - [ ] **MC-2.10** Alignment incident notification
-- [ ] **MC-3.1** Independent activation-layer validation
-- [ ] **MC-3.2** Activation-CoT correlation
 - [ ] **MC-3.3** Adversarial reward hacking red team
-- [ ] **MC-3.4** Residual risk quantification
-- [ ] **MC-3.5** Independent vendor audit rights
 
-## Agentic Task Mandate (AT) — 30
+## Agentic Task Mandate (AT) — 27
 
 - [ ] **AT-1.1** Solution mandate declaration
 - [ ] **AT-1.2** Agent mandate declaration
 - [ ] **AT-1.3** Mandate library and version control
-- [ ] **AT-1.4** Tool allow-list enforcement
 - [ ] **AT-1.5** Execution trace logging
 - [ ] **AT-1.6** Plan attempt logging
 - [ ] **AT-1.7** Hard stop conditions
@@ -310,8 +294,6 @@ _Not part of the published site (lives outside `docs/`)._
 - [ ] **AT-2.11** Anti-Mythos judge deployment
 - [ ] **AT-2.12** Judge mandate
 - [ ] **AT-2.13** Judge verdict schema
-- [ ] **AT-2.14** Vendor agentic capability disclosure
-- [ ] **AT-2.15** Activation-layer residual risk declaration
 - [ ] **AT-2.16** Mandate-environment reconciliation
 - [ ] **AT-2.17** Least-capability model routing
 - [ ] **AT-2.18** Per-request model attestation
@@ -353,8 +335,8 @@ Controls are numbered by tier: X-1.n = Tier 1 (Supervised), X-2.n = Tier 2 (Mana
 
 | Tier | Adds | Cumulative |
 |---|--:|--:|
-| Tier 1 (Supervised) | 68 | 68 |
-| Tier 2 (Managed) | 129 | 197 |
-| Tier 3 (Autonomous) | 64 | 261 |
+| Tier 1 (Supervised) | 64 | 64 |
+| Tier 2 (Managed) | 124 | 188 |
+| Tier 3 (Autonomous) | 55 | 243 |
 
-A Tier 1 deployment applies 68 controls, not 261. The full catalogue is the Tier-3 maximum.
+A Tier 1 deployment applies 64 controls, not 243. The full catalogue is the Tier-3 maximum.
