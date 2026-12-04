@@ -469,7 +469,7 @@ The following threats reflect trends visible in production deployments and resea
 
 **MASO controls:** SC-1.x (supply chain), MC-1.x (model cognition assurance)
 
-**Gap in current controls:** Per-request model attestation is not required. MASO should require the responding model's identity (provider, model name, version, fingerprint) to be returned with every response, logged, and used to select the matching Judge calibration.
+**Gap in current controls:** Closed in December 2026 by [AT-2.18 per-request model attestation](../controls/agentic-task-mandate.md), which requires the responding model's identity (provider, model name, version, fingerprint) to be returned with every response, logged, and used to select the matching guardrail and Judge calibration, and by [AT-2.17 least-capability model routing](../controls/agentic-task-mandate.md), which treats the router as a control point.
 
 **Assessment:** High likelihood for any deployment using a model gateway.
 
