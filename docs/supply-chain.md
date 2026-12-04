@@ -73,8 +73,18 @@ Enforce this at the tool gateway or in client configuration management, so an un
 
 For model and AI platform providers, ask the same third-party questions you would for any critical supplier, plus: how they notify you of model changes, whether your prompts are retained or used for training, what their incident notification commitment is, and where processing happens. The site's [News](news.md) page tracks supplier incidents that have reached customers.
 
+### 7. Treat AI-written code as untrusted code
+
+Coding assistants are now part of the software supply chain. The code they write needs the same scrutiny as code from any contributor, and has some failure modes of its own:
+
+- **Invented packages.** Models suggest dependencies that do not exist. Attackers register those names with malicious code, a technique known as slopsquatting. Install only from a proxied, approved registry, and check that a new dependency is real, maintained and widely used before adding it.
+- **Insecure patterns.** Generated code often omits input validation, uses weak cryptography or outdated libraries, or hard-codes secrets. Run the same static analysis, dependency scanning and secrets scanning as for human code, on every change.
+- **Volume.** Assistants produce more code than reviewers can read closely. Keep changes small, require tests, and do not let "the AI wrote it" lower the review bar.
+- **The assistant itself.** Coding agents that run commands, install packages or edit configuration need a sandbox, scoped credentials and protected instruction files ([Limiting What an Agent Can Do](limiting-agents.md)).
+
 ## Questions for the review
 
+- Is AI-written code reviewed, scanned and tested like any other code, and are new dependencies checked before installation?
 - Is there a current inventory of the model, tools, MCP servers, skills, plugins, prompts and datasets?
 - Are versions pinned, and is a change to a tool's description or parameters detected?
 - Who approved each tool, skill and server, and does each trace back to the purpose?

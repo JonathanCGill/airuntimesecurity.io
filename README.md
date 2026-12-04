@@ -18,15 +18,15 @@ As a security reviewer or architect, how do you secure AI that performs complex 
 
 ## What is on the site
 
-About twenty-six pages, built around [eleven principles](docs/principles.md):
+About thirty pages covering the key topics of the main AI security frameworks (OWASP, NIST, the UK AI Cyber Security Code of Practice, Google SAIF, MITRE ATLAS) in one place, built around [eleven principles](docs/principles.md). Start with [assessing a design end to end](docs/assessment.md) or [the architect's checklist](docs/checklist.md); the [framework coverage map](docs/coverage.md) shows where each framework item is covered.
 
 | Start | Prevent | Detect and respond | Apply |
 |---|---|---|---|
-| [Principles](docs/principles.md) | [Traditional controls](docs/traditional-controls.md) | [Logging](docs/logging.md) | [Worked examples](docs/worked-examples.md) |
+| [Principles](docs/principles.md), [Assessing a design](docs/assessment.md), [Checklist](docs/checklist.md) | [Traditional controls](docs/traditional-controls.md) | [Logging](docs/logging.md) | [Worked examples](docs/worked-examples.md) |
 | [The 30-minute review](docs/review.md) | [Limiting agents](docs/limiting-agents.md) | [Monitoring agents and judges](docs/monitoring.md) | [Using AI as a reviewer](docs/ai-for-reviewers.md) |
 | [Risk tiers](docs/risk-tiers.md) | [Prompt injection](docs/prompt-injection.md) | [Stopping and falling back](docs/stopping.md) | [Frameworks and regulation](docs/frameworks-and-regulation.md) |
 | [Threat modelling](docs/threat-modelling.md) | [Guardrails](docs/guardrails.md) | [Incidents and testing](docs/incident-response.md) | [About and maturity](docs/about.md) |
-| | [Data](docs/data.md), [Agent identity](docs/agent-identity.md), [Supply chain](docs/supply-chain.md) | | |
+| | [Data](docs/data.md), [Agent identity](docs/agent-identity.md), [Supply chain](docs/supply-chain.md), [People](docs/people.md), [Predictive models](docs/classic-ml.md) | | [Framework coverage map](docs/coverage.md) |
 
 **Build and operate:** [SaaS, copilots, platforms or self-hosted](docs/deployment-models.md), [Architecting AI on cloud platforms](docs/cloud-architecture.md), [Validating designs with AI](docs/design-validation.md), [Automating guardrail changes](docs/guardrails-as-code.md), [Changing a live system](docs/changing-live-systems.md), [Defending at machine speed: patching and post-quantum cryptography](docs/defending-at-speed.md).
 

@@ -13,8 +13,9 @@ search:
     <h1 class="airs-hero__title">AI acts at machine speed. You have <em class="is-accent">thirty minutes</em> to make the call.</h1>
     <p class="airs-hero__lead">How to secure AI that performs complex tasks, fast, with real-world consequences: what to prevent, how to detect what gets through, how to respond, and how to use AI to help you do it.</p>
     <div class="airs-btns">
-      <a class="airs-btn airs-btn--primary" href="principles/">The eleven principles &rarr;</a>
-      <a class="airs-btn airs-btn--secondary" href="review/">The 30-minute review</a>
+      <a class="airs-btn airs-btn--primary" href="assessment/">Assess a design &rarr;</a>
+      <a class="airs-btn airs-btn--secondary" href="checklist/">The architect's checklist</a>
+      <a class="airs-btn airs-btn--secondary" href="principles/">The principles</a>
     </div>
     <p class="airs-fineprint">Short version: build on the controls you already have, contain AI with infrastructure rather than instructions, record everything, let AI watch and warn, and keep a person who can stop it.</p>
   </div>
@@ -49,6 +50,14 @@ search:
       <a class="airs-card" href="supply-chain/">
         <p class="airs-card__title">Models, tools, skills and MCP</p>
         <p class="airs-card__body">Know what you deploy, pin it, and approve every addition.</p>
+      </a>
+      <a class="airs-card" href="people/">
+        <p class="airs-card__title">People: shadow AI, deepfakes, over-trust</p>
+        <p class="airs-card__body">Approved tools, verification a deepfake cannot pass, approvals people actually read.</p>
+      </a>
+      <a class="airs-card" href="classic-ml/">
+        <p class="airs-card__title">Predictive models</p>
+        <p class="airs-card__body">Fraud, credit and detection models face evasion, poisoning and extraction.</p>
       </a>
     </div>
   </div>
@@ -135,6 +144,14 @@ search:
         <p class="airs-eyebrow">Make the call</p>
         <h2 class="airs-h2">Decide quickly, and in proportion.</h2>
         <div class="airs-stack">
+          <a class="airs-minicard" href="assessment/">
+            <p class="airs-minicard__title">Assessing a design end to end</p>
+            <p class="airs-minicard__body">Nine integration points, prevent, detect and respond at each, wherever the model is hosted, and a report template.</p>
+          </a>
+          <a class="airs-minicard" href="checklist/">
+            <p class="airs-minicard__title">The architect's checklist</p>
+            <p class="airs-minicard__body">All the main frameworks' best practice in one list, by lifecycle stage and tier.</p>
+          </a>
           <a class="airs-minicard" href="review/">
             <p class="airs-minicard__title">The 30-minute review</p>
             <p class="airs-minicard__body">Seven things to ask for, six questions to answer, and the red flags that stop a design.</p>
@@ -160,6 +177,10 @@ search:
           <a class="airs-minicard" href="ai-for-reviewers/">
             <p class="airs-minicard__title">Using AI as a security reviewer</p>
             <p class="airs-minicard__body">Copilot, coding assistants and dedicated tools for threat models, design review and regulation, with prompts to start from.</p>
+          </a>
+          <a class="airs-minicard" href="coverage/">
+            <p class="airs-minicard__title">Framework coverage map</p>
+            <p class="airs-minicard__body">Every OWASP, UK Code, NIST and SAIF item, and the page that covers it.</p>
           </a>
           <a class="airs-minicard" href="frameworks-and-regulation/">
             <p class="airs-minicard__title">Frameworks and regulation</p>

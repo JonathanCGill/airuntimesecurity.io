@@ -88,8 +88,28 @@ What to add:
 - **Logs protected at the classification of their content**, with sensitive fields masked where full text is not needed.
 - **Monitoring for unusual data movement**: volume read per task, destinations, and data read in one session and sent in another ([Monitoring](monitoring.md)).
 
+## Privacy
+
+Where personal data is involved, AI does not change the law, but it changes where the law bites:
+
+- **Assess before you build.** A data protection impact assessment is usually needed for AI processing personal data at scale, profiling, or decisions about people.
+- **Purpose and lawful basis.** Data collected for one purpose is not automatically available for training or for a new AI feature.
+- **Decisions about people.** Where AI makes or shapes decisions with significant effects on individuals, people may have rights to an explanation, human review and to contest the decision. Design for them from the start.
+- **Erasure.** Removing someone's data from a retrieval index or memory is straightforward. Removing it from a model trained or fine-tuned on it is not. Avoid training on personal data that may need to be erased, or be ready to retrain.
+
+## End of life
+
+When an AI system, model or vendor is retired, its data does not retire itself:
+
+- delete or archive, by policy, the fine-tuned models, embeddings and vector indexes, conversation logs, agent memory, evaluation sets, caches and prompt history;
+- revoke the system's identities and credentials ([Agent Identity](agent-identity.md));
+- obtain written confirmation of deletion from vendors that processed or stored your data;
+- remove the system from inventories only once all of the above is done.
+
 ## Questions for the review
 
+- Has a data protection impact assessment been done where personal data is involved, and can personal data be erased if requested?
+- What happens to models, embeddings, logs and memory when the system is retired?
 - What data sources can the AI reach, and when were their permissions last reviewed?
 - Does retrieval enforce the requesting user's permissions, at query time?
 - Are tenants or customers separated in indexes and vector stores by something stronger than a prompt?

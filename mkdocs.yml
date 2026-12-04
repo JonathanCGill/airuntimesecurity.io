@@ -378,6 +378,8 @@ nav:
   - Home: README.md
   - Start:
     - The Principles: principles.md
+    - Assessing a Design End to End: assessment.md
+    - "The Architect's Checklist": checklist.md
     - The 30-Minute Review: review.md
     - Risk Tiers: risk-tiers.md
     - Threat Modelling: threat-modelling.md
@@ -389,6 +391,8 @@ nav:
     - "Data: Exposure, Poisoning, Leakage": data.md
     - Agent Identity and Delegation: agent-identity.md
     - "Supply Chain: Models, Tools, Skills, MCP": supply-chain.md
+    - "People: Shadow AI, Deepfakes, Over-Trust": people.md
+    - "Predictive Models: Fraud, Credit, Detection": classic-ml.md
   - Detect & Respond:
     - Logging: logging.md
     - Monitoring Agents and Judges: monitoring.md
@@ -405,6 +409,7 @@ nav:
     - Worked Examples: worked-examples.md
     - Using AI as a Reviewer: ai-for-reviewers.md
     - Frameworks and Regulation: frameworks-and-regulation.md
+    - Framework Coverage Map: coverage.md
   - News: news.md
   - Incidents: archive/maso/threat-intelligence/incident-tracker.md
   - About:
