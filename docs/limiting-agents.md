@@ -100,8 +100,19 @@ Limits to keep in mind:
 
 A model with far more reasoning ability than the task needs has more room to find creative routes around limits. Where a smaller, cheaper model completes the task reliably, use it, and treat the routing between models as a control point. This is not a security guarantee: smaller models are not more resistant to injection, and too little capability causes its own failures. It is one more way to keep the agent's reach close to its purpose.
 
+### 8. Agents that use a computer or browser
+
+Agents that see a screen and control a mouse, keyboard or browser are exposed to everything on the pages they visit, and can do anything the session can do.
+
+- Run them in an isolated virtual machine or browser profile with **none of your own sessions, saved passwords or cookies**.
+- Limit the sites they can visit to an allow-list for the task.
+- Require confirmation before purchases, form submissions, logins, downloads and messages.
+- Treat on-screen text as untrusted input: pages, pop-ups and documents can carry instructions ([Prompt Injection](prompt-injection.md)).
+- Remember the screenshots they take contain whatever was on screen; log and protect them accordingly.
+
 ## Questions for the review
 
+- Do computer-use or browser agents run in an isolated environment with no real sessions, an allow-list of sites, and confirmation before consequential actions?
 - Is there a written purpose, and does every permission, tool, skill and data source trace back to it?
 - Are tool allow-lists and parameter checks enforced in a gateway or in code, and are refusals logged?
 - Do agents that run code or browse do so in a sandbox with restricted egress and no standing credentials?

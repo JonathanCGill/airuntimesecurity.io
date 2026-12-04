@@ -76,8 +76,20 @@ Compromising the gateway then yields credentials that expire in minutes and cove
 
 Non-human identities outnumber people in most organisations, and agents are accelerating that. For each agent identity: create it through a request with an owner and purpose; review it on a schedule; detect when it has not been used; and decommission it when the agent is retired. Orphaned agent identities with standing access are the AI version of a leaver whose account was never closed.
 
+### 8. Secure the messages between agents
+
+When agents talk to each other, through an orchestrator, a message bus, an agent-to-agent protocol or MCP, the messages are a channel an attacker can try to spoof, alter or replay.
+
+- **Authenticate both ends.** Each agent proves its identity to the other, for example with mutual TLS or signed tokens from workload identity. Never accept a message because it claims to come from a trusted agent.
+- **Protect integrity and freshness.** Sign messages or use authenticated channels, and include identifiers and timestamps so a captured message cannot be replayed.
+- **Authorise every message** against the sender's own grant, not the task it says it belongs to.
+- **Validate content against a schema**, and treat free text from another agent as untrusted input to the model ([Prompt Injection](prompt-injection.md)).
+- **Do not trust self-description.** An agent's published description of its own capabilities is a claim; register and approve agents rather than discovering and trusting them at run time.
+- **Follow the MCP authorization specification carefully.** Clients should check which authorization server they are sent to and that tokens are bound to the intended server; [several implementations got this wrong](news.md#2026-10-23-the-mcp-server-picks-the-authorization-server-and-two-official-sdks-and-opencode-trusted-the-choice).
+
 ## Questions for the review
 
+- Are messages between agents authenticated, integrity-protected and authorised against the sender's own grant?
 - Does each agent have its own identity, with an owner, a purpose and a review date?
 - How long do agent credentials live, and what do they allow?
 - When the agent acts for a user, does it get the intersection of the user's and the agent's authority, or the user's full authority?

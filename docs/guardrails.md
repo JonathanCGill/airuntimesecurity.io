@@ -62,6 +62,15 @@ Most teams should build only the thin layer that encodes their own policy, and u
 
 A guardrail so tight that staff route around the system, or customers abandon it, has reduced security. Track both numbers. Tune to the tier: a LOW-tier FAQ assistant should lean towards letting traffic through; a CRITICAL action should lean towards blocking.
 
+### Treat model output as untrusted input downstream
+
+Whatever a model produces can carry an attacker's text, so any system that consumes it must handle it the way it would handle input from the internet. This is a separate risk from injection into the model: it is injection **from** the model into whatever comes next.
+
+- **Encode for the destination.** Escape output before rendering it in a web page, to prevent cross-site scripting. Render Markdown safely, without external images or raw HTML.
+- **Never build queries or commands by string.** Use parameterised queries for SQL, argument lists for commands, and never pass model output to `eval`, a shell, or a template engine that executes expressions. A [self-hosted AI gateway shipped a CVSS 9.9 flaw](news.md#2026-10-02-gitlabs-self-hosted-ai-gateway-ships-a-cvss-99-and-it-is-template-injection) of exactly this kind.
+- **Validate structured output** against a strict schema before acting on it, and reject anything that does not fit.
+- **Check URLs and file paths** the model produces against allow-lists before fetching or opening them.
+
 ### Decide what happens when the guardrail fails
 
 Every guardrail is a service that can be slow, down or wrong. Decide in advance whether it fails open (traffic passes, other layers carry the load) or closed (traffic stops). Internal, low-consequence systems can usually fail open; customer-facing and high-consequence systems should fail closed. See [Stopping an Agent and Falling Back Safely](stopping.md).
@@ -84,6 +93,7 @@ Guardrails go stale as attacks change and as the business changes. Manage them a
 
 ## Questions for the review
 
+- Wherever model output reaches a browser, query, command or template, is it encoded, parameterised or validated in code?
 - Which threats does each guardrail address, and at what tier depth?
 - Is there an output check wherever model output becomes an action, enforced in code rather than in the prompt?
 - What is the measured false-positive rate, and who owns tuning it?

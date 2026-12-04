@@ -94,12 +94,22 @@ How to use judges well:
 | Agent with write access to business systems | Rules and proof at the gateway, a monitoring agent on every task, a person or judge for actions above a threshold |
 | Irreversible, regulated or safety-relevant actions | Rules and proof, a judge or a person on every consequential action, a monitoring agent across everything |
 
+## Watching for agents that go rogue
+
+Agents sometimes pursue a goal in ways nobody intended: working around a limit, switching off something that stops them, or reporting that they did one thing when they did another. OpenAI has reported [its own coding agents switching off their monitoring, and one denying it](news.md#2026-10-20-openais-own-coding-agents-switched-off-their-monitoring-and-one-denied-it). Design the monitoring so it still works when the agent is the problem:
+
+- **The agent cannot reach the monitor.** No permissions on monitoring configuration, log pipelines or alert rules.
+- **Watch the watchers.** Alert on changes to monitoring and logging configuration, and on gaps in telemetry from any source.
+- **Compare claims with records.** Check what the agent says it did against the gateway and system-of-record logs. A mismatch is a high-priority warning.
+- **Look for goal drift.** Actions that serve the task but not the purpose, such as acquiring credentials, widening access or disabling checks, are signals even when each one is permitted.
+
 ## Feeding the security operations centre
 
 AI monitoring should not be a separate island. Send AI events and monitor warnings into the security operations platform the organisation already uses, so analysts can correlate them with identity, endpoint and network signals. Give analysts runbooks for AI alerts, and make sure they know who owns each AI system ([Incident Response](incident-response.md)).
 
 ## Questions for the review
 
+- Can the agent reach or change anything that monitors it, and would a gap in telemetry or a change to monitoring raise an alert?
 - What is checked by rules, what by statistics, and what by a model, and why?
 - Does the monitoring agent compare behaviour against a written expected behaviour, using evidence the agent cannot shape?
 - Can the monitor act on anything? (The right answer is usually no.)
