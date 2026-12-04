@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-CONTROLS = ROOT / "docs/maso/controls"
+CONTROLS = ROOT / "docs/archive/maso/controls"
 
 # (display name, ID prefix, file stem) for the eleven MASO control domains.
 DOMAINS = [
@@ -63,7 +63,7 @@ def facts() -> dict[str, int]:
     register = (CONTROLS / "risk-register.md").read_text(encoding="utf-8")
     table = register.split("## Risk Table", 1)[1].split("## Consolidated", 1)[0]
 
-    playbook = (ROOT / "docs/maso/red-team/red-team-playbook.md").read_text(encoding="utf-8")
+    playbook = (ROOT / "docs/archive/maso/red-team/red-team-playbook.md").read_text(encoding="utf-8")
 
     tests = sum(
         len(re.findall(r"^\s*(?:async\s+)?def test_", p.read_text(encoding="utf-8"), re.M))
@@ -90,17 +90,8 @@ def facts() -> dict[str, int]:
 # (file, regex with one group per fact, fact keys in group order).
 # Each regex must match exactly once; the groups are the numbers to keep current.
 RULES = [
-    ("README.md", r"Red%20Team-(\d+)%20scenarios", ["scenarios"]),
-    ("README.md", r"\[!\[Red Team: (\d+) scenarios\]", ["scenarios"]),
-    ("README.md", r"\*\*\[MASO Framework\]\(docs/maso/\)\*\*, (\d+) control domains", ["domains"]),
-    ("README.md", r"risk-register\.md\), (\d+) risks across (\d+) categories", ["risks", "risk_categories"]),
-    ("README.md", r"multi-agent orchestration: (\d+) controls across (\d+) domains", ["controls", "domains"]),
-    ("README.md", r"plus (\d+) emergent risks", ["risks"]),
-    ("README.md", r"# (\d+) domain specifications \+ risk register", ["domains"]),
-    ("README.md", r"Adversarial test playbook \((\d+) scenarios\)", ["scenarios"]),
-    ("README.md", r"tests/ +# (\d+) tests", ["tests"]),
-    ("docs/maso/reference.md", r"Together they define up to (\d+) controls", ["controls"]),
-    ("docs/maso/reference.md", r"a Tier 1 deployment uses roughly (\d+), not all (\d+)\.", ["tier1", "controls"]),
+    ("docs/archive/maso/reference.md", r"Together they define up to (\d+) controls", ["controls"]),
+    ("docs/archive/maso/reference.md", r"a Tier 1 deployment uses roughly (\d+), not all (\d+)\.", ["tier1", "controls"]),
     ("MASO-CONTROL-AUDIT.md", r"\| \*\*Core total \(11 domains\)\*\* \| \| \*\*(\d+)\*\* \|", ["controls"]),
     ("MASO-CONTROL-AUDIT.md", r"\| \*\*With ENV\*\* \| \| \*\*(\d+)\*\* \|", ["with_env"]),
     ("MASO-CONTROL-AUDIT.md", r"\| Tier 1 \(Supervised\) \| (\d+) \| (\d+) \|", ["tier1", "tier1"]),

@@ -41,7 +41,7 @@ from markdown.extensions.toc import slugify
 log = logging.getLogger("mkdocs.hooks.news")
 
 NEWS_SRC = "news.md"
-CONTROLS_DIR = "maso/controls/"
+CONTROLS_DIR = "archive/maso/controls/"
 
 HEADING_RE = re.compile(r"^### (\d{4}-\d{2}-\d{2}): (.+?)\s*$")
 TAGS_RE = re.compile(r"^\*\*Tags\*\*:\s*(.+)$")
@@ -59,11 +59,11 @@ LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
 H1_RE = re.compile(r"^# (.+?)\s*$", re.M)
 FM_TITLE_RE = re.compile(r"\A---\n(?:.*\n)*?title:\s*(.+?)\s*\n(?:.*\n)*?---\n")
 ET_HEADING_RE = re.compile(r"^#{2,4} (ET-\d+): (.+?)\s*$", re.M)
-ET_SRC = "maso/threat-intelligence/emerging-threats.md"
+ET_SRC = "archive/maso/threat-intelligence/emerging-threats.md"
 
 # Pages a "Read next" panel never points to: the owner is already named in the
 # verdict, and the MASO overview is linked from the top of the page.
-NEXT_SKIP = {"core/scope-and-responsibilities.md", "maso/README.md"}
+NEXT_SKIP = {"archive/core/scope-and-responsibilities.md", "archive/maso/README.md"}
 
 
 @dataclass
@@ -243,21 +243,16 @@ def _rel(from_src: str, to_src: str) -> str:
 def render_latest(items: list[NewsItem], count: int = 3) -> str:
     cards = []
     for it in items[:count]:
-        controls = " &middot; ".join(html.escape(c) for c in it.controls[:4])
         cards.append(
             f'<a class="airs-rd-news__item" href="/news/#{it.anchor}">'
             f'<span class="airs-rd-verdict airs-rd-verdict--{VERDICT_CLASS[it.vtype]}">'
-            f'{"MASO verdict" if it.kind == "verdict" else "Research"}: {html.escape(it.label)}</span>'
+            f'{"Incident" if it.kind == "verdict" else "Research"}</span>'
             f'<span class="airs-rd-news__date">{_fmt_date(it.date)}</span>'
             f'<span class="airs-rd-news__title">{html.escape(it.title)}</span>'
             f'<span class="airs-rd-news__bottom">{html.escape(it.bottom_line)}</span>'
-            f'<span class="airs-rd-news__controls">{controls}</span>'
             "</a>"
         )
-    return (
-        '<div class="airs-rd-news__grid">' + "".join(cards) + "</div>\n"
-        + f'<p class="airs-rd-news__score">{html.escape(scoreline(items))}</p>'
-    )
+    return '<div class="airs-rd-news__grid">' + "".join(cards) + "</div>\n"
 
 
 def _verdict_summary(items: list[NewsItem]) -> tuple[list[NewsItem], dict[str, int], list[NewsItem], str]:
@@ -316,7 +311,7 @@ OWNER_LABELS = {
     "risk-and-compliance": "Risk, compliance, and legal",
     "roles": "The agent owner or AI security",
 }
-SCOPE_SRC = "core/scope-and-responsibilities.md"
+SCOPE_SRC = "archive/core/scope-and-responsibilities.md"
 
 
 def render_scoreline_md(items: list[NewsItem]) -> str:
@@ -582,7 +577,7 @@ def on_page_markdown(markdown, page, config, files, **kwargs):
             markdown = markdown.replace(marker, render(_items))
         return add_next_panels(markdown, _items)
 
-    if src == "validated-against.md" and "<!-- NEWS_BY_CONTROL -->" in markdown:
+    if src == "archive/validated-against.md" and "<!-- NEWS_BY_CONTROL -->" in markdown:
         return markdown.replace("<!-- NEWS_BY_CONTROL -->", render_by_control(src, _items))
 
     if src.startswith(CONTROLS_DIR):

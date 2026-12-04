@@ -59,25 +59,25 @@ extra_css:
   - stylesheets/extra.css
 
 nav:
-  - Overview: maso/README.md
+  - Overview: archive/maso/README.md
   - Controls:
-    - Prompt, Goal & Epistemic Integrity: maso/controls/prompt-goal-and-epistemic-integrity.md
-    - Identity & Access: maso/controls/identity-and-access.md
-    - Data Protection: maso/controls/data-protection.md
-    - Execution Control: maso/controls/execution-control.md
-    - Observability: maso/controls/observability.md
-    - Supply Chain: maso/controls/supply-chain.md
-    - Privileged Agent Governance: maso/controls/privileged-agent-governance.md
-    - Emergent Risk Register: maso/controls/risk-register.md
+    - Prompt, Goal & Epistemic Integrity: archive/maso/controls/prompt-goal-and-epistemic-integrity.md
+    - Identity & Access: archive/maso/controls/identity-and-access.md
+    - Data Protection: archive/maso/controls/data-protection.md
+    - Execution Control: archive/maso/controls/execution-control.md
+    - Observability: archive/maso/controls/observability.md
+    - Supply Chain: archive/maso/controls/supply-chain.md
+    - Privileged Agent Governance: archive/maso/controls/privileged-agent-governance.md
+    - Emergent Risk Register: archive/maso/controls/risk-register.md
   - Implementation:
-    - Tier 1 - Supervised: maso/implementation/tier-1-supervised.md
-    - Tier 2 - Managed: maso/implementation/tier-2-managed.md
-    - Tier 3 - Autonomous: maso/implementation/tier-3-autonomous.md
+    - Tier 1 - Supervised: archive/maso/implementation/tier-1-supervised.md
+    - Tier 2 - Managed: archive/maso/implementation/tier-2-managed.md
+    - Tier 3 - Autonomous: archive/maso/implementation/tier-3-autonomous.md
   - Threat Intelligence:
-    - Incident Tracker: maso/threat-intelligence/incident-tracker.md
+    - Incident Tracker: archive/maso/threat-intelligence/incident-tracker.md
   - Red Team:
-    - Red Team Playbook: maso/red-team/red-team-playbook.md
+    - Red Team Playbook: archive/maso/red-team/red-team-playbook.md
   - Integration:
-    - Integration Guide: maso/integration/integration-guide.md
+    - Integration Guide: archive/maso/integration/integration-guide.md
   - Examples:
-    - Worked Examples: maso/examples/worked-examples.md
+    - Worked Examples: archive/maso/examples/worked-examples.md

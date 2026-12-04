@@ -22,9 +22,9 @@ You are updating the AI Runtime Security News page at `docs/news.md`.
      - `Contained` (`warning`): the first step still happens, but the controls limit what it reaches or stop it early.
      - `Not prevented` (`danger`): MASO would not have stopped it. Say so plainly in the first sentence. Do not soften it, and do not list controls as if they would have helped when they would not.
    - Research, guidance, reports, and product launches get a **MASO coverage** rating: `Covered` (`success`), `Partly covered` (`warning`), or `Not covered` (`danger`), depending on whether MASO already specifies what the item calls for.
-   - Only cite control IDs that exist in `docs/maso/controls/*.md` (they are defined in table rows as `| **IA-2.7** Name |`). Read the control before citing it. Never invent a control.
+   - Only cite control IDs that exist in `docs/archive/maso/controls/*.md` (they are defined in table rows as `| **IA-2.7** Name |`). Read the control before citing it. Never invent a control.
    - If an item reveals a gap that a later framework change closed, add a **Framework change** line.
-   - Every verdict ends with an **Owned by** line naming who owns what MASO does not cover. Use the functions in `docs/core/scope-and-responsibilities.md` and link the matching anchor (`#vulnerability-management`, `#vendors`, `#enterprise-identity`, `#security-operations`, `#model-providers`, `#platform-engineering`, `#data-governance`, `#risk-and-compliance`), or `#roles` for the agent owner or AI security. Apply that page's three-question boundary test. If nobody owns the gap, write "Nobody yet. This is an open gap in MASO." rather than assigning it to someone it does not fit.
+   - Every verdict ends with an **Owned by** line naming who owns what MASO does not cover. Use the functions in `docs/archive/core/scope-and-responsibilities.md` and link the matching anchor (`#vulnerability-management`, `#vendors`, `#enterprise-identity`, `#security-operations`, `#model-providers`, `#platform-engineering`, `#data-governance`, `#risk-and-compliance`), or `#roles` for the agent owner or AI security. Apply that page's three-question boundary test. If nobody owns the gap, write "Nobody yet. This is an open gap in MASO." rather than assigning it to someone it does not fit.
 
 4. **Write each entry** in this format, inserting new items directly after the `<!-- NEWS_START -->` marker. Existing entries remain; newest items go at the top:
 
@@ -40,14 +40,14 @@ Summary of what happened or was published (2 to 4 sentences), with dates, versio
 
     | Failure point | MASO control | Effect |
     |---|---|---|
-    | What went wrong at this step | [IA-2.7 Vaulted per-flow credential brokering](maso/controls/identity-and-access.md) | What the control does about it, honestly |
+    | What went wrong at this step | [IA-2.7 Vaulted per-flow credential brokering](archive/maso/controls/identity-and-access.md) | What the control does about it, honestly |
     | Another step | None | Say "None" where no MASO control applies |
 
     **Not covered**: What MASO would not have caught, and where that belongs instead if known.
 
-    **Owned by**: [Vulnerability management and application security](core/scope-and-responsibilities.md#vulnerability-management).
+    **Owned by**: [Vulnerability management and application security](archive/core/scope-and-responsibilities.md#vulnerability-management).
 
-**Framework relevance**: The fuller reasoning. Link the relevant emerging threat (`maso/threat-intelligence/emerging-threats.md#et-...`), incident tracker entries, and insights pages.
+**Framework relevance**: The fuller reasoning. Link the relevant emerging threat (`archive/maso/threat-intelligence/emerging-threats.md#et-...`), incident tracker entries, and insights pages.
 
 **Source**: [Article title](https://example.com/article) &middot; [Second source](https://example.com)
 
@@ -98,17 +98,17 @@ Plus domain-specific controls: IAM, Agentic, MASO, Supply Chain, Multimodal, Mem
 
 Key framework pages to link to:
 - Architecture: `ARCHITECTURE.md`
-- Controls: `core/controls.md`
-- Risk Tiers: `core/risk-tiers.md`
-- Agentic: `core/agentic.md`
-- Multi-Agent: `core/multi-agent-controls.md`
-- MASO: `maso/README.md`
-- Judge Assurance: `core/judge-assurance.md`
-- IAM Governance: `core/iam-governance.md`
-- Memory & Context: `core/memory-and-context.md`
-- Supply Chain: `maso/controls/supply-chain.md`
-- Observability: `maso/controls/observability.md`
-- Data Protection: `maso/controls/data-protection.md`
+- Controls: `archive/core/controls.md`
+- Risk Tiers: `archive/core/risk-tiers.md`
+- Agentic: `archive/core/agentic.md`
+- Multi-Agent: `archive/core/multi-agent-controls.md`
+- MASO: `archive/maso/README.md`
+- Judge Assurance: `archive/core/judge-assurance.md`
+- IAM Governance: `archive/core/iam-governance.md`
+- Memory & Context: `archive/core/memory-and-context.md`
+- Supply Chain: `archive/maso/controls/supply-chain.md`
+- Observability: `archive/maso/controls/observability.md`
+- Data Protection: `archive/maso/controls/data-protection.md`
 
 ## After updating
 

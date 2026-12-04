@@ -28,9 +28,9 @@ import yaml
 
 log = logging.getLogger("mkdocs.hooks.maso_priorities")
 
-CONTROLS_DIR = "maso/controls/"
-PRIORITIES_SRC = "maso/controls/priorities.yaml"
-ESSENTIALS_SRC = "maso/essentials.md"
+CONTROLS_DIR = "archive/maso/controls/"
+PRIORITIES_SRC = "archive/maso/controls/priorities.yaml"
+ESSENTIALS_SRC = "archive/maso/essentials.md"
 
 # (prefix, file stem, display name), in reading order.
 DOMAINS = [
@@ -158,7 +158,7 @@ def _rebase(text: str) -> str:
         if target.startswith(("http://", "https://", "#", "mailto:", "/")):
             return m.group(0)
         path, _, frag = target.partition("#")
-        new = posixpath.relpath(posixpath.normpath(posixpath.join("maso/controls", path)), "maso")
+        new = posixpath.relpath(posixpath.normpath(posixpath.join("archive/maso/controls", path)), "archive/maso")
         return f"]({new}{'#' + frag if frag else ''})"
 
     return LINK.sub(repl, text)
