@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560" role="img" aria-labelledby="t d">
+  <title id="t">Reference architecture for AI on a cloud platform</title>
+  <desc id="d">Users reach an AI application or agent orchestrator inside a private network. The application gets short-lived credentials from the identity provider. Every model call goes through an AI gateway and model router, which applies guardrails, routing, rate and cost limits and data masking, and reaches managed models from cloud providers or a self-hosted model over private endpoints. Every tool call goes through a tool gateway, which enforces allow-lists and parameter checks, and reaches tools, MCP servers, business APIs and permission-aware retrieval. Both gateways send logs to the log platform, where a monitoring agent compares behaviour with the expected behaviour and warns the application owner and the security operations centre. A circuit breaker at both gateways can switch the AI path off.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="900" height="560" fill="white"/>
+  <text x="450" y="30" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="17" font-weight="bold" fill="#1e293b">AI on a cloud platform: where the controls sit</text>
+
+  <g font-family="Public Sans, sans-serif" text-anchor="middle">
+    <!-- private network boundary -->
+    <rect x="172" y="132" width="506" height="282" rx="8" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="552" y="406" font-size="11" fill="#64748b">Private network: private endpoints, named egress only</text>
+
+    <!-- identity -->
+    <rect x="330" y="55" width="240" height="52" rx="6" fill="#ddd6fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="450" y="77" font-size="13" font-weight="bold" fill="#1e293b">Identity provider</text>
+    <text x="450" y="95" font-size="11" fill="#475569">agent identities, short-lived scoped tokens</text>
+
+    <!-- users -->
+    <rect x="20" y="160" width="130" height="80" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+    <text x="85" y="195" font-size="13" font-weight="bold" fill="#1e293b">Users and</text>
+    <text x="85" y="212" font-size="13" font-weight="bold" fill="#1e293b">channels</text>
+
+    <!-- app -->
+    <rect x="190" y="150" width="210" height="100" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+    <text x="295" y="182" font-size="13" font-weight="bold" fill="#1e293b">AI application or</text>
+    <text x="295" y="199" font-size="13" font-weight="bold" fill="#1e293b">agent orchestrator</text>
+    <text x="295" y="220" font-size="11" fill="#475569">holds no standing keys</text>
+    <text x="295" y="235" font-size="11" fill="#475569">written purpose sets limits</text>
+
+    <!-- AI gateway -->
+    <rect x="450" y="150" width="210" height="100" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="555" y="175" font-size="13" font-weight="bold" fill="#1e293b">AI gateway and router</text>
+    <text x="555" y="195" font-size="11" fill="#475569">guardrails, data masking</text>
+    <text x="555" y="210" font-size="11" fill="#475569">routing to approved, pinned models</text>
+    <text x="555" y="225" font-size="11" fill="#475569">rate, cost and token limits</text>
+    <text x="555" y="241" font-size="11" font-weight="bold" fill="#166534">circuit breaker</text>
+
+    <!-- models -->
+    <rect x="700" y="140" width="180" height="34" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="790" y="162" font-size="12" fill="#1e293b">Managed model, provider A</text>
+    <rect x="700" y="183" width="180" height="34" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="790" y="205" font-size="12" fill="#1e293b">Managed model, provider B</text>
+    <rect x="700" y="226" width="180" height="34" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="790" y="248" font-size="12" fill="#1e293b">Self-hosted model</text>
+
+    <!-- tool gateway -->
+    <rect x="190" y="290" width="210" height="80" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="295" y="315" font-size="13" font-weight="bold" fill="#1e293b">Tool gateway</text>
+    <text x="295" y="334" font-size="11" fill="#475569">allow-lists per session</text>
+    <text x="295" y="349" font-size="11" fill="#475569">parameter checks, caps, approvals</text>
+    <text x="295" y="363" font-size="11" font-weight="bold" fill="#166534">circuit breaker</text>
+
+    <!-- tools and data -->
+    <rect x="450" y="290" width="210" height="80" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="555" y="318" font-size="13" font-weight="bold" fill="#1e293b">Tools, MCP servers</text>
+    <text x="555" y="336" font-size="13" font-weight="bold" fill="#1e293b">and business APIs</text>
+    <text x="555" y="356" font-size="11" fill="#475569">pinned, sandboxed, own credentials</text>
+    <rect x="700" y="290" width="180" height="80" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="790" y="318" font-size="13" font-weight="bold" fill="#1e293b">Data and retrieval</text>
+    <text x="790" y="338" font-size="11" fill="#475569">user's permissions</text>
+    <text x="790" y="353" font-size="11" fill="#475569">enforced at query time</text>
+
+    <!-- logs, monitoring, owner -->
+    <rect x="190" y="440" width="210" height="70" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+    <text x="295" y="468" font-size="13" font-weight="bold" fill="#1e293b">Log platform</text>
+    <text x="295" y="488" font-size="11" fill="#475569">one trace ID, from the gateways</text>
+    <rect x="450" y="440" width="210" height="70" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+    <text x="555" y="468" font-size="13" font-weight="bold" fill="#1e293b">Monitoring agent</text>
+    <text x="555" y="488" font-size="11" fill="#475569">behaviour against intent</text>
+    <rect x="700" y="440" width="180" height="70" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+    <text x="790" y="468" font-size="13" font-weight="bold" fill="#1e293b">Owner and SOC</text>
+    <text x="790" y="488" font-size="11" fill="#475569">decide and act</text>
+  </g>
+
+  <g stroke="#475569" stroke-width="1.6" fill="none" marker-end="url(#a)">
+    <line x1="150" y1="200" x2="188" y2="200"/>
+    <line x1="400" y1="200" x2="448" y2="200"/>
+    <line x1="660" y1="200" x2="698" y2="157"/>
+    <line x1="660" y1="200" x2="698" y2="200"/>
+    <line x1="660" y1="200" x2="698" y2="243"/>
+    <line x1="295" y1="250" x2="295" y2="288"/>
+    <line x1="400" y1="330" x2="448" y2="330"/>
+    <path d="M 400 360 L 430 384 L 790 384 L 790 373"/>
+    <line x1="345" y1="148" x2="395" y2="109"/>
+    <line x1="660" y1="475" x2="698" y2="475"/>
+  </g>
+  <g stroke="#64748b" stroke-width="1.4" fill="none" stroke-dasharray="4 4" marker-end="url(#a)">
+    <path d="M 460 250 L 425 272 L 425 424 L 402 446"/>
+    <line x1="260" y1="370" x2="260" y2="438"/>
+    <line x1="400" y1="475" x2="448" y2="475"/>
+  </g>
+  <text x="840" y="540" text-anchor="end" font-family="Public Sans, sans-serif" font-size="11" fill="#64748b">Solid: requests. Dashed: logs and warnings.</text>
+</svg>

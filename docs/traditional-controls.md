@@ -97,7 +97,7 @@ Keep these in mind for each control below.
 - Model providers change models under you. Pin versions, and treat a provider's model update as a change that needs testing.
 - Agents that can edit their own configuration files, instruction files or memory can change their own behaviour. Make those files read-only to the agent.
 
-**Go deeper:** [Supply Chain](supply-chain.md).
+**Go deeper:** [Supply Chain](supply-chain.md), [Changing a Live System](changing-live-systems.md), [Automating Guardrail Changes](guardrails-as-code.md).
 
 ## 7. Vulnerability and supply chain management
 
@@ -108,8 +108,9 @@ Keep these in mind for each control below.
 - The inventory grows: models, inference platforms, agent frameworks, MCP servers, plugins, skills and datasets.
 - Agent frameworks and gateways have had serious vulnerabilities of their own. They are infrastructure and need patching like any other.
 - Marketplaces for skills and tool servers are a new distribution channel for malicious code, with installation often a single click.
+- Attackers' agents now turn published patches into working exploits within hours, so patch windows measured in weeks are too slow for exposed systems.
 
-**Go deeper:** [Supply Chain](supply-chain.md).
+**Go deeper:** [Supply Chain](supply-chain.md), [Patching and Post-Quantum Cryptography](patching-and-crypto.md), [Defending at Machine Speed](defending-at-speed.md).
 
 ## 8. Incident response
 

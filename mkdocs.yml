@@ -394,6 +394,13 @@ nav:
     - Monitoring Agents and Judges: monitoring.md
     - Stopping and Falling Back: stopping.md
     - Incidents and Testing: incident-response.md
+  - Build & Operate:
+    - Architecting AI on Cloud Platforms: cloud-architecture.md
+    - Validating Designs with AI: design-validation.md
+    - Automating Guardrail Changes: guardrails-as-code.md
+    - Changing a Live System: changing-live-systems.md
+    - Defending at Machine Speed: defending-at-speed.md
+    - Patching and Post-Quantum Crypto: patching-and-crypto.md
   - Apply:
     - Worked Examples: worked-examples.md
     - Using AI as a Reviewer: ai-for-reviewers.md

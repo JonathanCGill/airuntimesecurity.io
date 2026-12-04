@@ -80,7 +80,41 @@ search:
   </div>
 </section>
 
-<section class="airs-section airs-section--card airs-rd-news" id="in-the-wild">
+<section class="airs-section airs-section--card">
+  <div class="airs-wrap">
+    <p class="airs-eyebrow">Build and operate</p>
+    <h2 class="airs-h2">Keep the business running while everything changes.</h2>
+    <p class="airs-intro">Attackers' agents turn patches into exploits in hours. Models retire, guardrails go stale, and the application still has to serve customers.</p>
+    <div class="airs-cards">
+      <a class="airs-card" href="cloud-architecture/">
+        <p class="airs-card__title">Architecting AI on cloud platforms</p>
+        <p class="airs-card__body">AI gateways, model routers and tool gateways: put the controls where every request passes.</p>
+      </a>
+      <a class="airs-card" href="design-validation/">
+        <p class="airs-card__title">Validating designs with AI</p>
+        <p class="airs-card__body">Check every change, and the running system, against what was approved.</p>
+      </a>
+      <a class="airs-card" href="guardrails-as-code/">
+        <p class="airs-card__title">Automating guardrail changes</p>
+        <p class="airs-card__body">Version, test against attacks and real traffic, roll out in stages.</p>
+      </a>
+      <a class="airs-card" href="changing-live-systems/">
+        <p class="airs-card__title">Changing a live system</p>
+        <p class="airs-card__body">Evaluate, roll out gradually, degrade rather than stop, agree the risk budget.</p>
+      </a>
+      <a class="airs-card" href="defending-at-speed/">
+        <p class="airs-card__title">Defending at machine speed</p>
+        <p class="airs-card__body">Shrink exposure, make stolen credentials worthless, contain automatically.</p>
+      </a>
+      <a class="airs-card" href="patching-and-crypto/">
+        <p class="airs-card__title">Patching and post-quantum crypto</p>
+        <p class="airs-card__body">Patch what is exposed and exploited first, and start the cryptography inventory now.</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="airs-section airs-section--paper airs-rd-news" id="in-the-wild">
   <div class="airs-wrap">
     <div class="airs-rd-news__head">
       <div>
@@ -94,7 +128,7 @@ search:
   </div>
 </section>
 
-<section class="airs-section airs-section--paper">
+<section class="airs-section airs-section--card">
   <div class="airs-wrap">
     <div class="airs-split2">
       <div>
