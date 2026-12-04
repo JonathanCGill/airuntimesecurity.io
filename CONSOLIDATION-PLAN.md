@@ -1,6 +1,6 @@
 # Consolidation Plan: One Site, Principles First
 
-Status: **draft for review, revision 2**. Nothing has been moved, deleted or redirected yet.
+Status: **draft for review, revision 3**. Nothing has been moved, deleted or redirected yet.
 Prepared 4 December 2026.
 
 ## Decisions so far
@@ -10,15 +10,21 @@ Prepared 4 December 2026.
 - **MASO is retired as a framework.** Its ideas become the principles. The full specification is frozen as a dated reference, not deleted.
 - **New section: AI for the security architect.** How to use AI tooling to assess risk, threat model and review designs, and where not to trust it.
 - **The news stays** as the live part of the site, with verdicts written against the principles instead of MASO control IDs.
+- **The site is organised around the reviewer's question:** traditional controls first, then what AI adds to prevent, detect and respond, and how to make the call under time pressure.
+- **Monitoring agents warn; judges decide.** Monitoring is the default use of AI in runtime security; judges are kept for high-risk applications.
 
-## The aim
+## The question the site answers
 
-**The argument:** prevention fails, so AI risk has to be managed while the system runs. Design for it, watch it, and be able to stop it.
+> As a security reviewer or architect, how do I secure AI that performs complex tasks, at high speed, with real-world impact, when I have limited time to make a decisive and accurate risk-based call? How do I prevent, detect and respond? Which traditional controls do I need, and how do I build on them?
+
+The home page opens with this question. Every kept page helps answer some part of it.
+
+**The answer in one line:** start from the traditional controls you already run, build the AI-specific layer on top for prevent, detect and respond, and make the call quickly with a short set of principles and the right questions.
 
 **Three tests for every page:**
 
 1. **Consolidate.** Is this the only page making this point? If two pages make it, merge them.
-2. **Simplify.** Does an architect need this to design, review, run or stop an AI system? If not, archive it.
+2. **Simplify.** Does a reviewer or architect need this to make the call, or to prevent, detect or respond? If not, archive it.
 3. **Salience.** Does the page open with its one-sentence takeaway, and does it point to the authoritative source (OWASP, NIST, ISO, the reader's regulator) before adding its own view?
 
 ## What exists today
@@ -61,76 +67,106 @@ The site currently uses "Model-as-Judge" on about 147 pages, mostly for what thi
 
 ## Target structure
 
-Seven sections, about 75 pages in the navigation, down from about 320 across both sites.
+Seven top-level sections, about 85 pages in the navigation, down from about 320 across both sites.
 
-### 1. Start (4 pages)
+| Navigation | Contents |
+|---|---|
+| Start | Where to begin, the time-boxed review, should you use AI |
+| Principles | One page |
+| Secure | Foundations (traditional controls), Prevent, Detect, Respond |
+| Apply | Your framework, regulation, standards, design method, worked examples |
+| AI for Architects | Using AI tooling in your own review work |
+| News | The live section, plus analysis |
+| About | About, maturity, changelog, downloads, references, glossary |
+
+### 1. Start (3 pages)
 
 | Page | Source |
 |---|---|
-| Where to begin | Merge `start` and `reading-paths`. One sequence: the argument, the principles page, applying them in your framework, then the news |
+| Where to begin | Merge `start` and `reading-paths`. Restates the question and routes the reader: reviewing a design now, building one, or learning the position. A short paragraph per role replaces the For Your Role section |
+| Reviewing an AI system under time pressure | New, and the most important page after the principles. The questions to ask in the first 30 minutes, the red flags that stop a design, what evidence to demand, and how to land a decision: approve, approve with conditions, or reject. Each question links to the Prevent, Detect or Respond page behind it. Draws on `minimum-viable-airs`, `maso/essentials`, `core/checklist`, SbD `production-readiness` |
 | Should you use AI? | Merge `should-you-use-ai`, SbD `how-to/should-you-use-ai`, `strategy/use-case-filter` |
-| AIRSLite: seven things before you ship | `minimum-viable-airs` |
-| FAQ | `faq`, rewritten around the principles-first position |
 
 ### 2. Principles (1 page, new)
 
-One page, about 2,000 words: the core principles of AI security, with runtime as the emphasis. Each principle gets a number, one sentence, a short paragraph on why it holds, one line on how to check you meet it, its OWASP, NIST and ISO 42001 references, a link to one supporting essay for depth, and a "Seen in the wild" count from the news. Numbered anchors (`#p5`) make each principle citable and give news verdicts a target. This page fixes the house position on the points the site review found contested, so it is written first.
+One page, about 2,000 words: the core principles of AI security, with runtime as the emphasis. Each principle gets a number, one sentence, a short paragraph on why it holds, one line on how to check you meet it, its OWASP, NIST and ISO 42001 references, a link to the Secure page that puts it into practice, and a "Seen in the wild" count from the news. Numbered anchors (`#p5`) make each principle citable and give news verdicts a target. Written first, because it fixes the house position.
 
 | # | Principle | Drawn from |
 |---|---|---|
 | 1 | Decide whether AI is the right tool before securing it | `should-you-use-ai`, `strategy/use-case-filter` |
 | 2 | Know what you deploy: the model, the data, the tools, and where each came from | SbD model selection and provenance pages, `insights/you-dont-know-what-youre-deploying` |
-| 3 | Prevention will fail, so record what every agent and application does, and manage the risk while the system runs | `what-is-ai-runtime-security`, `insights/why-ai-security-is-a-runtime-problem`, `insights/why-guardrails-arent-enough`, `insights/the-flight-recorder-problem`, `extensions/technical/runtime-telemetry-reference` |
-| 4 | Layer the controls: prevent, monitor, decide, contain. Guardrails prevent, monitoring agents warn, the owner (or, at high risk, a judge) decides, the breaker contains | `architecture`, `aso/index`, `core/controls` |
+| 3 | Prevention will fail, so record what every agent and application does, and manage the risk while the system runs | `what-is-ai-runtime-security`, `insights/why-ai-security-is-a-runtime-problem`, `insights/why-guardrails-arent-enough`, `insights/the-flight-recorder-problem` |
+| 4 | Build on the traditional controls, then layer the AI-specific ones: prevent, monitor, decide, contain. Guardrails prevent, monitoring agents warn, the owner (or, at high risk, a judge) decides, the breaker contains | `architecture`, `core/controls`, `infrastructure/README` |
 | 5 | Contain with infrastructure, not instructions, and prove what you can before the action | `insights/why-containment-beats-evaluation`, `insights/infrastructure-beats-instructions`, SbD `core/injection-resistant-design`, `maso/controls/formal-action-verification` |
 | 6 | Every agent has its own identity, and authority does not pass down a chain | `insights/when-agents-talk-to-agents`, `insights/the-orchestrator-problem`, `core/iam-governance` |
-| 7 | Define what the system is for, and let that purpose set its limits. Enforce the purpose structurally first (access, tools, skills, data). Watch behaviour against the purpose through the logs (principle 8), and add model-based monitoring where its inferences add value enough to justify the cost | `insights/containment-through-intent`, `insights/intent-versus-action`, `maso/controls/agentic-task-mandate` |
-| 8 | Monitoring agents warn; judges decide, and only where the risk earns it. Like reading the cockpit voice recorder and the flight data recorder live, a monitoring agent reads the logs across agents and applications and asks whether what the system was told and meant to do matches what it actually did. It warns, giving the application owner the discretion and the reasons to make a choice. A judge, a model that gates or blocks an action, is reserved for high-risk applications, because it costs more, adds delay and makes the call itself. A person remains accountable either way | `maso/controls/comoverlay` (expected vs real), `insights/judge-detects-not-decides` (rewritten), `insights/the-flight-recorder-problem`, `insights/humans-remain-accountable`, `extensions/technical/behavioral-anomaly-detection` |
+| 7 | Define what the system is for, and let that purpose set its limits. Enforce it structurally first (access, tools, skills, data); watch behaviour against it through the logs, and add model-based monitoring where its inferences justify the cost | `insights/containment-through-intent`, `insights/intent-versus-action`, `maso/controls/agentic-task-mandate` |
+| 8 | Monitoring agents warn; judges decide, and only where the risk earns it. Like reading the cockpit voice recorder and flight data recorder live, a monitoring agent reads the logs across agents and applications and asks whether what the system was told and meant to do matches what it did. It gives the application owner the discretion and the reasons to make a choice. A judge, which gates or blocks, is for high-risk applications. A person remains accountable either way | `maso/controls/comoverlay`, `insights/judge-detects-not-decides` (rewritten), `insights/humans-remain-accountable` |
 | 9 | Know who can stop it, and what happens when they do | `pace-resilience`, PACE sections |
-| 10 | Scale the controls to consequence and autonomy. Monitoring suits most systems; judges, human approval and proof before action are added as the consequence rises | `insights/risk-tier-is-use-case`, `core/risk-tiers`, MASO tiers |
+| 10 | Scale the controls to consequence and autonomy. Monitoring suits most systems; judges, human approval and proof before action are added as the consequence rises | `insights/risk-tier-is-use-case`, `core/risk-tiers` |
 
-The supporting essays linked from the page stay in Analysis or the frozen reference; the page itself does not depend on them.
+### 3. Secure (about 18 pages)
 
-### 3. Apply (about 12 pages)
+The core of the site. Every Prevent, Detect and Respond page follows the same four steps, so a reviewer can scan it fast:
 
-How to use the principles inside the reader's own framework and regulation.
+1. **The traditional control** you already have, and the authoritative reference for it.
+2. **What AI changes:** speed, autonomy, non-determinism, natural-language input, chains of agents.
+3. **What to add**, kept to what the principles call for.
+4. **How to check it in a review:** the question to ask and the evidence to expect.
+
+| Group | Page | Source |
+|---|---|---|
+| Foundations | Traditional controls AI depends on | New overview from `infrastructure/controls/*` (7 domains) and `infrastructure/handoff-matrix`: identity and access, secrets, network segmentation, data protection, logging, change and configuration management, vulnerability and supply chain, incident response. What each must already do before AI is added |
+| Foundations | Infrastructure control catalogue | `infrastructure/reference`, catalogue, policy as code, platform patterns (AWS, Microsoft, Databricks). Kept as reference, not frozen: it is the detailed answer to "which traditional controls" |
+| Prevent | Guardrails: what they catch and what they miss | SbD `how-to/selecting-guardrails`, SbD `building/secure-design-guardrails`, `insights/practical-guardrails`, `core/controls/semantic-firewall` |
+| Prevent | Limiting what an agent can do: access, tools, skills, data | `constraining-agents`, `infrastructure/agentic/tool-access-controls`, `infrastructure/agentic/sandbox-patterns` |
+| Prevent | Agent identity and delegation | `core/iam-governance`, `infrastructure/agentic/delegation-chains`, `extensions/technical/nhi-lifecycle` |
+| Prevent | Designing against prompt injection | SbD `core/injection-resistant-design` |
+| Prevent | Proving actions before they run | `maso/controls/formal-action-verification`, condensed |
+| Prevent | Knowing what you deploy: models, tools, skills, MCP servers | `infrastructure/agentic/supply-chain`, SbD model provenance pages, `insights/the-mcp-problem` |
+| Detect | Logging and expected telemetry | SbD `getting-started/expected-telemetry`, `extensions/technical/runtime-telemetry-reference` |
+| Detect | Monitoring agents: expected vs real | `maso/controls/comoverlay`, rewritten as the practical page for principle 8 |
+| Detect | Anomaly detection and the SOC | `extensions/technical/behavioral-anomaly-detection`, `soc-integration`, `log-analysis-pipeline` |
+| Detect | Judges, for high-risk applications | `extensions/technical/model-as-judge-implementation`, `distill-judge-slm`, `core/judge-assurance`, `core/when-the-judge-can-be-fooled`, condensed |
+| Detect | Cost and latency of AI monitoring | `extensions/technical/cost-and-latency` |
+| Respond | Stopping an agent and falling back safely | `pace-resilience`, `core/pace-*`, circuit breaker material |
+| Respond | Incident response for AI | `extensions/templates/ai-incident-playbook`, `infrastructure/controls/incident-response` |
+| Respond | Testing and red teaming | SbD `testing-strategy`, SbD `adversarial-testing`, `maso/red-team/red-team-playbook` (rewritten against the principles) |
+| Respond | Learning from incidents | New, short: feeding incidents and near misses back into limits, telemetry and monitoring. Links to the news |
+
+The SDK (`sdk/*`) stays as one entry under Secure, because it is working code.
+
+### 4. Apply (about 9 pages)
 
 | Page | Source |
 |---|---|
-| Working within your organisation's framework | New. How to map the principles onto an existing control framework, find the gaps, and argue for the runtime ones |
-| The runtime checklist | `maso/essentials` rewritten as about 25 checks grouped under the ten principles, each mapped to OWASP and NIST. No MASO IDs |
+| Working within your organisation's framework | New. Map the principles onto an existing control framework, find the gaps, argue for the runtime ones |
 | Regulation by region | New landing page. EU AI Act (from the crosswalk and risk tiering pages), UK, US federal and state, others. Points to the official text; says which principles each regime touches |
-| Standards at a glance | OWASP LLM and Agentic Top 10, NIST AI RMF, ISO 42001, CSA AICM, MAESTRO: what each is for and when to use it. Replaces the per-control crosswalks |
+| Standards at a glance | OWASP LLM and Agentic Top 10, NIST AI RMF, ISO 42001, CSA AICM, MAESTRO: what each is for and when to use it |
+| The runtime checklist | `maso/essentials` rewritten as about 25 checks grouped under the principles, each mapped to OWASP and NIST. No MASO IDs |
 | Risk classification | SbD `getting-started/risk-classification` reconciled with `core/risk-assessment` |
 | Threat modelling | SbD `threat-modelling` with `extensions/templates/threat-model-template` |
-| Designing expected telemetry | SbD `getting-started/expected-telemetry` |
-| Testing before deployment | Merge SbD `testing-strategy`, `adversarial-testing`, `extensions/templates/testing-guidance` |
 | Production readiness | SbD `getting-started/production-readiness` |
-| Worked examples (LOW to CRITICAL) | One set of five, merged from SbD `how-to/*` examples and `extensions/examples/01` to `05`; verdicts by principle |
+| Worked examples (LOW to CRITICAL) | One set of five, merged from SbD `how-to/*` examples and `extensions/examples/01` to `05`. Each walks through the time-boxed review and ends with the call |
 
-### 4. AI for the Security Architect (about 7 pages, new)
+### 5. AI for Architects (about 7 pages, new)
 
-The section an architect would use in their own work. Sources: SbD `getting-started/design-assurance` (AI design reviewer, its role and limits), `extensions/templates/judge-prompt-examples`, `core/when-the-judge-can-be-fooled`.
+Using AI tooling to make the reviewer faster without making the call for them. Sources: SbD `getting-started/design-assurance`, `extensions/templates/judge-prompt-examples`, `core/when-the-judge-can-be-fooled`.
 
 | Page | Content |
 |---|---|
-| Using AI in security architecture | What AI tooling is good at in architecture work and what it is not. The same rule as the judge: it finds and drafts, a person decides and signs |
+| Using AI in security review | What AI tooling is good at (reading a lot fast, finding what to look at) and what it is not. The same rule as principle 8: it warns and drafts, a person decides and signs |
 | Threat modelling with AI | Feeding a design to a model, getting a structured threat model, checking it against a method, catching what it misses |
 | Design review with AI | Reviewing documents, diagrams and IaC against the principles and your organisation's standards. Deterministic checks first, AI for the rest |
-| Risk assessment with AI | Drafting assessments, testing assumptions, and keeping the scoring with a person |
-| Finding the regulation that applies | Using AI to identify obligations by region, and verifying every one against the official text |
+| Risk assessment with AI | Drafting assessments, testing assumptions, keeping the scoring with a person |
+| Finding the regulation that applies | Identifying obligations by region with AI, and verifying every one against the official text |
 | Securing your own AI tooling | The reviewer reads untrusted content, people anchor on a clean report, confidential designs leave your boundary. Controls for each |
-| Prompt library | Reusable prompts for the tasks above, maintained as one page |
+| Prompt library | Reusable prompts for the tasks above |
 
-### 5. Operate (about 10 pages)
+### 6. News (the live section)
 
-**Monitoring agents: expected vs real**, rewritten from `maso/controls/comoverlay` as the practical page for principle 8. From `extensions/technical`: behavioural anomaly detection, log analysis pipeline, model-as-judge implementation (for high-risk use), distill judge SLM, runtime telemetry reference, SOC integration, behavioural anomaly detection, NHI lifecycle, cost and latency. Plus `extensions/templates/ai-incident-playbook` and `maso/red-team/red-team-playbook` (rewritten against the principles). The SDK stays as one entry (`sdk/*`), because it is working code.
-
-### 6. News and Analysis (the live section)
-
-- **News** keeps its current cadence. Verdict blocks change from "MASO verdict" with control IDs to **"Which principle would have stopped it"**, linking to the principle's anchor (for example `principles.md#p5`) and naming the specific failure point, and the matching OWASP or regulatory reference.
-- **Analysis**: `under-the-headlines` style pieces drawn from the news, plus about eight kept essays: `where-the-attacks-landed`, `the-verification-gap`, `the-mcp-problem`, `the-visibility-problem`, `the-flight-recorder-problem`, `the-evidence-gap`, `the-model-is-optional`, `walkthrough-chevrolet-1-dollar`.
-- The principles page shows a **"Seen in the wild"** count per principle, built from the news and linking to the matching entries, replacing the sections on control pages.
+- **News** keeps its current cadence. Verdict blocks change from "MASO verdict" with control IDs to **"Which principle would have stopped it"**, linking to the principle's anchor (for example `principles.md#p5`), naming the failure point, and giving the traditional control that should have been there, the AI-specific control that was missing, and the matching OWASP or regulatory reference.
+- **Analysis:** `under-the-headlines` style pieces drawn from the news, plus about six kept essays: `where-the-attacks-landed`, `the-verification-gap`, `the-visibility-problem`, `the-evidence-gap`, `the-model-is-optional`, `walkthrough-chevrolet-1-dollar`.
+- The principles page shows a **"Seen in the wild"** count per principle, built from the news.
 
 ### 7. About (6 pages)
 
@@ -141,7 +177,7 @@ The section an architect would use in their own work. Sources: SbD `getting-star
 Published, linked from About and Downloads, out of the main navigation, with a banner: *"Frozen December 2026. Retained for reference; the current position is the Principles."*
 
 - MASO 1.0: overview, 11 control domains, tiers, Comoverlay, risk register, threat intelligence, stress tests, Essentials as ranked.
-- Infrastructure controls (85), catalogue, mappings and platform patterns. Policy as code moves to Operate if analytics show use.
+- Infrastructure standards mappings (OWASP, NIST, ISO, CSF control-by-control crosswalks). The controls themselves stay live under Secure.
 - Single-system control pages (`core/*`) whose substance now lives in the Principles.
 
 ## Archive
@@ -150,10 +186,10 @@ Out of the navigation and the build, moved to `archive/site-2026-12/` with full 
 
 | Section | Pages |
 |---|---|
-| Insights not kept above | about 45 |
+| Insights not kept above | about 48 |
 | Strategy | 13 (use-case filter and progression folded into Start and Apply) |
 | For Your Role | 10 (replaced by a short paragraph per role on Where to begin) |
-| Extensions, technical, not kept under Operate | about 20 |
+| Extensions, technical, not kept under Secure | about 18 |
 | Extensions, regulatory | 13 (EU AI Act content folded into Regulation by region) |
 | Templates not used elsewhere | data retention, model card, vendor questionnaire |
 | `fast-lane`, `select`, `quick-start`, `library`, `implementation-guide` | 5 (`select` kept if analytics show use) |
@@ -170,11 +206,11 @@ Out of the navigation and the build, moved to `archive/site-2026-12/` with full 
 
 | Phase | Work | Output |
 |---|---|---|
-| 0. Decide | Check analytics on both sites. Confirm: MASO retired and frozen, the judge position for agent actions, the principles' name | Confirmed page list |
+| 0. Decide | Check analytics on both sites. Confirm: MASO retired and frozen, the principles' name | Confirmed page list |
 | 1. Principles | Write the one principles page | Live beside the old site |
-| 2. Import | Bring SbD content into this repository: Apply pages, AI for the Architect sources, archived build pages | Everything in one repository |
+| 2. Import | Bring SbD content into this repository: Secure and Apply sources, AI for Architects sources, archived build pages | Everything in one repository |
 | 3. News | Change the verdict format to principles, update `hooks/news.py` (scoreboard by principle, "Seen in the wild" counts on the principles page), leave archived verdicts as they are | News running on the principles |
-| 4. New sections | Write Apply, AI for the Security Architect, rewrite Start and Home | The new site |
+| 4. New sections | Write the Secure pages (traditional control, what AI changes, what to add, how to check), the time-boxed review page, Apply, AI for Architects; rewrite Start and Home around the question | The new site |
 | 5. Prune and freeze | Move archived pages out, freeze MASO and the control pages with banners, add redirects, new navigation | Simplified site |
 | 6. Close SbD | Redirect the domain, archive the repository | One site |
 
@@ -183,7 +219,6 @@ Each phase is a separate commit and can be published on its own. The site works 
 ## Open questions
 
 1. **Analytics.** Which pages carry the traffic? This confirms or overrides the archive list.
-2. **The judge's role for agent actions.** Proposed: the judge flags; a fixed rule or a person makes the call; for agent actions, a fast check may hold the action until that call is made.
-3. **A name for the principles.** Something short and citable, for example *The AIRS Principles* or *Runtime Principles*.
-4. **The training portal** (airuntimesecurity.co.za) draws on both sites. Does it stay, and which pages does it link to?
-5. **SbD repository write access.** Redirecting and archiving it needs the repository attached to a session with push access.
+2. **A name for the principles.** Something short and citable, for example *The AIRS Principles* or *Runtime Principles*.
+3. **The training portal** (airuntimesecurity.co.za) draws on both sites. Does it stay, and which pages does it link to?
+4. **SbD repository write access.** Redirecting and archiving it needs the repository attached to a session with push access.
