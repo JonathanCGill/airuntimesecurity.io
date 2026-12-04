@@ -75,7 +75,7 @@ One page, about 2,000 words: the core principles of AI security, with runtime as
 | 4 | Layer the controls: prevent, detect, decide, contain | `architecture`, `aso/index`, `core/controls` |
 | 5 | Contain with infrastructure, not instructions, and prove what you can before the action | `insights/why-containment-beats-evaluation`, `insights/infrastructure-beats-instructions`, SbD `core/injection-resistant-design`, `maso/controls/formal-action-verification` |
 | 6 | Every agent has its own identity, and authority does not pass down a chain | `insights/when-agents-talk-to-agents`, `insights/the-orchestrator-problem`, `core/iam-governance` |
-| 7 | Declare intent, then check behaviour against it | `insights/containment-through-intent`, `insights/intent-versus-action` |
+| 7 | Define what the system is for, and let that purpose set its limits. Enforce the purpose structurally first (access, tools, skills, data); use a model to watch behaviour against it where it can infer from signals structure cannot express | `insights/containment-through-intent`, `insights/intent-versus-action`, `maso/controls/agentic-task-mandate` |
 | 8 | A model can flag; a rule or a person decides, and a person is accountable | `insights/judge-detects-not-decides` (revised for agent actions), `insights/humans-remain-accountable` |
 | 9 | Know who can stop it, and what happens when they do | `pace-resilience`, PACE sections |
 | 10 | Scale the controls to consequence and autonomy | `insights/risk-tier-is-use-case`, `core/risk-tiers`, MASO tiers |
