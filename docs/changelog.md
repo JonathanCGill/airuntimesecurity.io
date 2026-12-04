@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Every page now uses the home page's warm paper background. Material's default scheme had been resetting documentation pages to white. Diagrams are framed as cards on the paper.
+
 ### Added
 - **Assessing an AI Design End to End** (`assessment.md`). A complete assessment in five stages: frame (with what changes when the model is in your cloud, a provider's cloud or SaaS, or on a local server), map the nine integration points, check prevent, detect and respond at each, assess the foundations, then rate findings and decide, with a report template. New diagram `ai-integration-points.svg`. Now the home page's main entry point.
 - **Coverage of the main frameworks in one place.** New pages: `checklist.md` (one checklist of best practice by lifecycle stage and tier, tagged with OWASP LLM, OWASP Agentic and UK Code items), `coverage.md` (every item of the OWASP LLM and Agentic Top 10s, the UK AI Cyber Security Code of Practice, NIST AI RMF, NIST AI 100-2, Google SAIF and MITRE ATLAS, mapped to the page that covers it), `people.md` (shadow AI, deepfake fraud, over-trust and approval fatigue, training by group, transparency to users) and `classic-ml.md` (evasion, poisoning, extraction and privacy attacks on fraud, credit and detection models). New sections: output handling in `guardrails.md`, messages between agents in `agent-identity.md`, AI-written code in `supply-chain.md`, privacy and end of life in `data.md`, computer-use agents in `limiting-agents.md`, and agents that go rogue in `monitoring.md`.

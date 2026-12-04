@@ -1,7 +1,10 @@
 /* ── Colour scheme: warm paper, ink text, ink-blue accent ──
    The whole site shares the editorial palette. Tokens live alongside
-   the redesign tokens (--ink, --paper, ...) defined in redesign.css. */
-:root {
+   the redesign tokens (--ink, --paper, ...) defined in redesign.css.
+   The scheme selector is needed: Material sets --md-default-bg-color to
+   white on [data-md-color-scheme="default"], which beats :root. */
+:root,
+[data-md-color-scheme="default"] {
   --md-default-bg-color: #f7f5f1;            /* warm paper */
   --md-default-bg-color--light: #fffdfa;
   --md-default-fg-color: #1d1d1f;            /* ink */
@@ -174,6 +177,15 @@ img[src$=".svg"] {
   display: block;
   margin: 1.5rem auto;
   max-width: 38rem;
+}
+
+/* Diagrams sit on the warm paper as cards, like the home page's cards.
+   The SVGs carry their own white background, so frame them rather than
+   leave a bare white block on the paper. */
+.md-typeset img.arch-diagram {
+  background: var(--md-default-bg-color--light);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 6px;
 }
 
 /* Hero concept diagram: compact, centred, minimal vertical spacing */
