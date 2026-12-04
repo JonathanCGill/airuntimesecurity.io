@@ -177,7 +177,7 @@ Provides independent scientific validation for many of the risk categories addre
 
 ### EU AI Act
 
-The first comprehensive AI regulation by a major jurisdiction. Risk-based approach with key milestones: February 2025 (AI literacy requirements and prohibited AI uses), August 2025 (GPAI model transparency/documentation), August 2026 (full high-risk AI system compliance). Penalties up to EUR 35 million or 7% of global annual turnover.
+The first comprehensive AI regulation by a major jurisdiction. Risk-based approach with key milestones: February 2025 (AI literacy requirements and prohibited AI uses), August 2025 (GPAI model transparency/documentation), August 2026 (Article 50 transparency obligations), and, after the Digital Omnibus (Regulation (EU) 2026/1744) deferral, December 2027 for stand-alone Annex III high-risk systems and August 2028 for AI embedded in Annex I products. Penalties up to EUR 35 million or 7% of global annual turnover.
 
 This framework's regulatory mapping covers Articles 9, 14, and 15 - risk management, human oversight, and robustness.
 

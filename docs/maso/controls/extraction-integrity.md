@@ -123,7 +123,7 @@ Extraction integrity sits between several existing domains and does not replace 
 
 **Data Protection (DP).** DP-1.6 mandates classification metadata propagation on the bus. EI-2.5 extends that to extraction metadata. DP-2.5 covers derived data reclassification when fields are combined; EI-2.6 covers confidence degradation over the same handoffs. Both apply where an extracted field enters a combination.
 
-**Observability (OB).** OB-2.1 captures the decision chain. The extraction provenance record in EI-1.3 is the extraction-specific contribution to that chain. OB-2.5a (context utilisation monitoring) is relevant where an extraction agent processes very large documents that can saturate context and degrade extraction reliability.
+**Observability (OB).** OB-2.1 captures the decision chain. The extraction provenance record in EI-1.3 is the extraction-specific contribution to that chain. EC-1.9 (token budget monitoring) is relevant where an extraction agent processes very large documents that can saturate context and degrade extraction reliability.
 
 **Execution Control (EC).** EC-2.5 (judge) evaluates whether an action is within declared bounds. For actions on extracted data, the judge must have visibility to the confidence and cross-reference status, not just the extracted value. Without that visibility, the judge cannot distinguish a verified field from a probabilistic reading.
 

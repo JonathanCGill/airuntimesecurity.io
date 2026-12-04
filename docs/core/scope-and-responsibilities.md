@@ -57,7 +57,7 @@ Each function below owns something MASO depends on or touches. For each one: wha
 
 - **Owns**: The code and internal controls of products you buy: SaaS agents, hosted MCP servers, model APIs, SDKs, and agent platforms.
 - **MASO gives them**: A specific list of runtime requirements to meet and evidence, through [Shared Responsibility](shared-responsibility.md) and the [vendor assessment questionnaire](../extensions/templates/vendor-assessment-questionnaire.md).
-- **MASO needs from them**: Evidence the controls exist, disclosure of agentic capability ([AT-2.14](../maso/controls/agentic-task-mandate.md)), and notice of fixes, including silent ones with no CVE.
+- **MASO needs from them**: Evidence the controls exist, disclosure of material findings about the model ([MC-2.9](../maso/controls/model-cognition-assurance.md)), and notice of fixes, including silent ones with no CVE.
 - **Seen in the news**: [SalesBleed in Salesforce Agentforce](../news.md#2026-09-24-salesbleed-turns-a-public-web-to-lead-form-into-zero-click-crm-exfiltration) &middot; [Mittwald's MCP server](../news.md#2026-11-07-a-german-web-hosts-mcp-server-handed-an-intruder-56-customers-session-tokens) &middot; [MCP SDK OAuth issuer confusion](../news.md#2026-10-23-the-mcp-server-picks-the-authorization-server-and-two-official-sdks-and-opencode-trusted-the-choice)
 
 ### Enterprise identity and platform security { #enterprise-identity }
@@ -137,7 +137,7 @@ Internal audit is not in the matrix because it is independent of all of it: audi
 |----------|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | Declare and approve the agent's mandate ([AT-1.1](../maso/controls/agentic-task-mandate.md)) | **A**, R | C | C | | | | C | |
 | Assign the risk tier ([Risk Tiers](risk-tiers.md)) | R | C | | | | | **A** | |
-| Accept residual risk ([AT-2.15](../maso/controls/agentic-task-mandate.md)) | **A**, R | C | | | | | C | |
+| Accept residual risk ([MC-2.7](../maso/controls/model-cognition-assurance.md)) | **A**, R | C | | | | | C | |
 | Specify the MASO controls for the tier | C | **A**, R | C | | | | C | |
 | Issue and scope agent identities ([Identity & Access](../maso/controls/identity-and-access.md)) | C | **A** | C | R | | | | |
 | Build sandboxes, egress limits, and blast-radius caps ([EC-2.2, EC-2.18, EC-3.1](../maso/controls/execution-control.md)) | I | **A** | R | | | | | |

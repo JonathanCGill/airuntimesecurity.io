@@ -39,7 +39,7 @@ nav_active: library
     <div class="airs-cards airs-cards--roles">
       <a class="airs-card" href="/infrastructure/">
         <p class="airs-card__title">Infrastructure</p>
-        <p class="airs-card__body">Eighty controls across seven domains plus agentic extensions, with standards mappings and platform patterns for AWS, Azure, and Databricks.</p>
+        <p class="airs-card__body">85 controls across 11 domains, including agentic extensions, with standards mappings and platform patterns for AWS, Azure, and Databricks.</p>
         <span class="airs-card__more">Open infrastructure &rarr;</span>
       </a>
       <a class="airs-card" href="/strategy/">

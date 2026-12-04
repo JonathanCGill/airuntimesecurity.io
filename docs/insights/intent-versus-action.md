@@ -19,12 +19,12 @@ An agent action can be judged against three different standards. They are not in
 | Reference point | The question it answers | Where it lives | What it catches |
 |-----------------|------------------------|----------------|-----------------|
 | **Declared intent** | What is this agent for? | [OISpec](../maso/controls/objective-intent.md), OI-1.1, OI-2.1 | Goal drift, satisfying the letter of the objective while missing its point, emergent outcomes that comply per-agent and fail in aggregate |
-| **Authorised means** | How is it permitted to get there? | [Agent mandate](../maso/controls/agentic-task-mandate.md), AT-1.4, AT-2.7 | Creative substitution, sequence violation, blocked tool attempts as reconnaissance |
+| **Authorised means** | How is it permitted to get there? | [Agent mandate](../maso/controls/agentic-task-mandate.md), EC-1.2, AT-2.7 | Creative substitution, sequence violation, blocked tool attempts as reconnaissance |
 | **Observed baseline** | What does it normally do? | [Baseline and anomaly scoring](../maso/controls/observability.md), OB-2.2, OB-2.3 | Novelty nobody thought to specify, slow drift within per-action tolerance |
 
 **Declared intent is normative.** It is written by a human before the run, versioned, and immutable while the agent executes. Its weakness is that it can only catch what someone thought to write down. An OISpec is a hypothesis about what could go wrong, and every hypothesis has an edge.
 
-**Authorised means is structural.** A tool that is not provisioned cannot be invoked no matter how the model reasons, which is why AT-1.4 requires infrastructure-layer enforcement rather than instructions in a prompt. Its weakness is that it governs the vocabulary of actions, not their pattern: an agent using only authorised tools, in the authorised order, can still do something no operator would recognise.
+**Authorised means is structural.** A tool that is not provisioned cannot be invoked no matter how the model reasons, which is why EC-1.2 requires infrastructure-layer enforcement rather than instructions in a prompt. Its weakness is that it governs the vocabulary of actions, not their pattern: an agent using only authorised tools, in the authorised order, can still do something no operator would recognise.
 
 **Observed baseline is empirical.** It is the only one of the three that knows what this particular agent, in this particular deployment, actually does on an ordinary Tuesday. Its weakness is that it has no concept of *should*. A baseline learned during a period of compromise encodes the compromise as normal, and a baseline is silent about an action that is unremarkable and wrong.
 
@@ -91,7 +91,7 @@ The instruction this gives is not that content evaluation is worthless. It is th
 For a team implementing at Tier 2 or above, the sequence is not complicated, and it does not start with tooling.
 
 1. **Write the intent down.** An agent with no OISpec cannot be evaluated for drift, only for errors. Start with the HIGH and CRITICAL workflows, where a vague specification is most expensive.
-2. **Enforce the means structurally.** Tool allow-lists at the infrastructure layer, not in the prompt (AT-1.4). Log the blocked attempts (AT-1.6): a single one is noise, an accumulation is reconnaissance.
+2. **Enforce the means structurally.** Tool allow-lists at the infrastructure layer, not in the prompt (EC-1.2). Log the blocked attempts (AT-1.6): a single one is noise, an accumulation is reconnaissance.
 3. **Record the action, not the summary.** Full tool-call sequences with parameters and return values (AT-1.5). The comparison in step 5 is impossible without them.
 4. **Reconcile the mandate against the environment before the run.** Enumerate egress, resolve the names in the scenario, and fail closed on a mismatch. This is the step that four frontier labs skipped.
 5. **Build the baseline yourself.** As of RSAC 2026, no major endpoint or identity vendor shipped agent behavioural baselining, and that has not changed. The absence of a product does not make the control optional; it makes the build decision explicit. The data you need is already in the artefacts from steps 2 and 3.

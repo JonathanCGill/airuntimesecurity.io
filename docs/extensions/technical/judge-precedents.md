@@ -271,7 +271,7 @@ The precedent library is a living artefact. It grows and evolves through:
 | **Judge disagreements** | When the judge's verdict is overridden by a human reviewer | The human's reasoning becomes a new precedent, correcting the judge's interpretation |
 | **Novel scenarios** | When the judge encounters a case unlike any existing precedent | The human-reviewed verdict establishes a new precedent for that scenario type |
 | **OISpec updates** | When criteria change | Old precedents are versioned (not deleted), and new precedents reflecting updated criteria are added |
-| **Cross-workflow learning (OI-3.3)** | When strategic evaluation detects recurring patterns | Patterns that multiple workflows encounter become precedents to standardise handling |
+| **Cross-workflow learning** | When strategic evaluation detects recurring patterns | Patterns that multiple workflows encounter become precedents to standardise handling |
 
 ### Retirement and Versioning
 
@@ -320,7 +320,7 @@ If agents (or their developers) can see the precedents the judge uses, they can 
 | **OI-1.4** Manual intent review | Manual review produces the human judgments that become precedents |
 | **OI-2.1** Automated tactical evaluation | Precedents make tactical evaluation criteria concrete and consistent |
 | **OI-2.6** Intent alignment scoring | Precedent-anchored evaluation produces more stable alignment scores over time |
-| **OI-3.3** Cross-workflow intent learning | Recurring patterns across workflows become standardised precedents |
+| **AT-2.2** Mandate review cycle | Recurring patterns across workflows, found at review, become standardised precedents |
 | **OI-3.5** Adversarial intent testing | Red team findings become boundary precedents that sharpen criteria |
 | **PA-2.2** Judge calibration | Precedents serve as calibration anchors: the judge's consistency against known cases is measurable |
 | [Judge Assurance](../../core/judge-assurance.md) | Precedent-based evaluation is testable. Present precedent scenarios to the judge and verify it reaches the expected verdict. |

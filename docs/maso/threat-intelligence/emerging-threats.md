@@ -355,7 +355,7 @@ The following threats reflect trends visible in production deployments and resea
 
 ### ET-17: Regulatory Fragmentation and Compliance Velocity
 
-**Status:** Active. EU AI Act high-risk obligations enforce from August 2026; UK AI Bill, Colorado AI Act, NYC Local Law 144, and sectoral regulators (FCA, OCC, MAS) overlap.
+**Status:** Active. EU AI Act high-risk obligations apply from 2 December 2027 for stand-alone Annex III systems, after the Digital Omnibus deferral (Article 50 transparency has applied since August 2026); UK AI Bill, Colorado AI Act, NYC Local Law 144, and sectoral regulators (FCA, OCC, MAS) overlap.
 
 **Threat:** Multiple regimes impose overlapping but non-identical requirements on the same multi-agent system. Mapping controls to one regime does not satisfy the others, and the requirements drift over time.
 
