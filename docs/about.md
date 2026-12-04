@@ -38,7 +38,7 @@ Security reviewers and architects who have to make a risk-based call on an AI sy
 Be clear-eyed about the weight to put on this guidance:
 
 - **The principles draw on established practice**: least privilege, zero trust, logging, resilience planning, system safety analysis, and the published AI security work of OWASP, NIST, Meta, Google DeepMind, Simon Willison and others. The references on each page say where.
-- **They have been checked against public incidents, retrospectively.** The [News](news.md) page and the [incident tracker](archive/maso/threat-intelligence/incident-tracker.md) ask whether the controls would have prevented or contained each incident. That shows the controls address real attack patterns. It does not prove they work in your environment.
+- **They have been checked against public incidents, retrospectively.** The [News](news.md) page and the [Incident Register](incidents.md) ask whether the controls would have prevented or contained each incident. That shows the controls address real attack patterns. It does not prove they work in your environment.
 - **They have not been validated in a measured deployment.** There is no study showing these controls reduce incidents by a known amount. Treat the guidance as a well-reasoned starting point, not a proven standard.
 - **They are not a certification or a compliance framework.** Use your organisation's framework and the applicable regulation first ([Frameworks and Regulation](frameworks-and-regulation.md)).
 
@@ -48,7 +48,7 @@ Until December 2026 this site published the **AI Runtime Security (AIRS)** frame
 
 The two have been merged into this site and cut down to about thirty pages, built around principles rather than a framework of its own. The reasoning: an architect will use their own organisation's framework and the regulation where they operate before any external one, and has no time to read a dozen published frameworks. So the site covers the key topics those frameworks share in one place, in practical terms, and points to them as references. The [Framework Coverage Map](coverage.md) shows where each framework item is covered, and [The Architect's Checklist](checklist.md) turns them into one list.
 
-The earlier content is kept, unmaintained, in the **[archive](archive/README.md)**, so links and citations keep working and the detail is there for anyone who wants it. The News page still references MASO controls in its verdicts for now.
+The specific detail from the earlier pages that a reviewer needs, such as credential lifetimes, delegation rules, monitoring profiles, threat descriptions and the incident record, has been folded into the current pages. Old URLs redirect to the page that now covers the topic. News verdicts link to the section of the site that describes each control.
 
 ## Terms used on this site
 

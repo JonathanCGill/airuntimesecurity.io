@@ -41,13 +41,29 @@ Treat the AI rollout as the deadline for permissions hygiene you have been defer
 - Keep tenants, customers and business units in separate indexes or with enforced filters. A shared vector store with a filter applied only in the prompt is a cross-customer leak waiting to happen.
 - Test it: ask, as a user without access, for a document you know exists.
 
+The most reliable pattern is a check after the similarity search and before anything enters the prompt: each returned chunk carries its source document's permissions, and the retriever drops any the requesting user cannot open. Role-based retrieval scopes (engineering users search engineering content) are a practical first step that maps to existing groups; per-chunk permissions are finer but harder to maintain.
+
 ### Minimise what the model sees
 
 - Send the model only the fields the task needs. A customer-service assistant rarely needs full card numbers or dates of birth.
 - Mask or tokenise identifiers before they reach a third-party model where the task allows.
 - Check the provider's terms for retention and use of prompts for training, and choose enterprise terms that rule it out.
+- Use a simple classification at every point data crosses into or out of the AI: **public** (no restriction), **internal** (log normally), **confidential** (personal and financial data: redact from logs, permission-checked retrieval) and **restricted** (credentials, health records, legally privileged material: kept out of the model's context entirely, never logged in plain text).
+- Detect personal data with a mix of methods: patterns for structured data such as card and account numbers, named-entity recognition for names and places, and classifiers for sensitive topics such as health. Each misses things the others catch.
+- **Combining data can raise its classification.** An agent that joins two internal sources can produce something confidential. Check outputs that combine sources, and let classification labels travel with data between agents; reject messages that arrive without one.
+- **Protect the copies.** Data sent to a judge or monitoring model carries the same sensitivity as the original; tokenise personal data first, since the judge rarely needs real names.
+
+Where agents touch databases, let the database enforce the limits, because it holds even when the agent is fooled:
+
+- give agents **stored procedures or parameterised queries**, never free-form SQL;
+- use **row-level security** so the agent can read only rows within its scope;
+- keep **constraints** (foreign keys, checks, uniqueness) as the last word on business rules;
+- point read-only agents at **read replicas**, so writing is impossible, not merely forbidden;
+- return **plain success or failure** to the agent, not error messages that reveal the schema.
 
 ### Govern the new stores
+
+Vector stores need the same basics as any database: encryption at rest and in transit, authenticated access only, a private network segment reachable only from the application, logged queries with the caller's identity, and tested backups. Keep a hash of each document and embedding at ingestion and check it periodically (at CRITICAL, at query time), so tampering is caught.
 
 Prompts, conversation logs, embeddings, vector databases and agent memory are data stores. Classify them at the highest classification of anything in them, apply retention rules, control access, and include them in deletion requests. Embeddings are not anonymised: research has shown text can often be substantially recovered from its embedding, so protect them like the source text.
 
@@ -69,6 +85,21 @@ Retrieval is where most organisations are exposed today, because the sources are
 - **Sanitise on ingestion**: strip hidden text, invisible Unicode, white-on-white content, metadata instructions and active content.
 - **Label untrusted content** in the prompt and design the system so it cannot act on instructions found there ([Prompt Injection](prompt-injection.md)).
 - **Watch for change**: sudden edits to frequently retrieved documents, or new documents that rank highly for sensitive queries, deserve a look.
+- **Approve sensitive sources.** Require a person to approve ingestion of confidential material, and log every ingestion: source, time, chunks, approver.
+- **Flag instruction-like text at ingestion** ("ignore previous instructions", "you are now", "system prompt", unusual markup) for review rather than blocking it, since a security manual may legitimately contain those phrases.
+- **Plant canaries.** Put harmless test instructions in the corpus and check the model never follows them.
+
+### Memory
+
+Agent memory comes in several forms, each with its own risk: the **current context** (long conversations can be steered gradually, or flooded until the system instructions are pushed out); **history** of past sessions; **learned facts and preferences** about a user; **learned habits** about which tools to use; and **shared memory** used across users. Attackers can plant a false "memory" through a document or web page that lies dormant until a later session, or plant records that steer which tools the agent picks.
+
+- Scope memory to one user and one agent. Agents never read or write each other's memory directly.
+- Filter content before it is written, and tag every write with its source (conversation turn, document URL, tool output, agent).
+- Let users and administrators see, edit and delete stored memories, and log reads and writes.
+- Give memories an expiry, and merge or flag near-duplicates, which can be a sign of poisoning.
+- **Clear memory when an account is recovered.** Rotating credentials after a compromise does not remove what the attacker planted in memory.
+- Re-state the system instructions periodically in long sessions, summarise old turns, limit session length, and alert as the context approaches its limit, where model behaviour degrades.
+- Do not share a response cache across users: key it to the user and the input, not the input alone.
 
 ## Leakage: what leaves
 
@@ -87,6 +118,12 @@ What to add:
 - **Egress restricted to named destinations** for agents, and external image rendering disabled where it is not needed.
 - **Logs protected at the classification of their content**, with sensitive fields masked where full text is not needed.
 - **Monitoring for unusual data movement**: volume read per task, destinations, and data read in one session and sent in another ([Monitoring](monitoring.md)).
+- **Scan messages between agents** for personal data, credentials and financial or health data, and block any message above the receiving agent's classification.
+- **Use your existing data loss prevention in both directions.** Network, email and endpoint controls can stop sensitive data reaching an agent that should not have it, and catch what leaves by a route the AI controls missed. Each catch by the outer layer is a sign the inner one needs tightening.
+- **Cut access fast on a data alert.** At HIGH and above, data loss, fraud or database anomaly alerts (bulk reads, tables normally untouched) should be able to cut an agent's data access within about 30 seconds, at the credential or network layer.
+- **Do not rely on the prompt to keep the prompt secret.** Telling a model not to reveal its system prompt helps a little; the real controls are keeping secrets out of it and checking output for prompt fragments.
+
+Set a maximum retention for conversation history per tier, purge automatically beyond it, let users delete their own history, and at HIGH and above consider replacing detailed history with summaries.
 
 ## Privacy
 
@@ -108,6 +145,8 @@ When an AI system, model or vendor is retired, its data does not retire itself:
 
 ## Questions for the review
 
+- Can an agent run free-form queries, or only fixed procedures and parameterised queries, under row-level security?
+- Is memory scoped per user and agent, tagged with its source, and cleared on account recovery?
 - Has a data protection impact assessment been done where personal data is involved, and can personal data be erased if requested?
 - What happens to models, embeddings, logs and memory when the system is retired?
 - What data sources can the AI reach, and when were their permissions last reviewed?
@@ -117,10 +156,6 @@ When an AI system, model or vendor is retired, its data does not retire itself:
 - How are prompts, conversation logs, embeddings and memory classified, retained and deleted?
 - Which channels can carry data out, and which of them are checked?
 - What do the model provider's terms say about retention and training on your data?
-
-## Detail
-
-The earlier version of this site covered these in more depth: [Data Protection (MASO)](archive/maso/controls/data-protection.md), [Data Protection (infrastructure)](archive/infrastructure/controls/data-protection.md), [RAG Security](archive/extensions/technical/rag-security.md), [Memory and Context](archive/core/memory-and-context.md).
 
 !!! info "References"
     - [OWASP Top 10 for LLM Applications 2025 (LLM02 Sensitive Information Disclosure, LLM04 Data and Model Poisoning, LLM08 Vector and Embedding Weaknesses)](https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/)

@@ -61,6 +61,15 @@ Open-weight models served on your own servers, cluster or GPUs, or a model you t
 - **You gain:** data never leaves your environment, full logs, full control of versions and configuration, and no dependence on a provider's terms or retirement schedule.
 - **Typical gaps:** model servers exposed without authentication; serving frameworks left unpatched; weights downloaded without provenance checks, or in formats that run code on load ([Supply Chain](supply-chain.md)); no guardrails, because the provider's safety layer is not there; no one watching for misuse.
 
+Self-hosting an open-weight model is a deliberate trade, and often a legitimate one (data residency, latency, cost at scale). Make it explicitly:
+
+- **Nobody can recall or patch it for you.** A provider can withdraw or fix a hosted model; weights you hold are yours to maintain, and nobody pushes safety updates to them.
+- **Safety training is fragile.** Safeguards on open-weight models can be removed quickly and cheaply, and fine-tuning, quantisation or converting formats can weaken them by accident. Re-test safety behaviour after any of these.
+- **Your guardrails are the only guardrails.** Run them as a separate service in front of the model, not as instructions inside it.
+- **You see only what you instrument.** Hosted services come with usage dashboards and abuse signals; a self-hosted model shows nothing you have not built.
+- **Keep the judge independent.** A common pattern is to serve the main workload on a self-hosted model for sovereignty or cost, and run the judge on a different model. A judge on a weakened open-weight model is worse than none, because it gives false assurance.
+- **Budget for it.** A HIGH use case on a self-hosted model needs more people, tooling and testing than the same use case on a managed platform.
+
 Fine-tuning a model on a managed platform sits between 3 and 4: the provider runs the infrastructure, but the training data and the resulting model's behaviour are yours ([Data](data.md)).
 
 ## Who owns what
@@ -104,6 +113,26 @@ Take the controls for that tier: data permissions, injection design, limits on a
 | **The vendor provides it** | Verify through assessment and contract | Certifications (for example ISO/IEC 42001, ISO 27001, SOC 2), documentation, contract terms, your own testing where allowed |
 | **Nobody provides it** | Compensate, reduce scope, or accept | A recorded decision with an owner |
 
+Behind this sit five parties, whatever the deployment model: the **cloud provider** (infrastructure and tenancy isolation), the **model provider** (training, model integrity, safety evaluation), the **orchestrator** (the layer joining models to tools, memory and other agents), the **application provider** (prompts, guardrails, business logic, the actions available) and you, the **AI customer** (fitness for the use case, the data you feed in, monitoring outcomes, and accountability to your own customers and regulators). When you build, you hold most of these roles; when you consume, you hold the last one, and the control does not disappear, it changes hands. A vendor owning a control reduces what you implement, not what you are accountable for.
+
+### Questions for the vendor
+
+Scale the depth to the tier: the basics at LOW, most of this at MEDIUM, all of it at HIGH, and all of it with independent verification at CRITICAL.
+
+| Area | Ask |
+|---|---|
+| **Assurance** | Certifications and their scope (ISO/IEC 27001, ISO/IEC 42001, SOC 2 Type II); last penetration test and open critical or high findings; any independent AI security assessment |
+| **Data** | What is processed, and where; encryption; who at the vendor can see it and how that is logged; retention of inputs, outputs and logs, whether it can be turned off, and the deletion process and timescale; whether your data trains or improves models or is shared, and whether that can be ruled out in the contract |
+| **Model** | Which models, from whom, and which version; whether the version can be pinned; built-in safety measures, whether you can configure them, and their known error rates; how drift is monitored |
+| **Access and logs** | Single sign-on and MFA; how API keys are issued, scoped and rotated; what is logged, whether logs are tamper-evident and can be exported to your SIEM, and for how long |
+| **Change** | How model and behaviour changes are announced, the notice period for breaking changes, whether you can opt out or stay on a version, and the deprecation policy |
+| **Incidents** | Notification commitment and how it is delivered; breaches in the last three years and what changed; vulnerability disclosure or bug bounty programme |
+| **AI-specific** | Protection against prompt injection and testing against adversarial input; output filtering; how it behaves when it does not know; source attribution for retrieval; whether decision rationale can be logged |
+| **Continuity and exit** | Availability commitment and record; recovery time and point; failover and regions; what data comes back on exit, in what format, and how hard migration would be |
+| **Contract** | Liability for outputs; IP indemnity; audit rights; data processing agreement; governing jurisdiction |
+
+Score each area, note critical issues, and record the decision and any conditions. The CSA AI Consensus Assessment Initiative Questionnaire (AI-CAIQ) covers similar ground if your organisation uses CSA material.
+
 ### 4. Close the gaps
 
 When a control the tier needs is not available in the deployment model:
@@ -140,10 +169,6 @@ Most organisations use all four at once. The goal is not one model for everythin
 - For managed platforms: are logging, guardrails and private networking actually switched on for this application?
 - For self-hosted: who patches the serving software, where did the weights come from, and what replaces the provider's safety and abuse monitoring?
 - What do the contract and settings say about data retention, training use, region and incident notification?
-
-## Detail
-
-The earlier version of this site covered this as a five-actor model: [Shared Responsibility for AI Systems](archive/core/shared-responsibility.md), [Open-Weight Models Shift the Burden](archive/insights/open-weight-models-shift-the-burden.md), [Vendor Assessment Questionnaire](archive/extensions/templates/vendor-assessment-questionnaire.md).
 
 !!! info "References"
     - [AWS: Generative AI Security Scoping Matrix](https://aws.amazon.com/ai/generative-ai/security/scoping-matrix/)

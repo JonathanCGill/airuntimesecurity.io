@@ -179,11 +179,16 @@ def main() -> int:
     mode.add_argument("--write", action="store_true")
     args = ap.parse_args()
 
-    f = facts()
-    problems = audit_domains(args.write) + apply_rules(f, args.write) + tier2_cumulative(f, args.write)
     links = broken_readme_links()
-
-    print("Derived figures: " + ", ".join(f"{k}={v}" for k, v in f.items()))
+    if CONTROLS.exists():
+        f = facts()
+        problems = audit_domains(args.write) + apply_rules(f, args.write) + tier2_cumulative(f, args.write)
+        print("Derived figures: " + ", ".join(f"{k}={v}" for k, v in f.items()))
+    else:
+        # The archived MASO pages these figures come from have been removed;
+        # only the README link check still applies.
+        problems = []
+        print("Archived MASO controls not present: checking README links only.")
     if args.write:
         for p in problems:
             print(f"fixed: {p}")

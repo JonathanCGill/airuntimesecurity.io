@@ -243,6 +243,10 @@ BADGE_ROW = re.compile(rf"^(\| \*\*({ID})\*\* [^|]+?)( \|)", re.M)
 def on_config(config, **kwargs):
     global _priorities, _definitions, _controls
     docs_dir = Path(config["docs_dir"])
+    if not (docs_dir / PRIORITIES_SRC).exists():
+        # The archive has been removed: nothing to badge or validate.
+        _priorities, _definitions, _controls = {}, {}, {}
+        return config
     data = yaml.safe_load((docs_dir / PRIORITIES_SRC).read_text(encoding="utf-8"))
     _priorities = data.get("controls", {})
     _definitions = data.get("definitions", {})
@@ -254,6 +258,8 @@ def on_config(config, **kwargs):
 
 def on_page_markdown(markdown, page, config, files, **kwargs):
     src = page.file.src_uri
+    if not _controls:
+        return markdown
     if src == ESSENTIALS_SRC:
         for marker, render in (
             ("<!-- MASO_PRIORITY_COUNTS -->", render_counts),

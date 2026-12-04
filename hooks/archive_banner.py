@@ -15,12 +15,10 @@ import posixpath
 
 ARCHIVE_DIR = "archive/"
 
-# Archived paths that are still current: the archive's own index, which
-# explains the archive, and the incident tracker, which stays in the nav.
-NO_BANNER = {
-    "archive/README.md",
-    "archive/maso/threat-intelligence/incident-tracker.md",
-}
+# The archive's own index explains the archive, so it needs no banner. Nothing
+# in the current site links into the archive, and the hook does nothing once
+# docs/archive/ is removed.
+NO_BANNER = {"archive/README.md"}
 
 
 def on_page_markdown(markdown, page, config, files, **kwargs):

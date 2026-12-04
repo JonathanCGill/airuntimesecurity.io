@@ -26,11 +26,40 @@ This site deliberately does not offer its own framework. If you are an architect
 | **OWASP AI Exchange** | Broad, open guidance on AI security threats and controls | Depth on specific controls |
 | **NIST AI RMF and AI 600-1** | Risk management framework (Govern, Map, Measure, Manage) and its generative AI profile | Structuring AI risk management in US-aligned organisations |
 | **ISO/IEC 42001** | Certifiable AI management system standard | Organisation-level governance and certification |
+| **ISO/IEC 27090** | Guidance (not certifiable) on security threats to AI systems, written to extend an ISO/IEC 27001 programme | Bringing AI threats into an existing security management system and risk register |
 | **CSA AI Controls Matrix** | Cloud Security Alliance control set for AI | Cloud and supplier control mapping |
 | **MITRE ATLAS** | Adversary tactics and techniques against AI systems | Threat modelling, red teaming, detection engineering |
 | **CSA MAESTRO** | Layered threat modelling for agentic AI | Structuring threat models of agent systems ([Threat Modelling](threat-modelling.md)) |
 
-You do not need all of them. Pick the one your organisation already aligns to (often NIST or ISO), plus OWASP for day-to-day reviews.
+You do not need all of them. Pick the one your organisation already aligns to (often NIST or ISO), plus OWASP for day-to-day reviews. The [Framework Coverage Map](coverage.md) shows where each item is covered on this site.
+
+### ISO/IEC 27090
+
+Published in 2026 by the committee behind ISO/IEC 27001, ISO/IEC 27090 catalogues nine kinds of compromise (data poisoning, evasion, membership inference, model exfiltration, model inversion, direct model poisoning, sensitive output, prompt injection, and injection carried in model output) with consequences, detection and mitigation for each. It applies zero trust to AI, including per-action authorisation and expiring permissions for agents. It is strongest on training-time threats and thinnest on agents: it says little about messages between agents, delegation chains or shared memory, which this site covers in [Agent Identity](agent-identity.md) and [Data](data.md#memory). Three of its points are easy to miss, and are covered in [Monitoring](monitoring.md#keeping-the-controls-working-together): controls interfere with each other, they decay, and you need to tell an attack from a failure before choosing the fix.
+
+## Evidence your controls produce
+
+When an auditor or regulator asks, the controls on this site already produce most of the evidence:
+
+| Question | Evidence |
+|---|---|
+| How do you manage AI risk? | Tier classification with its driving factors; the threat model; the assessment report ([Assessing a Design](assessment.md)) |
+| How do you detect harmful output? | Guardrail, judge and monitoring records ([Logging](logging.md)) |
+| Do you have human oversight? | Escalation criteria, review rates, approval and override records |
+| What happens when the AI fails? | Fail postures, the fallback plan and its test results ([Stopping](stopping.md)) |
+| Can you explain a decision? | The trace from input to action, with the human decision and who was accountable |
+| How do you manage the AI supply chain? | The AI bill of materials, model provenance, vendor assessments ([Supply Chain](supply-chain.md)) |
+
+As a rough guide, LOW and MEDIUM systems tend to fall under minimal or limited risk in the EU AI Act, with transparency duties where people interact with the AI; HIGH and CRITICAL systems are often the ones that meet its high-risk definitions. The legal test is the Act's own lists, not this site's tiers, so check each case.
+
+## Transparency without handing attackers a map
+
+Regulation, customers and good practice push for openness about how AI systems work. Every detail published also helps an attacker: knowing the model underneath, what the guardrails look for or which features drive a decision makes attacks cheaper to design. ISO/IEC 27090 makes the same point.
+
+- Describe **what** the system does, its limits, and how a decision can be challenged. Keep **how** the controls detect attacks (rules, thresholds, judge prompts) internal.
+- Handle technical documentation about AI systems as security-sensitive.
+- Keep refusals and error messages generic, so a prober cannot tell which control fired.
+- Review what is published, including conference talks and engineering blogs, for what it would teach an attacker.
 
 ## Regulation by region
 
@@ -72,16 +101,13 @@ An AI assistant can help you shortlist the regulations and articles worth readin
 - Is the use case high risk under any applicable law?
 - Which standard will the organisation use to evidence coverage?
 
-## Detail
-
-The earlier version of this site mapped its controls to each of these standards and regulations: [OWASP LLM mapping](archive/infrastructure/mappings/owasp-llm-top10.md), [Framework Tensions](archive/strategy/framework-tensions.md), [Compliance and Legal](archive/stakeholders/compliance-and-legal.md).
-
 !!! info "References"
     - [EU AI Act (Regulation 2024/1689), official text](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689)
     - [European Commission: AI Act overview](https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai)
     - [UK Government: AI Cyber Security Code of Practice](https://www.gov.uk/government/publications/ai-cyber-security-code-of-practice)
     - [ICO: Guidance on AI and data protection](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/)
     - [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
+    - [ISO/IEC 27090:2026](https://www.iso.org/standard/27090)
     - [ISO/IEC 42001:2023](https://www.iso.org/standard/81230.html)
     - [OWASP GenAI Security Project](https://genai.owasp.org/)
     - [OWASP AI Exchange](https://owaspai.org/)

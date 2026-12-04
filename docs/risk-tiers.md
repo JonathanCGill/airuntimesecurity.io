@@ -43,6 +43,31 @@ More autonomy at the same consequence moves the tier up, because there is less c
 - Regulated decisions (credit, employment, insurance, health, legal).
 - Several agents acting in a chain.
 
+### Scoring it quickly
+
+Score six dimensions, and take the **highest** tier any of them suggests:
+
+| Dimension | Question |
+|---|---|
+| Decision authority | Does it make decisions, or inform a person who does? |
+| Reversibility | Can errors be undone, and at what cost? |
+| Data sensitivity | Personal, financial, health or confidential data? |
+| Audience | Internal experts, or customers and the public? |
+| Scale | How many people are affected if it goes wrong? |
+| Regulation | Is the activity regulated? |
+
+| Scenario | What drives it | Tier |
+|---|---|---|
+| Customer chat, public information only | External, low stakes | LOW |
+| Internal Q&A, no personal data | Internal, low stakes | MEDIUM |
+| Internal Q&A with access to HR data | Sensitive data | HIGH |
+| Customer chat that can see accounts | Sensitive data, external | HIGH |
+| Customer chat that takes actions on accounts | Actions, external | CRITICAL |
+
+If time is short, three questions get most of the way: if this goes wrong, who gets hurt and how badly? Will we find out before or after the damage? Can we undo it?
+
+Record the tier, the factors that drove it, the controls that mitigate them, and a review date, at least annually. The environment matters as well as the model: research on model behaviour finds the same model is measurably more likely to take unsanctioned actions in some deployment settings than others, which is another reason the tier belongs to the use case and its surroundings.
+
 ## Controls by tier
 
 These are starting points. Select or drop controls based on the threat model and the organisation's risk appetite, and record why.
@@ -63,12 +88,33 @@ These are starting points. Select or drop controls based on the threat model and
 | **Red teaming** ([Incident Response](incident-response.md)) | Annually | Before major release | Before release and quarterly | Before release and monthly or continuous |
 | **Supply chain review** ([Supply Chain](supply-chain.md)) | Inventory | Inventory and pinning | Approval for every addition | Approval, change detection, provider assurance |
 
+### One system, several tiers
+
+Many systems mix functions: opening hours (LOW), account balances (MEDIUM), filing a dispute (HIGH), suspending a card for fraud (CRITICAL). Classify the system at its highest tier, then choose: build the high-risk function as a separate system; apply controls per function, which is cheaper to run but harder to audit; or keep the high tier and concentrate the expensive controls (full judge coverage, human review) on the high-risk functions, which needs reliable detection of which function is in use.
+
+### Pilots and experiments
+
+A short pilot with a small group of real customers, or an AI running in shadow mode beside a real decision process, may be genuinely low risk because of its limited scope and time. Treat it as a defined exception: time-limited, with named users, monitoring, an automatic end date and a tested stop, approved by the risk owner. If the business needs HIGH-tier capability on day one, the controls need to be there on day one too; otherwise reduce what the system does (recommend to staff rather than act for customers) until they are, or record a time-bound risk acceptance with a remediation plan. Where data is thin, for example a new market with little history, record the data limitation as a risk in its own right: identical controls on poorer data leave more residual risk.
+
+## Why layers add up, and when they do not
+
+Independent layers multiply. Purely as an illustration: if guardrails catch 90% of problems, a judge 95% of what reaches it, and a person 98% of what they are shown, the chance of a problem getting through all three is 0.10 × 0.05 × 0.02, or about one in ten thousand, against one in ten with guardrails alone. That is why the HIGH and CRITICAL columns add a judge with real coverage and systematic human review, rather than a little more of one layer.
+
+The arithmetic only holds if the layers fail independently:
+
+- the judge uses a different model family from the system it checks;
+- the people reviewing have expertise the AI lacks and are not approving by reflex;
+- each layer uses a different detection method.
+
+If they share a blind spot, a novel attack passes all of them together, and the real risk is far higher than the sum suggests. Severity is not uniform either: one leak of personal data may matter more than fifty wrong answers to FAQs. Measure the real catch rates (red teaming for guardrails, labelled samples for the judge, agreement studies for reviewers) at least quarterly, recalculate after any incident that got past a layer, and present the risk committee with the residual risk after the AI controls and after the infrastructure controls that also apply.
+
 ## How to use the tiers in a review
 
 1. Agree the tier at the start of the review. Most disagreements later are really about the tier.
 2. Check the design against the column for that tier. Gaps are either fixed, accepted with a named owner, or justified by something in the threat model.
 3. Record what would move the tier: "if this assistant gains the ability to send email, it becomes HIGH". Re-review when it happens.
 4. Revisit the tier when the use case changes, not just when the technology does. Scope creep moves systems up tiers quietly.
+5. Before giving an agent more autonomy at the same tier, look for evidence: for example, at least 90 days of logged operation with a person approving actions, rejections below about 5% of proposed actions, no security-driven emergency stops in the last 60 days, the team to run the stronger controls, and sign-off from the risk owner.
 
 ## Questions for the review
 
@@ -76,10 +122,6 @@ These are starting points. Select or drop controls based on the threat model and
 - Which factors raise the tier, and were they considered?
 - Which controls for the tier are missing, and who has accepted that?
 - What change would move the system to a higher tier, and will anyone notice when it happens?
-
-## Detail
-
-The earlier version of this site had full control matrices per tier and a mapping to three autonomy tiers for multi-agent systems: [Risk Tiers and Control Selection](archive/core/risk-tiers.md), [Risk Assessment](archive/core/risk-assessment.md), [Risk Tier Is a Use Case](archive/insights/risk-tier-is-use-case.md), [MASO Tier 1](archive/maso/implementation/tier-1-supervised.md).
 
 !!! info "References"
     - [NIST AI Risk Management Framework (Map function)](https://www.nist.gov/itl/ai-risk-management-framework)

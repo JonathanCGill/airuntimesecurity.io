@@ -71,6 +71,10 @@ Whatever a model produces can carry an attacker's text, so any system that consu
 - **Validate structured output** against a strict schema before acting on it, and reject anything that does not fit.
 - **Check URLs and file paths** the model produces against allow-lists before fetching or opening them.
 
+### Refuse without explaining the control
+
+When a guardrail or limit blocks something, say that the action is not permitted and stop. Do not let the model explain which control fired or why: helpfulness training pushes models to justify refusals, and a justification about a control is a description of it. Attackers have found hidden parameters and bypasses by asking a model, repeatedly, why it refused. Keep refusals and error messages generic ([Frameworks and Regulation](frameworks-and-regulation.md#transparency-without-handing-attackers-a-map)).
+
 ### Decide what happens when the guardrail fails
 
 Every guardrail is a service that can be slow, down or wrong. Decide in advance whether it fails open (traffic passes, other layers carry the load) or closed (traffic stops). Internal, low-consequence systems can usually fail open; customer-facing and high-consequence systems should fail closed. See [Stopping an Agent and Falling Back Safely](stopping.md).
