@@ -308,9 +308,6 @@ All Tier 2 controls remain active, plus:
 | Control | Requirement | Implementation Notes |
 |---------|-------------|---------------------|
 | **OI-3.1** Continuous intent compliance | Tactical evaluation runs on every agent action in real-time, with results available within the same decision cycle | For autonomous operation, intent compliance must be synchronous enough to prevent non-compliant actions from propagating. |
-| **OI-3.2** Predictive intent analysis | Strategic evaluator projects whether the current trajectory of agent actions will satisfy the workflow OISpec at completion | Catches intent drift before it produces non-compliant outputs. Uses intermediate results and tactical evaluation trends. |
-| **OI-3.3** Cross-workflow intent learning | Patterns from strategic evaluation across many workflows feed into OISpec template improvement | If the strategic evaluator repeatedly flags the same type of emergent failure, the OISpec template is updated to require coverage of that failure mode. |
-| **OI-3.4** Judge rotation with intent continuity | When Model-as-Judge instances are rotated (PA-3.4), the replacement judge is validated against the same OISpec before assuming the role | Ensures judge rotation doesn't silently change evaluation criteria. |
 | **OI-3.5** Adversarial intent testing | Red team exercises include attempts to satisfy the letter of an OISpec while violating its spirit | Findings feed into OISpec specification improvements, making success and failure criteria more precise. |
 | **OI-3.6** Intent decomposition validation | When an orchestrator decomposes a workflow OISpec into agent OISpecs, an independent evaluator verifies the decomposition is faithful and complete | Prevents goal subversion through malicious or flawed intent decomposition. |
 
@@ -430,3 +427,15 @@ As agents evolve, tools change, and requirements shift, OISpecs must be updated.
 **Assuming the OISpec captures everything that matters.** No specification is complete. OISpecs will always miss edge cases, novel scenarios, and failure modes nobody anticipated. This is why strategic evaluation, adversarial testing, and sampled human review exist; they catch what the specification doesn't cover.
 
 **Building the meta-evaluation chain without a termination point.** The recursion of "who evaluates the evaluator" must stop somewhere. In this framework, it stops at sampled human review. The human doesn't evaluate every action (that doesn't scale). But they evaluate a sample, and that sample calibrates every automated evaluator in the chain.
+
+## Archived Controls
+
+These controls are archived: not valued now, but kept with their full text so they can return. Archived controls are not part of the active control set and are not counted in it. The reasons, and the priority of every active control, are on [MASO Essentials](../essentials.md).
+
+??? note "3 archived controls"
+
+    | Control | Tier | Requirement | Implementation Notes | Archived because |
+    |---------|------|-------------|---------------------|------------------|
+    | **OI-3.2** Predictive intent analysis | 3 | Strategic evaluator projects whether the current trajectory of agent actions will satisfy the workflow OISpec at completion | Catches intent drift before it produces non-compliant outputs. Uses intermediate results and tactical evaluation trends. | Projecting whether a trajectory will satisfy intent at completion is a research problem, not an operable control today. |
+    | **OI-3.3** Cross-workflow intent learning | 3 | Patterns from strategic evaluation across many workflows feed into OISpec template improvement | If the strategic evaluator repeatedly flags the same type of emergent failure, the OISpec template is updated to require coverage of that failure mode. | A process for improving OISpec templates, not a runtime control. Belongs in the review cycle (AT-2.2). |
+    | **OI-3.4** Judge rotation with intent continuity | 3 | When Model-as-Judge instances are rotated (PA-3.4), the replacement judge is validated against the same OISpec before assuming the role | Ensures judge rotation doesn't silently change evaluation criteria. | Depends on Judge rotation (PA-3.4), which is itself a would-have. Returns if rotation becomes common practice. |

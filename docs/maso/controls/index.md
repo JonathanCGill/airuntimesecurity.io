@@ -9,6 +9,9 @@ search:
 
 Eleven domains cover what agents do to data, to tools, to each other, and to the truth. Each domain scales by tier: the more autonomy an agent has, the more of the domain applies. Everything here inherits from [Objective Intent](objective-intent.md), so read that first.
 
+!!! tip "Short on time? Start with the 25 must-haves"
+    Every control on these pages carries a **Must**, **Should**, or **Would** badge. [MASO Essentials](../essentials.md) lists the 25 must-haves on one page, with the should-haves and would-haves behind them.
+
 <div class="grid cards" markdown>
 
 -   **Prompt, Goal & Epistemic Integrity**

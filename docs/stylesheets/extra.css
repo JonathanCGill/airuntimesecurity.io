@@ -415,6 +415,27 @@ img[src$=".svg"] {
 [data-md-color-scheme="slate"] .tier-high     { background: #3d200a; color: #fbbf85; border-color: #5a2f11; }
 [data-md-color-scheme="slate"] .tier-critical { background: #3b0f0f; color: #f7a8a8; border-color: #5a1616; }
 
+/* ── MASO control priority badges (hooks/maso_priorities.py) ── */
+.maso-prio {
+  display: inline-block;
+  margin-left: 0.4em;
+  padding: 0.05em 0.6em;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.75em;
+  line-height: 1.4;
+  white-space: nowrap;
+  vertical-align: middle;
+  border: 1px solid transparent;
+}
+.maso-prio--must   { background: #1e293b; color: #ffffff; border-color: #1e293b; }
+.maso-prio--should { background: #e0f2fe; color: #075985; border-color: #bae6fd; }
+.maso-prio--would  { background: #f1f5f9; color: #475569; border-color: #e2e8f0; }
+
+[data-md-color-scheme="slate"] .maso-prio--must   { background: #e2e8f0; color: #0f172a; border-color: #e2e8f0; }
+[data-md-color-scheme="slate"] .maso-prio--should { background: #0c2d44; color: #bae6fd; border-color: #164e6e; }
+[data-md-color-scheme="slate"] .maso-prio--would  { background: #1e293b; color: #cbd5e1; border-color: #334155; }
+
 /* ── Governance / runtime security split on homepage ── */
 .governance-split {
   display: grid;

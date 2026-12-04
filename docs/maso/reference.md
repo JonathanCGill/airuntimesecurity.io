@@ -8,6 +8,9 @@ description: "The Multi-Agent Security Operations (MASO) framework reference: ri
 
 *The complete Multi-Agent Security Operations reference: control domains, tiers, OWASP coverage, PACE resilience, and architectural trade-offs. New to MASO? Start with the [MASO overview](README.md) for the short version.*
 
+!!! tip "The short list"
+    [MASO Essentials](essentials.md) ranks every control as must, should, or would have. If you are implementing rather than reading, start with its 25 must-haves.
+
 ![MASO Hero: Single chatbot security vs multi-agent security operations](../images/maso-hero.svg){ .arch-diagram }
 
 **Risk-proportionate controls for securing multi-model agent orchestration.**
@@ -139,7 +142,7 @@ The logic runs in a chain. **Agents are fragile** because they reason in natural
 
 From there, MASO provides the operational framework:
 
-- **Eleven control domains** address specific risk categories: identity, data, extraction integrity, execution, observability, supply chain, prompt/goal/epistemic integrity, privileged agents, model cognition, agentic task mandates, and objective intent. Together they define up to 261 controls, scaled by tier: a Tier 1 deployment uses roughly 68, not all 261. Each domain contains controls that enforce the declarations you made and give the judge the signals it needs.
+- **Eleven control domains** address specific risk categories: identity, data, extraction integrity, execution, observability, supply chain, prompt/goal/epistemic integrity, privileged agents, model cognition, agentic task mandates, and objective intent. Together they define up to 243 controls, scaled by tier: a Tier 1 deployment uses roughly 64, not all 243. Each domain contains controls that enforce the declarations you made and give the judge the signals it needs.
 - **Three implementation tiers** scale controls to autonomy level. Tier 1 (supervised) requires human approval for every write. Tier 2 (managed) uses judge evaluation to auto-approve low-risk actions and escalate high-risk ones. Tier 3 (autonomous) operates with minimal human intervention for pre-approved task categories. You choose the tier that matches your risk tolerance.
 - **PACE resilience** defines what happens when controls fail. Every layer has a defined failure mode and a predetermined safe state to transition to, from normal operations through to full shutdown.
 - **OWASP coverage** maps every control to specific, documented threats from the LLM Top 10, the Agentic Top 10, and the Agentic Skills Top 10, so you can trace from a known risk to the controls that address it.
