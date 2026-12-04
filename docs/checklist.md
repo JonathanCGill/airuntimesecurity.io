@@ -10,7 +10,7 @@ description: "One checklist of AI security best practice for architects and revi
 
 This list consolidates the published guidance so you do not have to read it all: the OWASP Top 10 lists for LLM and agentic applications, the NIST AI Risk Management Framework and its generative AI profile, NIST's adversarial machine learning taxonomy, the UK AI Cyber Security Code of Practice, Google's Secure AI Framework, MITRE ATLAS, and the lessons of the incidents on the [News](news.md) page. The [Framework Coverage Map](coverage.md) shows, item by item, where each framework's requirements are covered.
 
-**How to use it.** Set the tier first. Items marked **All** apply to every AI system. Items marked **M+**, **H+** or **C** apply from MEDIUM, HIGH or CRITICAL upwards ([Risk Tiers](risk-tiers.md)). Anything that applies and is not met is either fixed, accepted by a named owner, or justified by the threat model. For a time-boxed review, use [The 30-Minute Review](review.md); this list is the complete version.
+**How to use it.** Set the tier first. Items marked **All** apply to every AI system. Items marked **M+**, **H+** or **C** apply from MEDIUM, HIGH or CRITICAL upwards ([Risk Tiers](risk-tiers.md)). Anything that applies and is not met is either fixed, accepted by a named owner, or justified by the threat model. For a time-boxed review, use [The 30-Minute Review](review.md). To assess one design from start to finish, use [Assessing an AI Design End to End](assessment.md), which applies this list point by point.
 
 The tags in brackets show the main framework items each line satisfies: **LLM01** to **LLM10** (OWASP LLM Top 10), **ASI01** to **ASI10** (OWASP Agentic Top 10), **UK1** to **UK13** (UK Code principles).
 

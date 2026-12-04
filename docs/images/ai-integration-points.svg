@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="510" viewBox="0 0 900 510" role="img" aria-labelledby="t d">
+  <title id="t">The nine integration points of an AI design</title>
+  <desc id="d">An AI application or agent sits in the centre. On the left, three things flow into it: users and channels (point 1), untrusted content such as email, web pages, files and tickets (point 2), and builders and administrators changing prompts, configuration, models and pipelines (point 8). On the right it connects to the model, which may be hosted in your cloud, a provider's cloud or a local server (point 3), to data and retrieval (point 4), to tools and business systems (point 5), to other agents (point 6), and to the outside world through outbound traffic and messages (point 7). Below, it sends telemetry to logs, monitoring, the security operations centre and the owner (point 9). Each numbered point is assessed for prevent, detect and respond.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="900" height="510" fill="white"/>
+  <text x="450" y="28" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="17" font-weight="bold" fill="#1e293b">Where AI meets your systems: nine integration points</text>
+
+  <g stroke="#475569" stroke-width="1.6" fill="none">
+    <line x1="220" y1="110" x2="328" y2="222" marker-end="url(#a)"/>
+    <line x1="220" y1="250" x2="328" y2="250" marker-end="url(#a)"/>
+    <line x1="220" y1="390" x2="328" y2="282" marker-end="url(#a)"/>
+    <line x1="550" y1="215" x2="658" y2="80" marker-end="url(#a)"/>
+    <line x1="550" y1="235" x2="658" y2="168" marker-end="url(#a)"/>
+    <line x1="550" y1="255" x2="658" y2="258" marker-end="url(#a)"/>
+    <line x1="552" y1="275" x2="658" y2="346" marker-start="url(#a)" marker-end="url(#a)"/>
+    <line x1="550" y1="295" x2="658" y2="436" marker-end="url(#a)"/>
+    <line x1="440" y1="300" x2="440" y2="408" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  </g>
+
+  <g font-family="Public Sans, sans-serif" text-anchor="middle">
+    <rect x="30" y="80" width="190" height="60" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+    <text x="125" y="106" font-size="13" font-weight="bold" fill="#1e293b">Users and channels</text>
+    <text x="125" y="124" font-size="11" fill="#475569">staff, customers, apps</text>
+
+    <rect x="30" y="220" width="190" height="60" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+    <text x="125" y="246" font-size="13" font-weight="bold" fill="#1e293b">Untrusted content</text>
+    <text x="125" y="264" font-size="11" fill="#475569">email, web, files, tickets</text>
+
+    <rect x="30" y="360" width="190" height="60" rx="6" fill="#ddd6fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="125" y="386" font-size="13" font-weight="bold" fill="#1e293b">Builders and admins</text>
+    <text x="125" y="404" font-size="11" fill="#475569">prompts, config, models, CI/CD</text>
+
+    <rect x="330" y="200" width="220" height="100" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+    <text x="440" y="240" font-size="14" font-weight="bold" fill="#1e293b">AI application</text>
+    <text x="440" y="258" font-size="14" font-weight="bold" fill="#1e293b">or agent</text>
+    <text x="440" y="280" font-size="11" fill="#475569">its identity, purpose, limits</text>
+
+    <rect x="660" y="50" width="210" height="58" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="765" y="74" font-size="13" font-weight="bold" fill="#1e293b">Model</text>
+    <text x="765" y="93" font-size="11" fill="#475569">your cloud, a provider, or local</text>
+
+    <rect x="660" y="140" width="210" height="56" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="765" y="172" font-size="13" font-weight="bold" fill="#1e293b">Data and retrieval</text>
+
+    <rect x="660" y="230" width="210" height="56" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="765" y="255" font-size="13" font-weight="bold" fill="#1e293b">Tools and</text>
+    <text x="765" y="272" font-size="13" font-weight="bold" fill="#1e293b">business systems</text>
+
+    <rect x="660" y="320" width="210" height="56" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="765" y="352" font-size="13" font-weight="bold" fill="#1e293b">Other agents</text>
+
+    <rect x="660" y="410" width="210" height="56" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+    <text x="765" y="434" font-size="13" font-weight="bold" fill="#1e293b">Outside world</text>
+    <text x="765" y="452" font-size="11" fill="#475569">egress, messages, rendered links</text>
+
+    <rect x="330" y="410" width="220" height="56" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="440" y="434" font-size="13" font-weight="bold" fill="#1e293b">Logs, monitoring, SOC</text>
+    <text x="440" y="452" font-size="11" fill="#475569">and the owner who can stop it</text>
+  </g>
+
+  <g font-family="Public Sans, sans-serif" font-size="12" font-weight="bold" text-anchor="middle">
+    <circle cx="274" cy="166" r="13" fill="#1e293b"/><text x="274" y="170" fill="white">1</text>
+    <circle cx="274" cy="250" r="13" fill="#1e293b"/><text x="274" y="254" fill="white">2</text>
+    <circle cx="604" cy="147" r="13" fill="#1e293b"/><text x="604" y="151" fill="white">3</text>
+    <circle cx="604" cy="201" r="13" fill="#1e293b"/><text x="604" y="205" fill="white">4</text>
+    <circle cx="604" cy="256" r="13" fill="#1e293b"/><text x="604" y="260" fill="white">5</text>
+    <circle cx="604" cy="311" r="13" fill="#1e293b"/><text x="604" y="315" fill="white">6</text>
+    <circle cx="604" cy="366" r="13" fill="#1e293b"/><text x="604" y="370" fill="white">7</text>
+    <circle cx="274" cy="335" r="13" fill="#1e293b"/><text x="274" y="339" fill="white">8</text>
+    <circle cx="462" cy="355" r="13" fill="#1e293b"/><text x="462" y="359" fill="white">9</text>
+  </g>
+  <text x="450" y="496" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="12" fill="#475569">Red: untrusted or uncontrolled. At each numbered point, assess prevent, detect and respond.</text>
+</svg>

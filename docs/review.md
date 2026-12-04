@@ -122,7 +122,7 @@ Keep the record short: one page, the decision, the conditions, the accepted risk
 
 ## If you have more time
 
-The 30-minute review is a floor. For HIGH and CRITICAL systems, follow it with a [threat model](threat-modelling.md), a look at the [expected telemetry](logging.md), a test of the stop, and the [worked examples](worked-examples.md) for systems like the one in front of you.
+The 30-minute review is a floor. For the complete version, use [Assessing an AI Design End to End](assessment.md). For HIGH and CRITICAL systems, follow it with a [threat model](threat-modelling.md), a look at the [expected telemetry](logging.md), a test of the stop, and the [worked examples](worked-examples.md) for systems like the one in front of you.
 
 !!! info "References"
     - [OWASP Top 10 for LLM Applications 2025](https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/)

@@ -378,6 +378,7 @@ nav:
   - Home: README.md
   - Start:
     - The Principles: principles.md
+    - Assessing a Design End to End: assessment.md
     - "The Architect's Checklist": checklist.md
     - The 30-Minute Review: review.md
     - Risk Tiers: risk-tiers.md

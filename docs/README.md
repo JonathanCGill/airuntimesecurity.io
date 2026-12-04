@@ -13,8 +13,9 @@ search:
     <h1 class="airs-hero__title">AI acts at machine speed. You have <em class="is-accent">thirty minutes</em> to make the call.</h1>
     <p class="airs-hero__lead">How to secure AI that performs complex tasks, fast, with real-world consequences: what to prevent, how to detect what gets through, how to respond, and how to use AI to help you do it.</p>
     <div class="airs-btns">
-      <a class="airs-btn airs-btn--primary" href="principles/">The eleven principles &rarr;</a>
+      <a class="airs-btn airs-btn--primary" href="assessment/">Assess a design &rarr;</a>
       <a class="airs-btn airs-btn--secondary" href="checklist/">The architect's checklist</a>
+      <a class="airs-btn airs-btn--secondary" href="principles/">The principles</a>
     </div>
     <p class="airs-fineprint">Short version: build on the controls you already have, contain AI with infrastructure rather than instructions, record everything, let AI watch and warn, and keep a person who can stop it.</p>
   </div>
@@ -143,6 +144,10 @@ search:
         <p class="airs-eyebrow">Make the call</p>
         <h2 class="airs-h2">Decide quickly, and in proportion.</h2>
         <div class="airs-stack">
+          <a class="airs-minicard" href="assessment/">
+            <p class="airs-minicard__title">Assessing a design end to end</p>
+            <p class="airs-minicard__body">Nine integration points, prevent, detect and respond at each, wherever the model is hosted, and a report template.</p>
+          </a>
           <a class="airs-minicard" href="checklist/">
             <p class="airs-minicard__title">The architect's checklist</p>
             <p class="airs-minicard__body">All the main frameworks' best practice in one list, by lifecycle stage and tier.</p>
