@@ -1,21 +1,25 @@
-# Consolidation Plan: AI Secured by Design into AI Runtime Security
+# Consolidation Plan: One Site, Principles First
 
-Status: **draft for review**. Nothing has been moved, deleted or redirected yet.
+Status: **draft for review, revision 2**. Nothing has been moved, deleted or redirected yet.
 Prepared 4 December 2026.
+
+## Decisions so far
+
+- **airuntimesecurity.io stays and is repurposed.** It is the most visited site and the news keeps it current. **aisecuredbydesign.io closes**: its useful content moves here and its URLs redirect.
+- **Principles, not a framework.** An architect uses their organisation's framework first and the regulation of their country or region second. This site does not compete with either. It argues for runtime risk management, states the principles, and shows how to apply them inside whatever framework the reader already has.
+- **MASO is retired as a framework.** Its ideas become the principles. The full specification is frozen as a dated reference, not deleted.
+- **New section: AI for the security architect.** How to use AI tooling to assess risk, threat model and review designs, and where not to trust it.
+- **The news stays** as the live part of the site, with verdicts written against the principles instead of MASO control IDs.
 
 ## The aim
 
-One site, one argument, less to maintain.
-
-**The argument:** prevention fails, so AI risk has to be managed while the system runs. Design for it, run it, and be able to stop it.
+**The argument:** prevention fails, so AI risk has to be managed while the system runs. Design for it, watch it, and be able to stop it.
 
 **Three tests for every page:**
 
 1. **Consolidate.** Is this the only page making this point? If two pages make it, merge them.
-2. **Simplify.** Does a reader need this to design, run or stop an AI system? If not, archive it.
-3. **Salience.** Does the page open with its one-sentence takeaway, and does it point to the authoritative source (OWASP, NIST, ISO, EU AI Act) before adding its own view?
-
-**Host:** airuntimesecurity.io. The domain already names the argument. aisecuredbydesign.io redirects into it.
+2. **Simplify.** Does an architect need this to design, review, run or stop an AI system? If not, archive it.
+3. **Salience.** Does the page open with its one-sentence takeaway, and does it point to the authoritative source (OWASP, NIST, ISO, the reader's regulator) before adding its own view?
 
 ## What exists today
 
@@ -26,126 +30,149 @@ One site, one argument, less to maintain.
 | Unique to the site | most | 51 pages, about 70,000 words |
 | Shared with the other site | 43 pages | 43 pages |
 
-Of the 43 shared pages, 30 differ only in link paths or a few words. **13 have drifted in substance** and need a reconciled version: `README`, `core/README`, `core/controls`, `core/emerging-controls`, `core/iam-governance`, `core/judge-assurance`, `core/memory-and-context`, `core/risk-assessment`, `core/risk-tiers`, `glossary`, `infrastructure/README`, `infrastructure/policy/README`, `infrastructure/handoff-matrix`.
+Of the 43 shared pages, 30 differ only in link paths or a few words. **13 have drifted in substance** and need one reconciled version: `README`, `core/README`, `core/controls`, `core/emerging-controls`, `core/iam-governance`, `core/judge-assurance`, `core/memory-and-context`, `core/risk-assessment`, `core/risk-tiers`, `glossary`, `infrastructure/README`, `infrastructure/policy/README`, `infrastructure/handoff-matrix`.
 
-What aisecuredbydesign.io adds that this site lacks: design-time method (risk classification, threat modelling, injection-resistant design, expected telemetry, design assurance, testing strategy, production readiness), worked examples from LOW to CRITICAL, model and platform selection, DevOps and MLOps hygiene, and two mappings (CSA AICM, CSA MAESTRO).
+**The news depends on MASO.** Each entry carries a "MASO verdict" block citing control IDs: 232 citations of 61 controls on the current page. `hooks/news.py` turns these into the scoreboard, the index by control on `validated-against`, and the "Seen in the wild" sections on control pages. Retiring MASO means changing that format (Phase 3).
+
+## Should MASO be kept?
+
+**Recommendation: retire it as a framework, keep its ideas, freeze the text.**
+
+For retiring it:
+
+- Architects adopt their organisation's framework and their regulator's requirements, not an individual's. MASO competes for a slot nobody is offering.
+- 245 controls is a maintenance commitment that grows with the market. Principles age slowly.
+- The ideas that make MASO distinctive (containment over evaluation, declared intent, per-agent identity, stop authority, proof before action) survive intact as principles. Very few of the 245 controls carry an idea the principles do not.
+
+What retiring it costs, and how to limit that:
+
+- **A named artefact helps standing.** People cite named things. The principles get a short, stable name and a numbered list that can be cited ("Principle 5").
+- **Inbound links and past citations.** The specification stays published as *MASO 1.0 (December 2026)*, frozen, with a banner saying so, a tagged release and a PDF. Links keep working.
+- **The news history.** Archived verdicts keep their MASO control links, which resolve to the frozen specification.
 
 ## Target structure
 
-Seven top-level sections, about 115 pages in the navigation, down from about 320 across both sites.
+Seven sections, about 85 pages in the navigation, down from about 320 across both sites.
 
-### 1. Start (5 pages)
-
-One ladder, so there is a single answer to "where do I begin".
+### 1. Start (4 pages)
 
 | Page | Source |
 |---|---|
-| Where to begin | Merge `start`, `reading-paths`. Ladder: should you use AI, then AIRSLite (one LLM feature), then Essentials (agents that act), then the tiers (scaling autonomy) |
-| Should you use AI? | Merge `should-you-use-ai` with SbD `how-to/should-you-use-ai` and `strategy/use-case-filter` |
-| AIRSLite: seven controls | `minimum-viable-airs` |
-| Essentials: 25 must-haves | `maso/essentials`, each control mapped to its OWASP and NIST equivalent |
-| FAQ | `faq` |
+| Where to begin | Merge `start` and `reading-paths`. One sequence: the argument, the principles, applying them in your framework, then the news |
+| Should you use AI? | Merge `should-you-use-ai`, SbD `how-to/should-you-use-ai`, `strategy/use-case-filter` |
+| AIRSLite: seven things before you ship | `minimum-viable-airs` |
+| FAQ | `faq`, rewritten around the principles-first position |
 
 ### 2. Principles (10 short pages, new)
 
-The fundamentals of MASO and AIRS, stated once. Each is a short page (under 1,000 words) condensed from existing essays. These pages fix the house position on the contested points from the site review, so they are written first.
+Each page: the principle in one sentence, why it holds, what it looks like in practice, how to test you meet it, and where it appears in OWASP, NIST and ISO 42001. Under 1,000 words each. These fix the house position on the points the site review found contested, so they are written first.
 
-| Principle | Condensed from |
-|---|---|
-| AI security is a runtime problem | `what-is-ai-runtime-security`, `insights/why-ai-security-is-a-runtime-problem` |
-| Why guardrails are not enough | `insights/why-guardrails-arent-enough` |
-| The control model: three layers and a breaker | `architecture`, `aso/index` |
-| The judge detects, people decide | `insights/judge-detects-not-decides`, revised to settle the judge's role for agent actions |
-| Containment beats evaluation | `insights/why-containment-beats-evaluation`, `insights/infrastructure-beats-instructions`, `constraining-agents` |
-| Declared intent | `insights/containment-through-intent`, `insights/intent-versus-action`, `insights/the-intent-layer` |
-| Identity and delegation between agents | `insights/when-agents-talk-to-agents`, `insights/the-orchestrator-problem` |
-| Stopping and falling back (PACE) | `pace-resilience` |
-| Risk tiers and autonomy tiers | `insights/risk-tier-is-use-case`, plus the naming rule: LOW to CRITICAL for risk, Tier 1 to 3 for autonomy |
-| People remain accountable | `insights/humans-remain-accountable` |
+| # | Principle | Condensed from |
+|---|---|---|
+| 1 | AI risk is managed while the system runs | `what-is-ai-runtime-security`, `insights/why-ai-security-is-a-runtime-problem`, `insights/why-guardrails-arent-enough` |
+| 2 | Layered controls: prevent, detect, decide, contain | `architecture`, `aso/index`, `core/controls` |
+| 3 | The judge detects, people decide | `insights/judge-detects-not-decides`, revised for agent actions |
+| 4 | Contain with infrastructure, not instructions | `insights/why-containment-beats-evaluation`, `insights/infrastructure-beats-instructions`, `constraining-agents`, SbD `core/injection-resistant-design` |
+| 5 | Declare intent, then check behaviour against it | `insights/containment-through-intent`, `insights/intent-versus-action`, `insights/the-intent-layer` |
+| 6 | Every agent has its own identity, and authority does not pass down a chain | `insights/when-agents-talk-to-agents`, `insights/the-orchestrator-problem`, `core/iam-governance` |
+| 7 | Prove what you can before the action | `maso/controls/formal-action-verification` |
+| 8 | Know who can stop it, and what happens when they do | `pace-resilience`, PACE sections |
+| 9 | Controls scale with autonomy and consequence | `insights/risk-tier-is-use-case`, `core/risk-tiers`, MASO tiers |
+| 10 | People remain accountable | `insights/humans-remain-accountable` |
 
-### 3. Design (about 18 pages, mostly from aisecuredbydesign.io)
+### 3. Apply (about 12 pages)
+
+How to use the principles inside the reader's own framework and regulation.
 
 | Page | Source |
 |---|---|
-| Risk classification | SbD `getting-started/risk-classification` reconciled with `core/risk-tiers` and `core/risk-assessment` (one tier definition) |
-| Regulatory alignment | SbD `getting-started/regulatory-alignment` |
-| Threat modelling | SbD `threat-modelling`, with `extensions/templates/threat-model-template` |
-| Injection-resistant design | SbD `core/injection-resistant-design` |
-| Selecting guardrails and judges | Merge SbD `how-to/selecting-guardrails`, SbD `building/secure-design-guardrails`, `insights/practical-guardrails` |
+| Working within your organisation's framework | New. How to map the principles onto an existing control framework, find the gaps, and argue for the runtime ones |
+| The runtime checklist | `maso/essentials` rewritten as about 25 checks grouped by principle, each mapped to OWASP and NIST. No MASO IDs |
+| Regulation by region | New landing page. EU AI Act (from the crosswalk and risk tiering pages), UK, US federal and state, others. Points to the official text; says which principles each regime touches |
+| Standards at a glance | OWASP LLM and Agentic Top 10, NIST AI RMF, ISO 42001, CSA AICM, MAESTRO: what each is for and when to use it. Replaces the per-control crosswalks |
+| Risk classification | SbD `getting-started/risk-classification` reconciled with `core/risk-assessment` |
+| Threat modelling | SbD `threat-modelling` with `extensions/templates/threat-model-template` |
 | Designing expected telemetry | SbD `getting-started/expected-telemetry` |
-| Automating design assurance | SbD `getting-started/design-assurance` |
 | Testing before deployment | Merge SbD `testing-strategy`, `adversarial-testing`, `extensions/templates/testing-guidance` |
 | Production readiness | SbD `getting-started/production-readiness` |
-| Scaling from pilot to production | SbD `how-to/scaling-and-pace`, `strategy/progression` |
-| Choosing a model | Condense SbD `building/model-selection/*` (6 pages) into 1 |
-| Choosing a platform, including AI you buy | Condense SbD `building/platform-selection/*` (5 pages) into 1 |
-| Prompts, tools and config as code | SbD `building/devops/prompt-and-config-management` |
-| AI-assisted development | SbD `building/devops/ai-assisted-development` |
-| Build pipeline hygiene | Condense remaining SbD `building/devops/*` and `building/mlops/*` (11 pages) into 1, pointing to NIST SSDF, SLSA and OWASP for the detail |
-| Worked examples (5) | One set from LOW to CRITICAL. Merge SbD `how-to/example-*` and `worked-example` with `extensions/examples/01` to `05`; keep the stronger of each pair |
+| Worked examples (LOW to CRITICAL) | One set of five, merged from SbD `how-to/*` examples and `extensions/examples/01` to `05`; verdicts by principle |
 
-### 4. Controls (about 45 pages)
+### 4. AI for the Security Architect (about 7 pages, new)
 
-| Group | Pages | Change |
-|---|---|---|
-| Single system | `core/controls`, `core/agentic`, `core/iam-governance`, `core/judge-assurance`, `core/when-the-judge-can-be-fooled`, `core/memory-and-context`, `core/multi-agent-controls`, specialised controls (multimodal, reasoning, streaming, SbD computer-use agents), `core/checklist`, PACE sections | Reconcile drifted pages; drop the "ASO" label in favour of plain "single system" |
-| Multi-agent (MASO) | Overview, Essentials, 11 domains, three tiers, Comoverlay, formal verification, risk register | **Frozen as MASO 1.0**: tagged release and PDF, no new controls. Changes only to fix errors |
-| Infrastructure | 85 controls, agentic patterns, catalogue, policy as code, handoff matrix, platform patterns | Add SbD CSA AICM and MAESTRO mappings |
-| Standards | OWASP, NIST AI RMF, NIST CSF, ISO 42001, EU AI Act (crosswalk and risk tiering), CSA AICM | One landing page that leads with the authoritative source for each risk |
+The section an architect would use in their own work. Sources: SbD `getting-started/design-assurance` (AI design reviewer, its role and limits), `extensions/templates/judge-prompt-examples`, `core/when-the-judge-can-be-fooled`.
 
-### 5. Operate (about 14 pages)
+| Page | Content |
+|---|---|
+| Using AI in security architecture | What AI tooling is good at in architecture work and what it is not. The same rule as the judge: it finds and drafts, a person decides and signs |
+| Threat modelling with AI | Feeding a design to a model, getting a structured threat model, checking it against a method, catching what it misses |
+| Design review with AI | Reviewing documents, diagrams and IaC against the principles and your organisation's standards. Deterministic checks first, AI for the rest |
+| Risk assessment with AI | Drafting assessments, testing assumptions, and keeping the scoring with a person |
+| Finding the regulation that applies | Using AI to identify obligations by region, and verifying every one against the official text |
+| Securing your own AI tooling | The reviewer reads untrusted content, people anchor on a clean report, confidential designs leave your boundary. Controls for each |
+| Prompt library | Reusable prompts for the tasks above, maintained as one page |
 
-`extensions/technical`: model-as-judge implementation, distill judge SLM, runtime telemetry reference, SOC integration, SOC content pack, behavioural anomaly detection, NHI lifecycle, cost and latency. Plus `extensions/templates/ai-incident-playbook`, `maso/red-team/red-team-playbook`, and the SDK as one section (`sdk/*`, kept because it is working code).
+### 5. Operate (about 10 pages)
 
-### 6. Analysis (about 12 pages)
+From `extensions/technical`: model-as-judge implementation, distill judge SLM, runtime telemetry reference, SOC integration, behavioural anomaly detection, NHI lifecycle, cost and latency. Plus `extensions/templates/ai-incident-playbook` and `maso/red-team/red-team-playbook` (rewritten against the principles). The SDK stays as one entry (`sdk/*`), because it is working code.
 
-The news feed becomes **a quarterly analysis piece** in the style of *Under the Headlines*. The running feed stops; the existing verdicts move to the archive and stay linkable.
+### 6. News and Analysis (the live section)
 
-Insights kept as essays: `under-the-headlines`, `where-the-attacks-landed`, `the-verification-gap`, `the-mcp-problem`, `the-visibility-problem`, `the-flight-recorder-problem`, `the-evidence-gap`, `the-model-is-optional`, `walkthrough-chevrolet-1-dollar`, `risk-stories`. The rest are absorbed into Principles or archived.
+- **News** keeps its current cadence. Verdict blocks change from "MASO verdict" with control IDs to **"Which principle would have stopped it"**, naming the principle, the specific failure point, and the matching OWASP or regulatory reference.
+- **Analysis**: `under-the-headlines` style pieces drawn from the news, plus about eight kept essays: `where-the-attacks-landed`, `the-verification-gap`, `the-mcp-problem`, `the-visibility-problem`, `the-flight-recorder-problem`, `the-evidence-gap`, `the-model-is-optional`, `walkthrough-chevrolet-1-dollar`.
+- Each principle page gets a **"Seen in the wild"** section built from the news, replacing the one on control pages.
 
 ### 7. About (6 pages)
 
-`about`, `maturity` (absorbing `validated-against`), `changelog`, `downloads`, `references`, `glossary` (merged with the SbD unified taxonomy).
+`about`, `maturity` (absorbing `validated-against`), `changelog`, `downloads` (including the frozen MASO 1.0 PDF), `references`, `glossary` (merged with the SbD unified taxonomy).
+
+## Frozen reference
+
+Published, linked from About and Downloads, out of the main navigation, with a banner: *"Frozen December 2026. Retained for reference; the current position is the Principles."*
+
+- MASO 1.0: overview, 11 control domains, tiers, Comoverlay, risk register, threat intelligence, stress tests, Essentials as ranked.
+- Infrastructure controls (85), catalogue, mappings and platform patterns. Policy as code moves to Operate if analytics show use.
+- Single-system control pages (`core/*`) whose substance now lives in the Principles.
 
 ## Archive
 
-Archived pages leave the navigation and the build, move to `archive/site-2026-12/` with their full text, and their URLs redirect to the nearest kept page. Nothing is deleted. Any page can return.
+Out of the navigation and the build, moved to `archive/site-2026-12/` with full text, URLs redirected to the nearest kept page. Nothing is deleted.
 
-| Section | Pages | Disposition |
-|---|---|---|
-| Insights not listed above | about 40 | Archive; main points already absorbed into Principles |
-| Strategy | 13 | Archive, except `use-case-filter` and `progression`, which are folded into Design |
-| For Your Role | 10 | Replace with one page: a short paragraph per role pointing into the new structure |
-| Extensions, technical, not listed under Operate | about 20 | Archive |
-| Extensions, regulatory | 13 | Keep EU AI Act and ISO 42001; archive the rest (ETSI, ISO 27001, ISO 27090, NIST IR 8596, financial services, operating model, platform integration) |
-| MASO threat intelligence | 3 | Freeze with MASO 1.0 |
-| MASO stress tests, judge proliferation review, demo | 4 | Freeze with MASO 1.0 |
-| `fast-lane`, `select`, `quick-start`, `library`, `implementation-guide` | 5 | Replaced by the Start ladder. `select` is an interactive tool: keep if analytics show use |
-| SbD pages condensed into single pages | about 25 | Archive in the SbD repository; redirect |
+| Section | Pages |
+|---|---|
+| Insights not kept above | about 45 |
+| Strategy | 13 (use-case filter and progression folded into Start and Apply) |
+| For Your Role | 10 (replaced by a short paragraph per role on Where to begin) |
+| Extensions, technical, not kept under Operate | about 20 |
+| Extensions, regulatory | 13 (EU AI Act content folded into Regulation by region) |
+| Templates not used elsewhere | data retention, model card, vendor questionnaire |
+| `fast-lane`, `select`, `quick-start`, `library`, `implementation-guide` | 5 (`select` kept if analytics show use) |
+| SbD build pages: model selection, platform selection, DevOps, MLOps | about 25. Not runtime, and covered well by OWASP, NIST SSDF and SLSA. Archived in this repository so nothing is lost when the SbD repository closes |
 
-## Redirects
+## Closing aisecuredbydesign.io
 
-- **Within this site:** the `redirects` plugin is already installed. Every archived or merged page gets an entry to its new home, so inbound links keep working.
-- **aisecuredbydesign.io:** GitHub Pages cannot send a server-side 301. Two options: a DNS-level redirect at the domain registrar or a CDN (a true 301, best for search ranking), or a minimal build of that repository that publishes only redirect pages (a meta refresh with a canonical link, which works but is weaker). Keep the domain registered either way.
-- **Search:** add canonical links and resubmit the sitemap after the move.
+1. Copy the SbD pages that are kept or archived into this repository (Phase 2), so its content survives the closure.
+2. Point every SbD URL at its new home. GitHub Pages cannot send a server-side 301, so use a redirect at the domain registrar or a CDN; a meta-refresh build of the SbD repository is the fallback.
+3. Keep the redirects for at least a year, then let the domain lapse or keep it parked.
+4. Archive the SbD GitHub repository (read-only) with a README pointing here.
 
 ## Phases
 
 | Phase | Work | Output |
 |---|---|---|
-| 0. Decide | Check analytics on both sites for the pages people use. Settle the three open positions: the judge's role for agent actions, the tier naming rule, dropping the ASO label | Confirmed page dispositions |
-| 1. Principles | Write the 10 Principles pages. They fix the house position the rest of the site follows | New section, live alongside the old one |
-| 2. Design | Import the SbD design content, condense model, platform and pipeline pages, merge worked examples | New section |
-| 3. Reconcile | Produce one version of the 12 drifted shared pages; fix the consistency issues from the site review in what is kept | Single source for every shared page |
-| 4. Prune | Move archived pages out, add redirects, build the new navigation, rewrite Home and Start around the ladder | The new site |
-| 5. Freeze MASO | Tag MASO 1.0, regenerate the PDF, link it from Downloads | Stable reference |
-| 6. Redirect SbD | Point aisecuredbydesign.io at the new pages | One site |
+| 0. Decide | Check analytics on both sites. Confirm: MASO retired and frozen, the judge position for agent actions, the principles' name | Confirmed page list |
+| 1. Principles | Write the 10 Principles pages | New section, live beside the old site |
+| 2. Import | Bring SbD content into this repository: Apply pages, AI for the Architect sources, archived build pages | Everything in one repository |
+| 3. News | Change the verdict format to principles, update `hooks/news.py` (scoreboard, "Seen in the wild" on principle pages), leave archived verdicts as they are | News running on the principles |
+| 4. New sections | Write Apply, AI for the Security Architect, rewrite Start and Home | The new site |
+| 5. Prune and freeze | Move archived pages out, freeze MASO and the control pages with banners, add redirects, new navigation | Simplified site |
+| 6. Close SbD | Redirect the domain, archive the repository | One site |
 
-Each phase is a separate commit and can be reviewed and published on its own. The site works between phases.
+Each phase is a separate commit and can be published on its own. The site works between phases.
 
 ## Open questions
 
-1. **Analytics.** Which pages carry the traffic on each site? This should confirm or override the archive list before anything moves.
-2. **The judge's role for agent actions.** The Principles page needs one position. Proposed: the judge flags; a fixed rule or a person makes the call; for agent actions, a fast check may hold an action until that call is made.
-3. **The training portal** (airuntimesecurity.co.za) draws on both sites. Does it stay separate, and does it need its sources updated after the move?
-4. **SbD repository write access.** Archiving and redirecting there needs the repository attached to a session with push access.
+1. **Analytics.** Which pages carry the traffic? This confirms or overrides the archive list.
+2. **The judge's role for agent actions.** Proposed: the judge flags; a fixed rule or a person makes the call; for agent actions, a fast check may hold the action until that call is made.
+3. **A name for the principles.** Something short and citable, for example *The AIRS Principles* or *Runtime Principles*.
+4. **The training portal** (airuntimesecurity.co.za) draws on both sites. Does it stay, and which pages does it link to?
+5. **SbD repository write access.** Redirecting and archiving it needs the repository attached to a session with push access.
