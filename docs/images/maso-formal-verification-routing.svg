@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="500" viewBox="0 0 860 500" role="img" aria-labelledby="t d">
+  <title id="t">Formal action verification and the Judge</title>
+  <desc id="d">At design time, hard rules are formalised, reviewed by a person and proven over the agents' tools, permissions, network paths and delegations; a counterexample blocks deployment. At runtime every proposed action goes through a deterministic formal policy check outside the agent. The check returns one of four verdicts. Violation: block, alert and count toward the circuit breaker. Undecided: fail closed and escalate. Stale proof: the configuration changed since the last proof, so suspend the guarantee and re-verify. Proven allowed: the action is within the hard rules but not proven correct, so it goes to the Judge for semantic criteria only. Denial, undecided and stale-proof rates feed monitoring. The Judge and other reviewing controls handle faithfulness, reasoning quality, goal drift, intent fit and aggregate harm, synchronously where consequence is unbounded and sampled where the proof bounds the worst case.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect width="860" height="500" fill="white"/>
+  <text x="430" y="28" text-anchor="middle" font-family="Public Sans, sans-serif" font-size="17" font-weight="bold" fill="#1e293b">Formal action verification: what the maths decides, what the Judge decides</text>
+  <g font-family="Public Sans, sans-serif" text-anchor="middle">
+    <rect x="20" y="52" width="260" height="112" rx="6" fill="#ddd6fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="150" y="74" font-size="12" font-weight="bold" fill="#1e293b">Design time: prove the envelope</text>
+    <text x="150" y="94" font-size="10" fill="#475569">hard rules formalised and reviewed by a person</text>
+    <text x="150" y="110" font-size="10" fill="#475569">proven over tools, permissions,</text>
+    <text x="150" y="126" font-size="10" fill="#475569">network paths and delegations</text>
+    <text x="150" y="146" font-size="10" fill="#475569">a counterexample blocks deployment</text>
+
+    <rect x="320" y="56" width="220" height="62" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+    <text x="430" y="80" font-size="12" font-weight="bold" fill="#1e293b">Proposed action</text>
+    <text x="430" y="98" font-size="10" fill="#475569">tool call, delegation, egress</text>
+
+    <rect x="320" y="158" width="220" height="66" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>
+    <text x="430" y="182" font-size="12" font-weight="bold" fill="#1e293b">Formal policy check</text>
+    <text x="430" y="199" font-size="10" fill="#475569">deterministic, outside the agent</text>
+    <text x="430" y="213" font-size="10" fill="#475569">same rules, same answer</text>
+
+    <rect x="20" y="280" width="190" height="90" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+    <text x="115" y="302" font-size="12" font-weight="bold" fill="#1e293b">Violation</text>
+    <text x="115" y="320" font-size="10" fill="#475569">block, alert, log</text>
+    <text x="115" y="335" font-size="10" fill="#475569">the counterexample is evidence</text>
+    <text x="115" y="350" font-size="10" fill="#475569">counts toward circuit breaker</text>
+
+    <rect x="230" y="280" width="190" height="90" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="325" y="302" font-size="12" font-weight="bold" fill="#1e293b">Undecided</text>
+    <text x="325" y="320" font-size="10" fill="#475569">ambiguous, untranslatable,</text>
+    <text x="325" y="335" font-size="10" fill="#475569">too complex, timed out</text>
+    <text x="325" y="350" font-size="10" fill="#475569">fail closed, Judge or human</text>
+
+    <rect x="440" y="280" width="190" height="90" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="2" stroke-dasharray="6,4"/>
+    <text x="535" y="302" font-size="12" font-weight="bold" fill="#1e293b">Stale proof</text>
+    <text x="535" y="320" font-size="10" fill="#475569">configuration changed</text>
+    <text x="535" y="335" font-size="10" fill="#475569">since the last proof</text>
+    <text x="535" y="350" font-size="10" fill="#475569">suspend guarantee, re-verify</text>
+
+    <rect x="650" y="280" width="190" height="90" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="745" y="302" font-size="12" font-weight="bold" fill="#1e293b">Proven allowed</text>
+    <text x="745" y="320" font-size="10" fill="#475569">within the hard rules</text>
+    <text x="745" y="335" font-size="10" fill="#475569">not proven correct</text>
+    <text x="745" y="350" font-size="10" fill="#475569">goes to semantic review</text>
+
+    <rect x="20" y="404" width="190" height="80" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+    <text x="115" y="426" font-size="12" font-weight="bold" fill="#1e293b">Monitoring</text>
+    <text x="115" y="444" font-size="10" fill="#475569">denial, undecided and</text>
+    <text x="115" y="459" font-size="10" fill="#475569">stale-proof rates per agent</text>
+    <text x="115" y="474" font-size="10" fill="#475569">feed observability</text>
+
+    <rect x="230" y="404" width="610" height="80" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="535" y="426" font-size="12" font-weight="bold" fill="#1e293b">Judge and other reviewing controls: semantic criteria only</text>
+    <text x="535" y="446" font-size="10" fill="#475569">faithfulness, reasoning quality, goal drift, intent fit, aggregate harm, undecided cases</text>
+    <text x="535" y="464" font-size="10" fill="#475569">synchronous where consequence is unbounded; sampled where the proof bounds the worst case</text>
+  </g>
+  <g stroke="#475569" stroke-width="1.6" fill="none">
+    <line x1="430" y1="118" x2="430" y2="156" marker-end="url(#a)"/>
+    <path d="M280,108 L300,108 L300,191 L318,191" marker-end="url(#a)"/>
+    <line x1="430" y1="224" x2="430" y2="250"/>
+    <line x1="115" y1="250" x2="745" y2="250"/>
+    <line x1="115" y1="250" x2="115" y2="278" marker-end="url(#a)"/>
+    <line x1="325" y1="250" x2="325" y2="278" marker-end="url(#a)"/>
+    <line x1="535" y1="250" x2="535" y2="278" marker-end="url(#a)"/>
+    <line x1="745" y1="250" x2="745" y2="278" marker-end="url(#a)"/>
+    <line x1="115" y1="370" x2="115" y2="402" marker-end="url(#a)"/>
+    <line x1="325" y1="370" x2="325" y2="402" marker-end="url(#a)"/>
+    <line x1="745" y1="370" x2="745" y2="402" marker-end="url(#a)"/>
+  </g>
+</svg>

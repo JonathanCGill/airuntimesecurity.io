@@ -11,17 +11,17 @@ _Not part of the published site (lives outside `docs/`)._
 | Identity & Access | IA | 25 |
 | Data Protection | DP | 15 |
 | Extraction Integrity | EI | 15 |
-| Execution Control | EC | 38 |
+| Execution Control | EC | 47 |
 | Observability | OB | 25 |
 | Prompt, Goal & Epistemic Integrity | PG | 24 |
 | Supply Chain | SC | 22 |
 | Objective Intent | OI | 18 |
 | Privileged Agent Governance | PA | 19 |
 | Model Cognition Assurance | MC | 21 |
-| Agentic Task Mandate | AT | 26 |
-| **Core total (11 domains)** | | **248** |
+| Agentic Task Mandate | AT | 30 |
+| **Core total (11 domains)** | | **261** |
 | Environment Containment (cross-cutting) | ENV | 24 |
-| **With ENV** | | **272** |
+| **With ENV** | | **285** |
 
 ## Summary
 
@@ -90,7 +90,7 @@ _Not part of the published site (lives outside `docs/`)._
 - [ ] **EI-3.3** Field-level reconstructability
 - [ ] **EI-3.4** Synthetic document detection
 
-## Execution Control (EC) — 38
+## Execution Control (EC) — 47
 
 - [ ] **EC-1.1** Human approval gate
 - [ ] **EC-1.2** Tool allow-lists
@@ -102,6 +102,7 @@ _Not part of the published site (lives outside `docs/`)._
 - [ ] **EC-1.8** Output format verification
 - [ ] **EC-1.9** Token budget monitoring
 - [ ] **EC-1.10** Retry budget caps
+- [ ] **EC-1.11** Hard-rule inventory
 - [ ] **EC-2.1** Action classification
 - [ ] **EC-2.2** Sandboxed execution
 - [ ] **EC-2.3** Blast radius caps
@@ -124,12 +125,20 @@ _Not part of the published site (lives outside `docs/`)._
 - [ ] **EC-2.20** Scenario and content egress validation
 - [ ] **EC-2.21** Response safety classification
 - [ ] **EC-2.22** Predefined safe state
+- [ ] **EC-2.23** Formal envelope verification
+- [ ] **EC-2.24** Formal runtime check and verdict routing
+- [ ] **EC-2.25** Formalisation review and rule tests
+- [ ] **EC-2.26** Proof currency
+- [ ] **EC-2.27** Reviewing-control reassignment
+- [ ] **EC-2.28** Verdict-rate monitoring
 - [ ] **EC-3.1** Infrastructure-enforced blast radius
 - [ ] **EC-3.2** Self-healing circuit breakers
 - [ ] **EC-3.3** Multi-model cross-validation
 - [ ] **EC-3.4** Time-boxing
 - [ ] **EC-3.5** Automated rollback scope
 - [ ] **EC-3.6** Transformation integrity chain
+- [ ] **EC-3.7** Composition verification
+- [ ] **EC-3.8** Flow and ordering properties
 
 ## Observability (OB) — 25
 
@@ -278,7 +287,7 @@ _Not part of the published site (lives outside `docs/`)._
 - [ ] **MC-3.4** Residual risk quantification
 - [ ] **MC-3.5** Independent vendor audit rights
 
-## Agentic Task Mandate (AT) — 26
+## Agentic Task Mandate (AT) — 30
 
 - [ ] **AT-1.1** Solution mandate declaration
 - [ ] **AT-1.2** Agent mandate declaration
@@ -287,6 +296,7 @@ _Not part of the published site (lives outside `docs/`)._
 - [ ] **AT-1.5** Execution trace logging
 - [ ] **AT-1.6** Plan attempt logging
 - [ ] **AT-1.7** Hard stop conditions
+- [ ] **AT-1.8** Model capability declaration
 - [ ] **AT-2.1** Mandate inheritance enforcement
 - [ ] **AT-2.2** Mandate review cycle
 - [ ] **AT-2.3** Least privilege tool provisioning
@@ -303,9 +313,12 @@ _Not part of the published site (lives outside `docs/`)._
 - [ ] **AT-2.14** Vendor agentic capability disclosure
 - [ ] **AT-2.15** Activation-layer residual risk declaration
 - [ ] **AT-2.16** Mandate-environment reconciliation
+- [ ] **AT-2.17** Least-capability model routing
+- [ ] **AT-2.18** Per-request model attestation
 - [ ] **AT-3.1** Cross-session drift detection
 - [ ] **AT-3.2** Judge evaluation scope
 - [ ] **AT-3.3** Judge independence
+- [ ] **AT-3.4** Capability tier re-evaluation
 
 ## (Cross-cutting) Environment Containment (ENV) — 24
 
@@ -340,8 +353,8 @@ Controls are numbered by tier: X-1.n = Tier 1 (Supervised), X-2.n = Tier 2 (Mana
 
 | Tier | Adds | Cumulative |
 |---|--:|--:|
-| Tier 1 (Supervised) | 66 | 66 |
-| Tier 2 (Managed) | 121 | 187 |
-| Tier 3 (Autonomous) | 61 | 248 |
+| Tier 1 (Supervised) | 68 | 68 |
+| Tier 2 (Managed) | 129 | 197 |
+| Tier 3 (Autonomous) | 64 | 261 |
 
-A Tier 1 deployment applies 66 controls, not 248. The full catalogue is the Tier-3 maximum.
+A Tier 1 deployment applies 68 controls, not 261. The full catalogue is the Tier-3 maximum.

@@ -82,6 +82,8 @@ Not all verification is equal. Approaches vary in their independence from the LL
 
 **Best for**: Regulated industries with clear, documented policies (HR, finance, compliance).
 
+**Beyond outputs**: The same technique can check agent *actions* rather than model outputs: proving that no agent can reach a tool, permission or network path that breaks a rule. AWS Greenlight (preview, December 2026) applies it this way. For how this fits multi-agent systems and how it changes the Judge's role, see [Formal Action Verification](../maso/controls/formal-action-verification.md).
+
 **Risk rating**: ⬤⬤⬤⬤○ (High effectiveness for scoped domains)
 
 ### Knowledge Graph Grounding
