@@ -86,6 +86,10 @@ search:
     <h2 class="airs-h2">Keep the business running while everything changes.</h2>
     <p class="airs-intro">Attackers' agents turn patches into exploits in hours. Models retire, guardrails go stale, and the application still has to serve customers.</p>
     <div class="airs-cards">
+      <a class="airs-card" href="deployment-models/">
+        <p class="airs-card__title">SaaS, copilots, platforms or self-hosted</p>
+        <p class="airs-card__body">Same risks, different owners for the controls. How to work out the right posture for each.</p>
+      </a>
       <a class="airs-card" href="cloud-architecture/">
         <p class="airs-card__title">Architecting AI on cloud platforms</p>
         <p class="airs-card__body">AI gateways, model routers and tool gateways: put the controls where every request passes.</p>

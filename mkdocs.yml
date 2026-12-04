@@ -395,6 +395,7 @@ nav:
     - Stopping and Falling Back: stopping.md
     - Incidents and Testing: incident-response.md
   - Build & Operate:
+    - "SaaS, Copilots, Platforms or Self-Hosted": deployment-models.md
     - Architecting AI on Cloud Platforms: cloud-architecture.md
     - Validating Designs with AI: design-validation.md
     - Automating Guardrail Changes: guardrails-as-code.md
