@@ -1,72 +1,104 @@
 ---
-description: "About Jonathan Gill. Cybersecurity practitioner with 20+ years in enterprise security, focused on runtime AI security for regulated environments."
+title: About, Maturity and Terms
+description: "Who writes this site, how mature the guidance is and how much weight to put on it, the terms it uses, and what happened to the earlier AIRS and MASO frameworks."
 ---
 
-# About the Author
+# About, Maturity and Terms
+
+!!! abstract "In one sentence"
+    This is one practitioner's guidance, checked against public incidents but not validated in a measured deployment, written to help security reviewers and architects make faster, better calls on AI systems.
+
+## The author
 
 <div style="float: right; margin: 0 0 1em 1.5em; max-width: 120px;">
   <img src="../images/Jonathan%20Gill.jpg" alt="Jonathan Gill" style="border-radius: 8px; width: 100%;">
 </div>
 
-**Jonathan Gill** is a cybersecurity practitioner with over 30 years in information technology and 20+ years in enterprise security, now focused on the security challenges of generative and agentic AI in regulated environments.
+**Jonathan Gill** is a cybersecurity practitioner with over 30 years in information technology and more than 20 in enterprise security, now focused on the security of generative and agentic AI in regulated environments. His day job is assessing AI solutions, designing AI security controls and defining guardrails for cloud AI platforms in a major financial institution. Earlier roles include head of cybersecurity consulting and penetration testing, security architecture, and security engineering at one of the UK's first online banks.
 
-He develops threat models, risk frameworks, and practical mitigations for AI systems, with particular emphasis on runtime behavioral risks, loss-of-control scenarios, and oversight gaps in autonomous AI deployments.
-
-## Current Focus
-
-AI security governance at enterprise scale: designing regulator-ready AI security control frameworks, assessing generative and agentic AI solutions, and defining security guardrails for cloud-native AI platforms. Translating complex technical risk into actionable guidance for engineering teams, regulators, and executive leadership.
-
-He contributes to the [AI Runtime Security (AIRS)](what-is-ai-runtime-security.md) discipline, the practice of identifying, assessing, and treating threats to AI system behaviour in production environments. The AIRS Framework is a reference architecture for this discipline: practical, open-source, and built for regulated enterprises that need more than pre-deployment evaluation.
-
-## Expertise
-
-- **Agentic AI risk modelling**: threat models for multi-agent systems, long-horizon agentic behavior, orchestrator compromise, tool-use escalation, and loss-of-control scenarios
-- **AI security controls design**: three-layer architecture (guardrails, Model-as-Judge, human oversight) with defined failure modes and escalation paths
-- **Multi-Agent Security Operations (MASO)**: identity, execution control, observability, privileged agent governance, and emergent risk in autonomous agent systems
-- **Threat-driven security assessment**: penetration testing across large enterprise portfolios, aligned to realistic adversary behavior
-- **Regulatory and standards alignment**: ISO 42001, ISO 27001, NIST AI RMF, NIST CSF 2.0, NIST SP 800-218A, EU AI Act, OWASP LLM Top 10
-- **Cloud and platform security**: architecture review across AWS, Azure, and Databricks, including AI platform-specific security patterns
-
-## Career Path
-
-Over 30 years across infrastructure, security engineering, consulting, and leadership, progressing from systems administration through to principal-level cybersecurity roles.
-
-| Period | Role | Context |
-|--------|------|---------|
-| 2025 – present | Principal Cybersecurity Officer, AI, Cloud & Platform Cyber Risk | Major financial institution |
-| 2022 – 2025 | Head of Cybersecurity Consulting and Penetration Testing | Major financial institution |
-| 2013 – 2022 | Lead Security Consultant / Cloud Architecture Forum Chair | Major financial institution |
-| 2007 – 2010 | Business Information Security Officer / Solutions Architect | Citi (global banking) |
-| 2001 – 2007 | Lead Security Engineer | Egg (one of the UK's first fully online banks) |
-| 1999 – 2001 | Network Manager | Botswana Telecommunications Corporation (built a national ISP from scratch) |
-| 1992 – 1998 | UNIX & Applications Systems Administrator | Diplomatic IT service |
-
-## Education & Certifications
-
-**BSc (Hons) Open, Information Technology**, The Open University (2003–2007)
-
-- CISSP (Certified Information Systems Security Professional)
-- CCSP (Certified Cloud Security Professional)
-- Microsoft Certified: Azure Fundamentals
-- AWS: Generative AI Applications with Amazon Bedrock
-- Practical Introduction to Quantum-Safe Cryptography
-
-## Connect
+He holds CISSP and CCSP certifications and a BSc (Hons) in Information Technology from The Open University.
 
 - **GitHub**: [@JonathanCGill](https://github.com/JonathanCGill)
 - **LinkedIn**: [Jonathan Gill](https://www.linkedin.com/in/jonathancgill/)
-- **The Insect Hotel**: [theinsecthotel.co.za](https://theinsecthotel.co.za)
-- **JonoArt**: [jonoart.co.za](https://jonoart.co.za)
+- **Feedback**: [feedback@airuntimesecurity.io](mailto:feedback@airuntimesecurity.io)
 
-## Feedback
+This is a personal project. It is not affiliated with, endorsed by, or representative of any employer or other organisation.
 
-Comments, thoughts, and constructive criticism are welcome. If you have feedback on the framework, the site, or anything else, please get in touch.
+## Who the site is for
 
-**Email**: [feedback@airuntimesecurity.io](mailto:feedback@airuntimesecurity.io)
+Security reviewers and architects who have to make a risk-based call on an AI system, often with little time, where the AI performs complex tasks at speed with real-world consequences. The site answers four questions:
 
-## AI Assistance Disclosure
+- How do I **prevent** harm: what traditional controls are needed, and what to add for AI?
+- How do I **detect** it when prevention fails?
+- How do I **respond**: stop it, fall back, investigate?
+- How do I use **AI to help me** do all of this faster?
 
-This framework was written with AI assistance (Claude and ChatGPT) for drafting, structuring, and research synthesis. Architecture, control design, risk analysis, and editorial judgment are the author's.
+## How mature this is
 
-This is a personal project. It is not affiliated with, endorsed by, or representative of any employer, organisation, or other entity.
+Be clear-eyed about the weight to put on this guidance:
 
+- **The principles draw on established practice**: least privilege, zero trust, logging, resilience planning, system safety analysis, and the published AI security work of OWASP, NIST, Meta, Google DeepMind, Simon Willison and others. The references on each page say where.
+- **They have been checked against public incidents, retrospectively.** The [News](news.md) page and the [incident tracker](archive/maso/threat-intelligence/incident-tracker.md) ask whether the controls would have prevented or contained each incident. That shows the controls address real attack patterns. It does not prove they work in your environment.
+- **They have not been validated in a measured deployment.** There is no study showing these controls reduce incidents by a known amount. Treat the guidance as a well-reasoned starting point, not a proven standard.
+- **They are not a certification or a compliance framework.** Use your organisation's framework and the applicable regulation first ([Frameworks and Regulation](frameworks-and-regulation.md)).
+
+## What happened to AIRS and MASO
+
+Until December 2026 this site published the **AI Runtime Security (AIRS)** framework and its multi-agent extension, **MASO (Multi-Agent Security Operations)**, with numbered controls across eleven domains and three autonomy tiers. A companion site, *AI Secured by Design*, covered design-time security.
+
+The two have been merged into this site and cut down to about twenty pages, built around principles rather than a framework. The reasoning: an architect will use their own organisation's framework and the regulation where they operate before any external one, so what helps most is clear principles, practical review guidance, and a fast route to the authoritative sources.
+
+The earlier content is kept, unmaintained, in the **[archive](archive/README.md)**, so links and citations keep working and the detail is there for anyone who wants it. The News page still references MASO controls in its verdicts for now.
+
+## Terms used on this site
+
+**Agent**
+:   An AI system that decides its own next steps and acts through tools, rather than only producing text for a person.
+
+**Circuit breaker**
+:   A mechanism outside the AI stack that stops or reroutes an AI system ([Stopping](stopping.md)).
+
+**Fail open / fail closed**
+:   What a control does when it is unavailable: let traffic through, or stop it.
+
+**Guardrail**
+:   A fast filter on input or output that stops known-bad content ([Guardrails](guardrails.md)).
+
+**Judge**
+:   A model that **decides**: approves, blocks or gates an action. Kept for high-risk applications ([Monitoring](monitoring.md#judges-for-high-risk-applications)).
+
+**Lethal trifecta**
+:   Private data, untrusted content and an outbound channel in one system: the combination that turns prompt injection into a breach ([Prompt Injection](prompt-injection.md)).
+
+**MCP (Model Context Protocol)**
+:   An open protocol for connecting AI applications to tools and data through servers.
+
+**Monitoring agent**
+:   A model that reads logs and telemetry across agents and applications and **warns**. It blocks nothing ([Monitoring](monitoring.md)).
+
+**PACE**
+:   Primary, Alternate, Contingency, Emergency: a four-step fallback plan ([Stopping](stopping.md)).
+
+**Prompt injection**
+:   Instructions hidden in content an AI reads, which it then follows.
+
+**Purpose**
+:   The written statement of what an AI system is for, which sets its limits ([Limiting What an Agent Can Do](limiting-agents.md)).
+
+**Rule of Two**
+:   No session should both process untrusted input, access sensitive data, and change state or communicate externally, without approval ([Prompt Injection](prompt-injection.md)).
+
+**Skill**
+:   A package of instructions, and sometimes scripts, that extends what an agent can do.
+
+**Tier**
+:   LOW, MEDIUM, HIGH or CRITICAL: how much control a system needs, set by consequence and autonomy ([Risk Tiers](risk-tiers.md)).
+
+## AI assistance
+
+This site is written with AI assistance (Claude and ChatGPT) for drafting, structuring, research and the news research. The positions, the control design and the editorial judgement are the author's. The [Using AI as a Security Reviewer](ai-for-reviewers.md) page describes the same approach for reviewers.
+
+!!! info "References"
+    - [OWASP GenAI Security Project](https://genai.owasp.org/)
+    - [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework)
+    - [Source repository on GitHub](https://github.com/JonathanCGill/airuntimesecurity.io)
