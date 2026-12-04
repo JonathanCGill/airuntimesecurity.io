@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **SaaS, Copilots, Managed Platforms or Self-Hosted** (`deployment-models.md`). Explains how the same AI risks fall to different owners when AI is consumed inside SaaS, through copilots, on managed platforms such as Amazon Bedrock, or self-hosted, with a responsibility table, a five-step method for setting the posture per use case, and a new diagram `ai-deployment-models.svg`.
 - **Build and operate section, five pages.** `cloud-architecture.md` (AI gateway and model router, tool gateway, identity, network and logging on cloud platforms, with a new reference architecture diagram `ai-cloud-reference-architecture.svg`), `design-validation.md` (design manifests, policy as code, an AI reviewer in the pipeline, checking the running system against the approved design, simulated attacks), `guardrails-as-code.md` (versioned guardrails, attack and benign test suites, staged rollout, an emergency lane), `changing-live-systems.md` (evaluation gates, shadow and canary rollout, model pinning and retirement, degraded modes, a risk budget agreed with the business), and `defending-at-speed.md` (securing infrastructure and applications against attackers' AI agents, exploitation-led patching including AI components, and post-quantum cryptography migration). The design automation section of `ai-for-reviewers.md` now points to `design-validation.md`.
 
 ### Changed

@@ -12,7 +12,7 @@ Proportion is a control in its own right ([Principle 11](principles.md#p11)). Re
 
 ## Two questions
 
-Tier is set by the **use case**, not the model. The same model can power a LOW and a CRITICAL system.
+Tier is set by the **use case**, not the model or the product. The same model, or the same copilot, can power a LOW and a CRITICAL system. How the deployment model (SaaS, copilot, managed platform or self-hosted) changes who can implement each control is covered in [SaaS, Copilots, Managed Platforms or Self-Hosted](deployment-models.md).
 
 **1. What is the worst realistic consequence?**
 

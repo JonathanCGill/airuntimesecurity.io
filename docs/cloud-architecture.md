@@ -88,7 +88,7 @@ Most organisations end up with both: managed platform features as the baseline, 
 
 ## Shared responsibility
 
-The model provider secures the model service and its infrastructure. You remain responsible for what you send it, which models you allow, who can call them, what the application does with the output, what the agent can reach, and the logs. Read each provider's terms for data retention, training use, region and incident notification, and record the answers in the [supply chain](supply-chain.md) inventory.
+The model provider secures the model service and its infrastructure. You remain responsible for what you send it, which models you allow, who can call them, what the application does with the output, what the agent can reach, and the logs. Read each provider's terms for data retention, training use, region and incident notification, and record the answers in the [supply chain](supply-chain.md) inventory. How the split changes between SaaS features, copilots, managed platforms and self-hosted models is set out in [SaaS, Copilots, Managed Platforms or Self-Hosted](deployment-models.md).
 
 ## Questions for the review
 
