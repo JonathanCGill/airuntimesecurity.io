@@ -67,6 +67,14 @@ Eleven domains cover what agents do to data, to tools, to each other, and to the
 
     [:octicons-arrow-right-24: Open](comoverlay.md)
 
+-   **Formal Action Verification**
+
+    ---
+
+    Proving that agents cannot break hard rules across tools, permissions, network paths and delegations, and what that leaves for the Judge. Spans Execution Control and Identity & Access.
+
+    [:octicons-arrow-right-24: Open](formal-action-verification.md)
+
 -   **Supply Chain**
 
     ---
