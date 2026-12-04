@@ -52,33 +52,35 @@ What retiring it costs, and how to limit that:
 
 ## Target structure
 
-Seven sections, about 85 pages in the navigation, down from about 320 across both sites.
+Seven sections, about 75 pages in the navigation, down from about 320 across both sites.
 
 ### 1. Start (4 pages)
 
 | Page | Source |
 |---|---|
-| Where to begin | Merge `start` and `reading-paths`. One sequence: the argument, the principles, applying them in your framework, then the news |
+| Where to begin | Merge `start` and `reading-paths`. One sequence: the argument, the principles page, applying them in your framework, then the news |
 | Should you use AI? | Merge `should-you-use-ai`, SbD `how-to/should-you-use-ai`, `strategy/use-case-filter` |
 | AIRSLite: seven things before you ship | `minimum-viable-airs` |
 | FAQ | `faq`, rewritten around the principles-first position |
 
-### 2. Principles (10 short pages, new)
+### 2. Principles (1 page, new)
 
-Each page: the principle in one sentence, why it holds, what it looks like in practice, how to test you meet it, and where it appears in OWASP, NIST and ISO 42001. Under 1,000 words each. These fix the house position on the points the site review found contested, so they are written first.
+One page, about 2,000 words: the core principles of AI security, with runtime as the emphasis. Each principle gets a number, one sentence, a short paragraph on why it holds, one line on how to check you meet it, its OWASP, NIST and ISO 42001 references, a link to one supporting essay for depth, and a "Seen in the wild" count from the news. Numbered anchors (`#p5`) make each principle citable and give news verdicts a target. This page fixes the house position on the points the site review found contested, so it is written first.
 
-| # | Principle | Condensed from |
+| # | Principle | Drawn from |
 |---|---|---|
-| 1 | AI risk is managed while the system runs | `what-is-ai-runtime-security`, `insights/why-ai-security-is-a-runtime-problem`, `insights/why-guardrails-arent-enough` |
-| 2 | Layered controls: prevent, detect, decide, contain | `architecture`, `aso/index`, `core/controls` |
-| 3 | The judge detects, people decide | `insights/judge-detects-not-decides`, revised for agent actions |
-| 4 | Contain with infrastructure, not instructions | `insights/why-containment-beats-evaluation`, `insights/infrastructure-beats-instructions`, `constraining-agents`, SbD `core/injection-resistant-design` |
-| 5 | Declare intent, then check behaviour against it | `insights/containment-through-intent`, `insights/intent-versus-action`, `insights/the-intent-layer` |
+| 1 | Decide whether AI is the right tool before securing it | `should-you-use-ai`, `strategy/use-case-filter` |
+| 2 | Know what you deploy: the model, the data, the tools, and where each came from | SbD model selection and provenance pages, `insights/you-dont-know-what-youre-deploying` |
+| 3 | Prevention will fail, so manage the risk while the system runs | `what-is-ai-runtime-security`, `insights/why-ai-security-is-a-runtime-problem`, `insights/why-guardrails-arent-enough` |
+| 4 | Layer the controls: prevent, detect, decide, contain | `architecture`, `aso/index`, `core/controls` |
+| 5 | Contain with infrastructure, not instructions, and prove what you can before the action | `insights/why-containment-beats-evaluation`, `insights/infrastructure-beats-instructions`, SbD `core/injection-resistant-design`, `maso/controls/formal-action-verification` |
 | 6 | Every agent has its own identity, and authority does not pass down a chain | `insights/when-agents-talk-to-agents`, `insights/the-orchestrator-problem`, `core/iam-governance` |
-| 7 | Prove what you can before the action | `maso/controls/formal-action-verification` |
-| 8 | Know who can stop it, and what happens when they do | `pace-resilience`, PACE sections |
-| 9 | Controls scale with autonomy and consequence | `insights/risk-tier-is-use-case`, `core/risk-tiers`, MASO tiers |
-| 10 | People remain accountable | `insights/humans-remain-accountable` |
+| 7 | Declare intent, then check behaviour against it | `insights/containment-through-intent`, `insights/intent-versus-action` |
+| 8 | A model can flag; a rule or a person decides, and a person is accountable | `insights/judge-detects-not-decides` (revised for agent actions), `insights/humans-remain-accountable` |
+| 9 | Know who can stop it, and what happens when they do | `pace-resilience`, PACE sections |
+| 10 | Scale the controls to consequence and autonomy | `insights/risk-tier-is-use-case`, `core/risk-tiers`, MASO tiers |
+
+The supporting essays linked from the page stay in Analysis or the frozen reference; the page itself does not depend on them.
 
 ### 3. Apply (about 12 pages)
 
@@ -87,7 +89,7 @@ How to use the principles inside the reader's own framework and regulation.
 | Page | Source |
 |---|---|
 | Working within your organisation's framework | New. How to map the principles onto an existing control framework, find the gaps, and argue for the runtime ones |
-| The runtime checklist | `maso/essentials` rewritten as about 25 checks grouped by principle, each mapped to OWASP and NIST. No MASO IDs |
+| The runtime checklist | `maso/essentials` rewritten as about 25 checks grouped under the ten principles, each mapped to OWASP and NIST. No MASO IDs |
 | Regulation by region | New landing page. EU AI Act (from the crosswalk and risk tiering pages), UK, US federal and state, others. Points to the official text; says which principles each regime touches |
 | Standards at a glance | OWASP LLM and Agentic Top 10, NIST AI RMF, ISO 42001, CSA AICM, MAESTRO: what each is for and when to use it. Replaces the per-control crosswalks |
 | Risk classification | SbD `getting-started/risk-classification` reconciled with `core/risk-assessment` |
@@ -117,9 +119,9 @@ From `extensions/technical`: model-as-judge implementation, distill judge SLM, r
 
 ### 6. News and Analysis (the live section)
 
-- **News** keeps its current cadence. Verdict blocks change from "MASO verdict" with control IDs to **"Which principle would have stopped it"**, naming the principle, the specific failure point, and the matching OWASP or regulatory reference.
+- **News** keeps its current cadence. Verdict blocks change from "MASO verdict" with control IDs to **"Which principle would have stopped it"**, linking to the principle's anchor (for example `principles.md#p5`) and naming the specific failure point, and the matching OWASP or regulatory reference.
 - **Analysis**: `under-the-headlines` style pieces drawn from the news, plus about eight kept essays: `where-the-attacks-landed`, `the-verification-gap`, `the-mcp-problem`, `the-visibility-problem`, `the-flight-recorder-problem`, `the-evidence-gap`, `the-model-is-optional`, `walkthrough-chevrolet-1-dollar`.
-- Each principle page gets a **"Seen in the wild"** section built from the news, replacing the one on control pages.
+- The principles page shows a **"Seen in the wild"** count per principle, built from the news and linking to the matching entries, replacing the sections on control pages.
 
 ### 7. About (6 pages)
 
@@ -160,9 +162,9 @@ Out of the navigation and the build, moved to `archive/site-2026-12/` with full 
 | Phase | Work | Output |
 |---|---|---|
 | 0. Decide | Check analytics on both sites. Confirm: MASO retired and frozen, the judge position for agent actions, the principles' name | Confirmed page list |
-| 1. Principles | Write the 10 Principles pages | New section, live beside the old site |
+| 1. Principles | Write the one principles page | Live beside the old site |
 | 2. Import | Bring SbD content into this repository: Apply pages, AI for the Architect sources, archived build pages | Everything in one repository |
-| 3. News | Change the verdict format to principles, update `hooks/news.py` (scoreboard, "Seen in the wild" on principle pages), leave archived verdicts as they are | News running on the principles |
+| 3. News | Change the verdict format to principles, update `hooks/news.py` (scoreboard by principle, "Seen in the wild" counts on the principles page), leave archived verdicts as they are | News running on the principles |
 | 4. New sections | Write Apply, AI for the Security Architect, rewrite Start and Home | The new site |
 | 5. Prune and freeze | Move archived pages out, freeze MASO and the control pages with banners, add redirects, new navigation | Simplified site |
 | 6. Close SbD | Redirect the domain, archive the repository | One site |
