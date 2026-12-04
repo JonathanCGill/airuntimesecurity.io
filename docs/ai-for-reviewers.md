@@ -61,7 +61,7 @@ Ask which laws and standards are likely to apply given the jurisdictions, sector
 
 ### Finding and fixing vulnerabilities
 
-AI-assisted code review, fuzzing and testing let you find weaknesses in your own estate before attackers' agents do, and coding assistants can draft the fixes ([Defending at Machine Speed](defending-at-speed.md), [Patching and Cryptography](patching-and-crypto.md)).
+AI-assisted code review, fuzzing and testing let you find weaknesses in your own estate before attackers' agents do, and coding assistants can draft the fixes ([Defending at Machine Speed](defending-at-speed.md)).
 
 ### Monitoring and investigation
 

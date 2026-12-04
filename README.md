@@ -28,7 +28,7 @@ About twenty-five pages, built around [eleven principles](docs/principles.md):
 | [Threat modelling](docs/threat-modelling.md) | [Guardrails](docs/guardrails.md) | [Incidents and testing](docs/incident-response.md) | [About and maturity](docs/about.md) |
 | | [Data](docs/data.md), [Agent identity](docs/agent-identity.md), [Supply chain](docs/supply-chain.md) | | |
 
-**Build and operate:** [Architecting AI on cloud platforms](docs/cloud-architecture.md), [Validating designs with AI](docs/design-validation.md), [Automating guardrail changes](docs/guardrails-as-code.md), [Changing a live system](docs/changing-live-systems.md), [Defending at machine speed](docs/defending-at-speed.md), [Patching and post-quantum cryptography](docs/patching-and-crypto.md).
+**Build and operate:** [Architecting AI on cloud platforms](docs/cloud-architecture.md), [Validating designs with AI](docs/design-validation.md), [Automating guardrail changes](docs/guardrails-as-code.md), [Changing a live system](docs/changing-live-systems.md), [Defending at machine speed: patching and post-quantum cryptography](docs/defending-at-speed.md).
 
 Plus the [News](docs/news.md) page, updated continuously with AI security incidents and research, and the [incident tracker](docs/archive/maso/threat-intelligence/incident-tracker.md).
 

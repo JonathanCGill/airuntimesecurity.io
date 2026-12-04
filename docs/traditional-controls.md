@@ -110,7 +110,7 @@ Keep these in mind for each control below.
 - Marketplaces for skills and tool servers are a new distribution channel for malicious code, with installation often a single click.
 - Attackers' agents now turn published patches into working exploits within hours, so patch windows measured in weeks are too slow for exposed systems.
 
-**Go deeper:** [Supply Chain](supply-chain.md), [Patching and Post-Quantum Cryptography](patching-and-crypto.md), [Defending at Machine Speed](defending-at-speed.md).
+**Go deeper:** [Supply Chain](supply-chain.md), [Defending at Machine Speed: Exposure, Patching and Cryptography](defending-at-speed.md).
 
 ## 8. Incident response
 

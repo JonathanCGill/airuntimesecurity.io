@@ -104,11 +104,7 @@ search:
       </a>
       <a class="airs-card" href="defending-at-speed/">
         <p class="airs-card__title">Defending at machine speed</p>
-        <p class="airs-card__body">Shrink exposure, make stolen credentials worthless, contain automatically.</p>
-      </a>
-      <a class="airs-card" href="patching-and-crypto/">
-        <p class="airs-card__title">Patching and post-quantum crypto</p>
-        <p class="airs-card__body">Patch what is exposed and exploited first, and start the cryptography inventory now.</p>
+        <p class="airs-card__body">Shrink exposure, patch by exploitation, contain automatically, and start the post-quantum inventory now.</p>
       </a>
     </div>
   </div>
