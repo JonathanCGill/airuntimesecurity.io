@@ -78,6 +78,10 @@ Be explicit about this in any design review:
 
 That is why guardrails are layer one of four ([Principle 5](principles.md#p5)). What they miss is the job of [design against injection](prompt-injection.md), [limits on what the agent can do](limiting-agents.md), [monitoring](monitoring.md), and [the ability to stop it](stopping.md).
 
+## Keeping them current
+
+Guardrails go stale as attacks change and as the business changes. Manage them as code, test every change against both attacks and legitimate traffic, and roll changes out in stages: see [Automating Guardrail Changes](guardrails-as-code.md).
+
 ## Questions for the review
 
 - Which threats does each guardrail address, and at what tier depth?

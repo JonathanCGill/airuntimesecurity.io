@@ -59,26 +59,17 @@ It can also write the policy-as-code rules that check these on every change, whi
 
 Ask which laws and standards are likely to apply given the jurisdictions, sector and use case, which articles matter for this design, and what they require in practice. Then read the official text it points to ([Frameworks and Regulation](frameworks-and-regulation.md)). Models get dates and thresholds wrong, especially for regulation that changed recently.
 
+### Finding and fixing vulnerabilities
+
+AI-assisted code review, fuzzing and testing let you find weaknesses in your own estate before attackers' agents do, and coding assistants can draft the fixes ([Defending at Machine Speed](defending-at-speed.md)).
+
 ### Monitoring and investigation
 
 The same strength, reading a lot quickly and joining it up, is what makes AI useful in runtime monitoring and incident investigation: reading traces across agents, summarising what happened, and pointing to the anomaly ([Monitoring](monitoring.md)). The difference is that in a review, you are the person acting on the warning.
 
 ## Automating the repeatable part
 
-For organisations reviewing many AI systems, split design assurance into three layers:
-
-![Layered design assurance](images/design-assurance-layers.svg){ .arch-diagram }
-
-1. **Deterministic checks** that block the build. Keep a short, machine-readable **design manifest** next to each system's code, declaring its tier, session types and which Rule of Two properties each holds, models with pinned versions, and approved tools with hashes. Policy as code checks it on every change, for example: no session holds all three properties without an approval step; no unpinned model; no unapproved tool.
-2. **An AI reviewer** that reads the design, manifest and code, and reports findings. It advises; it does not approve.
-3. **A named person** who signs off, with depth set by tier.
-
-| Tier | Deterministic checks | AI reviewer | Person |
-|---|---|---|---|
-| **LOW** | Required, blocking | Every change | Spot checks |
-| **MEDIUM** | Required, blocking | Every change | Triages findings and signs off |
-| **HIGH** | Required, blocking | Input to review | Independent review and named sign-off |
-| **CRITICAL** | Required, blocking | Input to review | Independent review, sign-off, and a reviewer outside the delivery team |
+For organisations reviewing many AI systems, a review that happens once by a person reading documents does not keep up. Make the design machine-readable, let policy as code block what rules can state, run an AI reviewer on every significant change, and check the running system against what was approved. [Validating Designs with AI](design-validation.md) sets this out step by step.
 
 ## Securing your own AI tooling
 

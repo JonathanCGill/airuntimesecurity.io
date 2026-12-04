@@ -44,6 +44,8 @@ Every permission, tool and data source should trace back to a line in that docum
 - **Treat skills like tools.** Skills and plugins can run commands, register hooks or carry instructions. Approve them individually, pin their versions, and disable command execution for skills that do not need it.
 - **Review before adding.** Adding a tool, skill or MCP server widens the agent's reach. It should go through the same change process as a code release ([Supply Chain](supply-chain.md)).
 
+Where these limits sit in a cloud deployment, at the tool gateway and AI gateway, is set out in [Architecting AI on Cloud Platforms](cloud-architecture.md).
+
 ### 3. Sandboxes for agents that run code or browse
 
 Any agent that executes code, runs shell commands or operates a browser needs a sandbox:

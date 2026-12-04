@@ -46,7 +46,7 @@ Be clear-eyed about the weight to put on this guidance:
 
 Until December 2026 this site published the **AI Runtime Security (AIRS)** framework and its multi-agent extension, **MASO (Multi-Agent Security Operations)**, with numbered controls across eleven domains and three autonomy tiers. A companion site, *AI Secured by Design*, covered design-time security.
 
-The two have been merged into this site and cut down to about twenty pages, built around principles rather than a framework. The reasoning: an architect will use their own organisation's framework and the regulation where they operate before any external one, so what helps most is clear principles, practical review guidance, and a fast route to the authoritative sources.
+The two have been merged into this site and cut down to about twenty-five pages, built around principles rather than a framework. The reasoning: an architect will use their own organisation's framework and the regulation where they operate before any external one, so what helps most is clear principles, practical review guidance, and a fast route to the authoritative sources.
 
 The earlier content is kept, unmaintained, in the **[archive](archive/README.md)**, so links and citations keep working and the detail is there for anyone who wants it. The News page still references MASO controls in its verdicts for now.
 

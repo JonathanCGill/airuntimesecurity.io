@@ -18,7 +18,7 @@ As a security reviewer or architect, how do you secure AI that performs complex 
 
 ## What is on the site
 
-About twenty pages, built around [eleven principles](docs/principles.md):
+About twenty-five pages, built around [eleven principles](docs/principles.md):
 
 | Start | Prevent | Detect and respond | Apply |
 |---|---|---|---|
@@ -27,6 +27,8 @@ About twenty pages, built around [eleven principles](docs/principles.md):
 | [Risk tiers](docs/risk-tiers.md) | [Prompt injection](docs/prompt-injection.md) | [Stopping and falling back](docs/stopping.md) | [Frameworks and regulation](docs/frameworks-and-regulation.md) |
 | [Threat modelling](docs/threat-modelling.md) | [Guardrails](docs/guardrails.md) | [Incidents and testing](docs/incident-response.md) | [About and maturity](docs/about.md) |
 | | [Data](docs/data.md), [Agent identity](docs/agent-identity.md), [Supply chain](docs/supply-chain.md) | | |
+
+**Build and operate:** [Architecting AI on cloud platforms](docs/cloud-architecture.md), [Validating designs with AI](docs/design-validation.md), [Automating guardrail changes](docs/guardrails-as-code.md), [Changing a live system](docs/changing-live-systems.md), [Defending at machine speed: patching and post-quantum cryptography](docs/defending-at-speed.md).
 
 Plus the [News](docs/news.md) page, updated continuously with AI security incidents and research, and the [incident tracker](docs/archive/maso/threat-intelligence/incident-tracker.md).
 
