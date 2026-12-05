@@ -34,7 +34,7 @@ Plus the [News](docs/news.md) page, updated continuously with AI security incide
 
 ## The earlier framework
 
-Until December 2026 this repository published the AIRS framework and MASO (Multi-Agent Security Operations), and a companion site covered design-time security. Both have been consolidated here. The specific detail a reviewer needs has been folded into the current pages, and old URLs redirect to the page that now covers the topic.
+Until December 2026 this repository published the AIRS framework and MASO (Multi-Agent Security Operations), and a companion site covered design-time security. Both have been consolidated here. The specific detail a reviewer needs has been folded into the current pages, and old URLs redirect to the page that now covers the topic. The earlier content is kept, unmaintained and unpublished, in [`archive/airs-and-maso/`](archive/airs-and-maso/README.md) for anyone who clones the repository.
 
 ## Maturity
 

@@ -40,8 +40,6 @@ theme:
 
 hooks:
   - hooks/news.py
-  - hooks/maso_priorities.py
-  - hooks/archive_banner.py
 
 plugins:
   - search
@@ -52,6 +50,7 @@ plugins:
       type: date
   - redirects:
       redirect_maps:
+        archive/README.md: about.md
         ABOUT.md: about.md
         ARCHITECTURE.md: principles.md
         CHANGELOG.md: changelog.md
