@@ -36,6 +36,9 @@ Keep these in mind for each control below.
 - An agent is a new kind of identity. It is not a user and not a conventional service account, because it decides what to do with its access. Give each agent its own identity, never a shared one.
 - Least privilege has to be per task, not per application. An agent that needs to read one mailbox for one task should not hold access to every mailbox for every task.
 - Agents act on behalf of users. The question "whose authority is this action using?" needs an answer you can see in the logs.
+- Separate the control plane from the data plane: changing prompts, guardrails, model configuration and deployments needs privileged access with MFA, from separate network paths, and nothing in the runtime path can reach it.
+- **Customer-facing agents need the customer bound to the session.** Agent identity says which AI component is acting; the session binding says on whose behalf. Propagate the authenticated customer's identity into the agent session from your identity provider, scope write access to that customer's records ("customer 12345's cart", not "carts"), re-check identity per request at CRITICAL rather than once per session, provide a path to revoke a live agent session when an account is compromised, and make sure shared connection pools and caches cannot leak between customers.
+- **Bound sessions.** Give every agent session a maximum duration (for example 4 hours at HIGH, 30 minutes at CRITICAL), a token budget, an action limit and a declared task, data domain, tool subset and output type. Credentials expire with the session, and the agent cannot pivot to an unrelated task within it. Where it helps, grant capability progressively: read-only first, reversible writes after clean interactions, irreversible actions only with approval.
 
 **Go deeper:** [Agent Identity and Delegation](agent-identity.md).
 
@@ -48,6 +51,8 @@ Keep these in mind for each control below.
 - A secret the model can see can be talked out of it. Keep secrets out of prompts, context, tool results and model output entirely.
 - MCP client configuration files, agent settings and skill packages are new places for secrets to hide, and they are often committed to repositories.
 - Gateways and orchestrators tend to accumulate keys for every model provider and tool. Prefer brokering short-lived credentials per request over standing keys held centrally.
+- Scan model inputs and outputs, tool results, logs and judge data for credential formats: cloud provider keys (for example `AKIA...` and `AIza...`), model provider keys, JWT and bearer tokens, connection strings with passwords, private key headers, service account files, and high-entropy strings next to words such as password or token.
+- Any credential found in a context window, log, output, exported conversation or judge data is compromised. Revoke and reissue it automatically, deliver the replacement through the normal injection path, and tell the systems that accepted the old one.
 
 **Go deeper:** [Agent Identity and Delegation](agent-identity.md).
 
@@ -60,6 +65,19 @@ Keep these in mind for each control below.
 - Egress is now the main exfiltration path for prompt injection. A rendered image, a link preview, a webhook or a web search can carry data out. Restrict agent egress to named destinations.
 - Model endpoints, vector stores, tool servers and agent runtimes each need a zone, so that a compromised agent cannot reach the rest.
 - Agent sandboxes need network policy too. A code-executing agent with open internet access is a remote shell.
+
+A zone layout that works for most AI systems:
+
+| Zone | Contains | Rules |
+|---|---|---|
+| **Ingress** | API gateway, load balancer, web application firewall | The only zone users and applications reach; TLS, authentication, rate limits |
+| **Runtime** | Model endpoints, guardrail services, retrieval (read) | Reached only from ingress, through the guardrails |
+| **Evaluation** | Judge, monitoring agents, drift detection | Receives copies of traffic one way; cannot write back to runtime |
+| **Ingestion** | Document processing, embedding pipelines, retrieval (write) | Separate from runtime in both directions, so poisoned ingestion traffic cannot reach inference |
+| **Control plane** | Prompt, guardrail and model configuration; deployment pipelines | Privileged paths with MFA only; no route from runtime |
+| **Logging** | Log collection, storage, SIEM | Write-only for every other zone; no zone reads its own history |
+
+Make guardrail bypass impossible at the network layer, not just in application routing: the model endpoint must not be reachable from outside the runtime zone except through the guardrails, and an automated pipeline test should prove it. Run the judge on separate compute with separate credentials, receiving only the traffic it evaluates. Send all agent egress through a proxy that enforces an allow-list of declared destinations, HTTPS only on standard ports (no DNS tunnelling), per-destination rate limits, payload inspection for personal data and credentials at higher tiers, and logs every request with the agent's identity.
 
 **Go deeper:** [Limiting What an Agent Can Do](limiting-agents.md).
 
@@ -135,6 +153,21 @@ AI systems blur the line between the platform team, the application team and sec
 | Change management | Engineering governance | The application owner, for prompts, tools, skills and model versions |
 | Incident response | Security operations | The application owner, for the stop decision and the fallback |
 
+When something falls outside the AI controls, name the function that owns it. These are the owners the [News](news.md) page uses when an incident lands outside what the AI controls can stop:
+
+| Function | Owns |
+|---|---|
+| **The agent owner** | The agent's purpose, its tier, and the residual risk it accepts. Usually the business owner of the application |
+| **AI security** | The AI-specific controls: guardrails, judges, tool and egress policy, and checking the controls cover every path |
+| **Enterprise identity and platform security** | The identity provider, workload identities, secrets store and the credentials an agent is issued |
+| **Platform engineering** | The runtime, gateways, sandboxes, network paths and the tests that prove egress is closed |
+| **Security operations and endpoint security** | Detection, response and the endpoints, including developer machines that run coding agents |
+| **Vulnerability management and application security** | Patching, secret scanning, and the security of the code around the model |
+| **Data governance** | Classification, retention and the sources an AI system may read and write |
+| **Vendors and product security** | Bugs and defaults in the AI products and frameworks you buy or adopt. Your part is the decision to connect, and how fast you patch |
+| **Model providers** | Model behaviour, training data and the safeguards built into the model. Your part is the contract, the evaluations you run and the controls around the model |
+
+
 ## Questions for the review
 
 - Which of the eight controls does this system rely on, and does each already meet your organisation's standard?
@@ -143,10 +176,6 @@ AI systems blur the line between the platform team, the application team and sec
 - Is agent egress restricted to named destinations?
 - Are prompts, tool definitions and model versions under change control?
 - Will the SOC see AI-specific events, from platform sources?
-
-## Detail
-
-The earlier version of this site specified 85 infrastructure controls across these areas, with policy-as-code examples and platform patterns for AWS, Microsoft and Databricks. It is kept as a frozen reference: [Infrastructure controls](archive/infrastructure/README.md) and the [machine-readable catalogue](archive/infrastructure/catalog/README.md).
 
 !!! info "References"
     - [NIST Cybersecurity Framework 2.0](https://www.nist.gov/cyberframework)

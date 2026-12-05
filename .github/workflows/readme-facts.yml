@@ -1,8 +1,6 @@
 name: README facts
 
-# Fails when README figures (control counts, risks, scenarios, tests) drift
-# from the files that define them, or when a README link points nowhere.
-# Fix locally with: python .github/scripts/readme_facts.py --write
+# Fails when a README link points nowhere.
 
 on:
   pull_request:
@@ -21,5 +19,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.x"
-      - name: Check README figures and links
+      - name: Check README links
         run: python .github/scripts/readme_facts.py --check

@@ -16,15 +16,14 @@ You are updating the AI Runtime Security News page at `docs/news.md`.
 
 2. **Select** the 3 to 8 most significant items. Prioritise items that directly relate to runtime security (not training-time or general AI ethics unless they have runtime implications). Apply strict source quality filters (see below).
 
-3. **Decide the MASO verdict** for each item before writing it. Judge it for an organisation that has implemented the named controls as specified, and be conservative:
-   - Incidents and vulnerabilities get a **MASO verdict**:
+3. **Decide the verdict** for each item before writing it. Judge it for an organisation that has put the controls on this site in place as described, and be conservative:
+   - Incidents and vulnerabilities get a **verdict**:
      - `Prevented` (admonition type `success`): the named controls break the attack chain before harm.
      - `Contained` (`warning`): the first step still happens, but the controls limit what it reaches or stop it early.
-     - `Not prevented` (`danger`): MASO would not have stopped it. Say so plainly in the first sentence. Do not soften it, and do not list controls as if they would have helped when they would not.
-   - Research, guidance, reports, and product launches get a **MASO coverage** rating: `Covered` (`success`), `Partly covered` (`warning`), or `Not covered` (`danger`), depending on whether MASO already specifies what the item calls for.
-   - Only cite control IDs that exist in `docs/archive/maso/controls/*.md` (they are defined in table rows as `| **IA-2.7** Name |`). Read the control before citing it. Never invent a control.
-   - If an item reveals a gap that a later framework change closed, add a **Framework change** line.
-   - Every verdict ends with an **Owned by** line naming who owns what MASO does not cover. Use the functions in `docs/archive/core/scope-and-responsibilities.md` and link the matching anchor (`#vulnerability-management`, `#vendors`, `#enterprise-identity`, `#security-operations`, `#model-providers`, `#platform-engineering`, `#data-governance`, `#risk-and-compliance`), or `#roles` for the agent owner or AI security. Apply that page's three-question boundary test. If nobody owns the gap, write "Nobody yet. This is an open gap in MASO." rather than assigning it to someone it does not fit.
+     - `Not prevented` (`danger`): the controls would not have stopped it. Say so plainly in the first sentence. Do not soften it, and do not list controls as if they would have helped when they would not.
+   - Research, guidance, reports, and product launches get a **coverage** rating: `Covered` (`success`), `Partly covered` (`warning`), or `Not covered` (`danger`), depending on whether the controls on this site already do what the item calls for.
+   - Name each control in plain words and link it to the section of the site that describes it, for example `[Vaulted per-flow credential brokering](agent-identity.md#5-broker-credentials-instead-of-holding-them)`. Read the section before citing it. Never invent a control, never use control IDs, and never link into the repository archive.
+   - Every verdict ends with an **Owned by** line naming, in plain text, who owns what the controls do not cover. Use the functions in the owner table under "Who owns what" in `docs/traditional-controls.md`. If nobody owns the gap, write "Nobody yet. This is an open gap." rather than assigning it to someone it does not fit.
 
 4. **Write each entry** in this format, inserting new items directly after the `<!-- NEWS_START -->` marker. Existing entries remain; newest items go at the top:
 
@@ -35,26 +34,26 @@ You are updating the AI Runtime Security News page at `docs/news.md`.
 
 Summary of what happened or was published (2 to 4 sentences), with dates, versions, CVEs, and the people responsible.
 
-!!! danger "MASO verdict: Not prevented"
-    **MASO would not have prevented this.** One or two sentences saying why, in plain terms.
+!!! danger "Verdict: Not prevented"
+    **The controls would not have prevented this.** One or two sentences saying why, in plain terms.
 
-    | Failure point | MASO control | Effect |
+    | Failure point | Control | Effect |
     |---|---|---|
-    | What went wrong at this step | [IA-2.7 Vaulted per-flow credential brokering](archive/maso/controls/identity-and-access.md) | What the control does about it, honestly |
-    | Another step | None | Say "None" where no MASO control applies |
+    | What went wrong at this step | [Vaulted per-flow credential brokering](agent-identity.md#5-broker-credentials-instead-of-holding-them) | What the control does about it, honestly |
+    | Another step | None | Say "None" where no control applies |
 
-    **Not covered**: What MASO would not have caught, and where that belongs instead if known.
+    **Not covered**: What the controls would not have caught, and where that belongs instead if known.
 
-    **Owned by**: [Vulnerability management and application security](archive/core/scope-and-responsibilities.md#vulnerability-management).
+    **Owned by**: Vulnerability management and application security.
 
-**Framework relevance**: The fuller reasoning. Link the relevant emerging threat (`archive/maso/threat-intelligence/emerging-threats.md#et-...`), incident tracker entries, and insights pages.
+**Why it matters**: The fuller reasoning. Link the relevant threat in `threat-modelling.md#...` (the "Threats to plan for" section), entries in `incidents.md`, and the sections of the site that apply.
 
 **Source**: [Article title](https://example.com/article) &middot; [Second source](https://example.com)
 
 ---
 ```
 
-The verdict block is parsed at build time (`hooks/news.py`) to feed the home page, the control pages, and the Atom feed, so keep its shape exactly: the `!!!` line with `MASO verdict:` or `MASO coverage:`, a bold first sentence, the three-column table, and the **Not covered** line. Run `python .github/scripts/check-news.py` after editing; it must pass.
+The verdict block is parsed at build time (`hooks/news.py`) to feed the home page, the news page summaries, and the Atom feed, so keep its shape exactly: the `!!!` line with `Verdict:` or `Coverage:`, a bold first sentence, the three-column table with at least one linked control, the **Not covered** line and the **Owned by** line. Run `python .github/scripts/check-news.py` after editing; it must pass.
 
 ## Source quality
 
@@ -85,30 +84,26 @@ When summarising, stick to the facts. Do not editorialize or inflate the signifi
 - Use the exact tag names from the table in `docs/news.md`.
 - Always credit the people behind the work. Name researchers, authors, and teams responsible. For example: "Researchers at Trail of Bits, led by *Jane Smith*, found..." or "A paper by *Doe et al.* from Stanford..."
 
-## Framework reference
+## Site reference
 
-The AIRS framework has four core layers:
+The site is built around eleven principles (`docs/principles.md`): prevention will fail, so record everything; build on the traditional controls; contain with infrastructure, not instructions; every agent has its own identity; monitoring agents warn and judges decide; know who can stop it; scale the controls to consequence and autonomy.
 
-1. **Guardrails**: containment boundaries that block known-bad inputs/outputs (~10ms)
-2. **Judge**: Model-as-Judge evaluation for unknown-bad detection (~500ms to 5s)
-3. **Human Oversight**: escalation paths for ambiguous cases
-4. **Circuit Breaker**: stops all AI traffic on control failure (PACE methodology)
-
-Plus domain-specific controls: IAM, Agentic, MASO, Supply Chain, Multimodal, Memory & Context, Observability, Data Protection, Risk Tiers.
-
-Key framework pages to link to:
-- Architecture: `ARCHITECTURE.md`
-- Controls: `archive/core/controls.md`
-- Risk Tiers: `archive/core/risk-tiers.md`
-- Agentic: `archive/core/agentic.md`
-- Multi-Agent: `archive/core/multi-agent-controls.md`
-- MASO: `archive/maso/README.md`
-- Judge Assurance: `archive/core/judge-assurance.md`
-- IAM Governance: `archive/core/iam-governance.md`
-- Memory & Context: `archive/core/memory-and-context.md`
-- Supply Chain: `archive/maso/controls/supply-chain.md`
-- Observability: `archive/maso/controls/observability.md`
-- Data Protection: `archive/maso/controls/data-protection.md`
+Pages to link to (paths relative to `docs/`):
+- Principles: `principles.md`
+- Traditional controls and owners: `traditional-controls.md`
+- Threats to plan for: `threat-modelling.md`
+- Guardrails: `guardrails.md`
+- Prompt injection: `prompt-injection.md`
+- Limiting what an agent can do: `limiting-agents.md`
+- Agent identity and delegation: `agent-identity.md`
+- Data, memory and retrieval: `data.md`
+- Supply chain: `supply-chain.md`
+- Logging: `logging.md`
+- Monitoring agents and judges: `monitoring.md`
+- Stopping an agent: `stopping.md`
+- Incident response and red teaming: `incident-response.md`
+- Risk tiers: `risk-tiers.md`
+- Incident register: `incidents.md`
 
 ## After updating
 

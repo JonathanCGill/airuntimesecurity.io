@@ -36,6 +36,33 @@ Applications and infrastructure send security events to a central log platform. 
 | **Monitoring and judge results** | What was flagged or decided, and why |
 | **Outcome** | What changed in the world: records written, messages sent, payments made |
 
+Log a hash of the system prompt and keep the prompt itself in version control; never log credentials that appear in prompts. Expect volume: one agent task can produce thousands of tokens of logged content, so plan storage and query costs.
+
+For agents, each step in the chain gets its own entry, linked to the one before. A workable format:
+
+```json
+{
+  "trace_id": "tr-7f3c",
+  "chain_id": "ch-91a2",
+  "sequence": 4,
+  "timestamp": "2026-11-02T14:23:01.456Z",
+  "agent_id": "agent-refunds-01",
+  "on_behalf_of": "u-48213",
+  "action_type": "tool_call",
+  "tool": "payments.issue_refund",
+  "tool_parameters": {"order_id": "ORD-5521", "amount_gbp": 40},
+  "gateway_decision": "allowed",
+  "approval": "auto",
+  "monitor_flags": [],
+  "accountable_human": "owner-refunds",
+  "input_hash": "sha256:...",
+  "output_hash": "sha256:...",
+  "previous_entry_hash": "sha256:..."
+}
+```
+
+The `previous_entry_hash` field chains entries together so that a deleted or altered entry is detectable. The `accountable_human` field names who owns the workflow; a judge's approval does not replace it.
+
 Use one trace identifier from the first request to the last tool call, carried across agents. Standard tracing formats (for example OpenTelemetry, which has conventions for generative AI) make this far easier to join up across platforms.
 
 ## Where to record it
@@ -47,6 +74,16 @@ Record from sources the agent cannot shape:
 - the **identity provider** for tokens issued and exchanged;
 - the **systems of record** for what actually changed;
 - the **network** for egress.
+
+Joining AI logs with the rest of your security telemetry is where much of the value is:
+
+| AI event | Other telemetry | Together |
+|---|---|---|
+| Unusual prompts from a user | That user's device shows signs of compromise | A stolen session probing the AI |
+| Agent calls an unexpected external API | Network logs show data leaving | The agent used as an exfiltration channel |
+| Token use spikes | Cost alert | Injected content inflating context, or a runaway loop |
+| Judge flags responses guardrails passed | No guardrail blocks | A guardrail evasion technique to add to the rules |
+| System prompt hash changes | No matching change request | An unauthorised configuration change |
 
 Platform audit logs from AI providers and cloud services are a useful second source; check what they include and how long they are kept, because both vary. The agent's own narrative of its work is useful context, never the evidence.
 
@@ -66,10 +103,31 @@ This becomes the reference that [monitoring](monitoring.md) compares the logs ag
 ## Protect and keep the logs
 
 - Classify the logs at the classification of their content, and restrict access accordingly ([Data](data.md)).
-- Mask sensitive fields where the full text is not needed, but keep enough to reconstruct the decision.
-- Make logs append-only or immutable for HIGH and CRITICAL systems, so an attacker or a misbehaving agent cannot erase its tracks.
-- Set retention by tier and regulation. As a starting point: metadata for LOW, full content for a year at MEDIUM, longer and protected at HIGH and CRITICAL ([Risk Tiers](risk-tiers.md)).
-- Monitor for gaps. A source that stops sending is a lost control, not a quiet day.
+- **Redact as logs are written.** Detect personal data and secrets (names, emails, phone numbers, national IDs, card and account numbers) and replace them with consistent tokens such as `[PERSON_1]`, so a session still reads coherently. For HIGH and CRITICAL systems, keep an encrypted, unredacted copy for investigations, opened only with two approvals. Sample the logs periodically to check redaction works: personal data leaking into logs is itself a data protection incident.
+- **Make logs tamper-evident** for HIGH and CRITICAL systems: append-only storage, entries chained by hash, replicated to a separate failure domain. Store them where the AI system's identities cannot write, and give those identities no read access to past logs, so an attacker or a misbehaving agent cannot erase or study its tracks.
+- **Set retention by type and regulation.** Starting points, to adjust for your sector and privacy law:
+
+| Record | Keep for at least |
+|---|---|
+| Full model inputs and outputs | 90 days |
+| Metadata of model calls | 1 year |
+| Guardrail, judge and monitor decisions | 1 year |
+| Agent action chains and human decisions | 1 year |
+| Detected injection attempts | 2 years |
+| Access and configuration changes | 3 years |
+
+- **Monitor for gaps.** A source that stops sending is a lost control, not a quiet day.
+- **Know what the logs prove.** For EU AI Act high-risk systems, these records are the evidence for record-keeping (Article 12), human oversight (Article 14) and accuracy (Article 15) ([Frameworks and Regulation](frameworks-and-regulation.md)).
+
+### Baselines and when to alert
+
+Baseline the guardrail block rate per category, judge and monitor flag rates, response length, request topics, tool calls per task type, tokens per session and error rates. Typical starting thresholds, to tune on evidence:
+
+- guardrail block rate more than two standard deviations above the 7-day average: alert;
+- one user's token volume more than three standard deviations above normal: investigate;
+- an agent's tool calls more than twice the baseline for that task type: alert.
+
+Freeze baselines per release and approve changes to them, with a diff; a baseline that drifts quietly can absorb an attack. Look at 30- and 90-day trends at HIGH and above to catch drift too slow for a weekly view. At LOW tier, where there is no automated detection, have someone review a sample of actions weekly.
 
 ## Questions for the review
 
@@ -79,10 +137,8 @@ This becomes the reference that [monitoring](monitoring.md) compares the logs ag
 - Do the records come from the platform and systems of record, or only from the agent?
 - Is there a written description of expected behaviour that the logs can be compared against?
 - How are the logs protected, how long are they kept, and who is alerted if a source goes silent?
-
-## Detail
-
-The earlier version of this site went further on log formats, decision traces and expected telemetry: [Observability (MASO)](archive/maso/controls/observability.md), [Expected vs Real Monitoring](archive/maso/controls/comoverlay.md), [Logging and Observability (infrastructure)](archive/infrastructure/controls/logging-and-observability.md), [Runtime Telemetry Reference](archive/extensions/technical/runtime-telemetry-reference.md).
+- Is personal data redacted as logs are written, and is that checked?
+- Can any AI identity write to, delete or read back its own logs?
 
 !!! info "References"
     - [OpenTelemetry: Semantic conventions for generative AI](https://opentelemetry.io/docs/specs/semconv/gen-ai/)

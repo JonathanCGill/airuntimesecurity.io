@@ -30,11 +30,11 @@ About thirty pages covering the key topics of the main AI security frameworks (O
 
 **Build and operate:** [SaaS, copilots, platforms or self-hosted](docs/deployment-models.md), [Architecting AI on cloud platforms](docs/cloud-architecture.md), [Validating designs with AI](docs/design-validation.md), [Automating guardrail changes](docs/guardrails-as-code.md), [Changing a live system](docs/changing-live-systems.md), [Defending at machine speed: patching and post-quantum cryptography](docs/defending-at-speed.md).
 
-Plus the [News](docs/news.md) page, updated continuously with AI security incidents and research, and the [incident tracker](docs/archive/maso/threat-intelligence/incident-tracker.md).
+Plus the [News](docs/news.md) page, updated continuously with AI security incidents and research, and the [Incident Register](docs/incidents.md).
 
 ## The earlier framework
 
-Until December 2026 this repository published the AIRS framework and MASO (Multi-Agent Security Operations), and a companion site covered design-time security. Both have been consolidated here. The earlier content is kept, unmaintained, in [`docs/archive/`](docs/archive/README.md) so links and citations keep working.
+Until December 2026 this repository published the AIRS framework and MASO (Multi-Agent Security Operations), and a companion site covered design-time security. Both have been consolidated here. The specific detail a reviewer needs has been folded into the current pages, and old URLs redirect to the page that now covers the topic. The earlier content is kept, unmaintained and unpublished, in [`archive/airs-and-maso/`](archive/airs-and-maso/README.md) for anyone who clones the repository.
 
 ## Maturity
 

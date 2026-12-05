@@ -1,25 +1,27 @@
 """MkDocs hook: surface the news page across the site.
 
 docs/news.md is the only part of the site that changes every fortnight. Each
-entry carries a MASO verdict block:
+entry carries a verdict block:
 
-    !!! success "MASO verdict: Prevented"
-        **MASO would have prevented this.** One or two sentences.
+    !!! success "Verdict: Prevented"
+        **The controls would have prevented this.** One or two sentences.
 
-        | Failure point | MASO control | Effect |
+        | Failure point | Control | Effect |
         |---|---|---|
-        | ... | [IA-2.7 Vaulted per-flow credential brokering](maso/controls/identity-and-access.md) | ... |
+        | ... | [Vaulted per-flow credential brokering](agent-identity.md#5-broker-credentials-instead-of-holding-them) | ... |
 
-        **Not covered**: what MASO would not have caught.
+        **Not covered**: what the controls would not have caught.
 
-This hook parses those entries once per build and uses them to:
+        **Owned by**: the function that owns that gap.
+
+Each control is a link to the section of the site that describes it. This hook
+parses the entries once per build and uses them to:
 
 - replace `<!-- NEWS_LATEST -->` on the home page with the newest entries,
-- replace `<!-- NEWS_SCOREBOARD -->` on the news page with verdict counts,
-- replace `<!-- NEWS_BY_CONTROL -->` on validated-against.md with a control index,
+- replace the scoreline, scoreboard, top-controls and limits markers on the
+  news page,
 - add a "Read next" panel to each news entry, built from the site pages the
-  entry links to (threat pattern, insight articles, guides, then controls),
-- append a "Seen in the wild" section to each MASO control page,
+  entry links to (threats first, then guides, then controls),
 - write an Atom feed (`feed.xml`) with one entry per news item.
 
 Nothing here edits files in docs/; everything is applied to the page markdown
@@ -41,29 +43,23 @@ from markdown.extensions.toc import slugify
 log = logging.getLogger("mkdocs.hooks.news")
 
 NEWS_SRC = "news.md"
-CONTROLS_DIR = "archive/maso/controls/"
+THREATS_SRC = "threat-modelling.md"
 
 HEADING_RE = re.compile(r"^### (\d{4}-\d{2}-\d{2}): (.+?)\s*$")
 TAGS_RE = re.compile(r"^\*\*Tags\*\*:\s*(.+)$")
-VERDICT_RE = re.compile(r'^!!! (success|warning|danger) "MASO (verdict|coverage): ([^"]+)"\s*$')
-CONTROL_ID_RE = re.compile(r"\b((?:EC|SC|IA|OB|PG|AT|MC|DP|PA|OI|EI)-\d+\.\d+[a-z]?)\b")
-CONTROL_DEF_RE = re.compile(r"^\| \*\*([A-Z]{2}-\d+\.\d+[a-z]?)\*\* ([^|]+?)\s*\|", re.M)
+VERDICT_RE = re.compile(r'^!!! (success|warning|danger) "(Verdict|Coverage): ([^"]+)"\s*$')
 
 # Verdict type -> CSS modifier. The admonition type carries the meaning, the
 # label is shown as written so the wording stays the author's.
 VERDICT_CLASS = {"success": "good", "warning": "partial", "danger": "none"}
 
-SECTION_TITLE = "Seen in the wild"
-
 LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
 H1_RE = re.compile(r"^# (.+?)\s*$", re.M)
 FM_TITLE_RE = re.compile(r"\A---\n(?:.*\n)*?title:\s*(.+?)\s*\n(?:.*\n)*?---\n")
-ET_HEADING_RE = re.compile(r"^#{2,4} (ET-\d+): (.+?)\s*$", re.M)
-ET_SRC = "archive/maso/threat-intelligence/emerging-threats.md"
 
 # Pages a "Read next" panel never points to: the owner is already named in the
-# verdict, and the MASO overview is linked from the top of the page.
-NEXT_SKIP = {"archive/core/scope-and-responsibilities.md", "archive/maso/README.md"}
+# verdict, and the principles are linked from the top of the page.
+NEXT_SKIP = {"traditional-controls.md#who-owns-what", "principles.md"}
 
 
 @dataclass
@@ -77,17 +73,15 @@ class NewsItem:
     label: str = ""         # Prevented, Contained, Not prevented, Covered, ...
     bottom_line: str = ""   # first paragraph of the verdict block, plain text
     summary: str = ""       # first paragraph after the tags, plain text
-    controls: list[str] = field(default_factory=list)
-    owned_by: str = ""      # who owns what MASO does not cover, plain text
-    owner_anchor: str = ""  # anchor on the scope page for that owner, "" for an open gap
+    controls: list[tuple[str, str]] = field(default_factory=list)  # (label, page#anchor) from the verdict table
+    owned_by: str = ""      # who owns what the controls do not cover, plain text
     links: list[tuple[str, str]] = field(default_factory=list)  # (text, target) of internal links, in order
 
 
 _items: list[NewsItem] = []
-_control_pages: dict[str, str] = {}   # control id -> src_uri of the page defining it
-_control_names: dict[str, str] = {}
-_page_titles: dict[str, str] = {}     # src_uri -> H1, for pages news entries link to
-_et_titles: dict[str, str] = {}       # "ET-29" -> "Fully Autonomous Offensive Agents ..."
+_page_titles: dict[str, str] = {}     # src_uri -> title, for pages news entries link to
+_sections: dict[str, str] = {}        # "page.md#anchor" -> heading text
+_docs_dir: Path | None = None
 
 
 # ── parsing ────────────────────────────────────────────────────────────────
@@ -105,21 +99,18 @@ def heading_anchor(heading_text: str) -> str:
 
 
 def _finish_verdict(item: NewsItem, block: list[str]) -> None:
-    """Pull the bottom line and control IDs out of a verdict block's lines."""
+    """Pull the bottom line and the linked controls out of a verdict block's lines."""
     para: list[str] = []
     for line in block:
         if line.startswith("**Owned by**:"):
-            raw = line.split(":", 1)[1]
-            item.owned_by = _plain(raw)
-            m = re.search(r"scope-and-responsibilities\.md#([\w-]+)", raw)
-            item.owner_anchor = m.group(1) if m else ""
+            item.owned_by = _plain(line.split(":", 1)[1])
             continue
         if line.startswith("|"):
             cells = [c.strip() for c in line.strip().strip("|").split("|")]
             if len(cells) >= 2:
-                for cid in CONTROL_ID_RE.findall(cells[1]):
-                    if cid not in item.controls:
-                        item.controls.append(cid)
+                for text, target in LINK_RE.findall(cells[1]):
+                    if not target.startswith(("http", "#")) and target not in (t for _, t in item.controls):
+                        item.controls.append((_plain(text), target))
         elif not item.bottom_line:
             if line.strip():
                 para.append(line.strip())
@@ -186,7 +177,7 @@ def parse_news(text: str) -> list[NewsItem]:
         v = VERDICT_RE.match(line)
         if v:
             end_para()
-            item.vtype, item.kind, item.label = v.group(1), v.group(2), v.group(3).strip()
+            item.vtype, item.kind, item.label = v.group(1), v.group(2).lower(), v.group(3).strip()
             block = []
             continue
 
@@ -199,32 +190,40 @@ def parse_news(text: str) -> list[NewsItem]:
     return items
 
 
-def index_controls(docs_dir: Path) -> tuple[dict[str, str], dict[str, str]]:
-    pages, names = {}, {}
-    for path in sorted((docs_dir / CONTROLS_DIR).glob("*.md")):
-        src = f"{CONTROLS_DIR}{path.name}"
-        for cid, name in CONTROL_DEF_RE.findall(path.read_text(encoding="utf-8")):
-            pages.setdefault(cid, src)
-            names.setdefault(cid, name.strip())
-    return pages, names
+def index_sections(docs_dir: Path) -> dict[str, str]:
+    """Map "page.md#anchor" to its heading text for every heading in the site."""
+    out = {}
+    for path in docs_dir.rglob("*.md"):
+        src = path.relative_to(docs_dir).as_posix()
+        if src.startswith("archive/"):
+            continue
+        text = path.read_text(encoding="utf-8")
+        for m in re.finditer(r"^#{2,4} (.+?)\s*$", text, re.M):
+            heading = m.group(1)
+            explicit = re.search(r"\{\s*#([\w-]+)\s*\}\s*$", heading)
+            heading = re.sub(r"\s*\{[^}]*\}\s*$", "", heading)
+            anchor = explicit.group(1) if explicit else slugify(_plain(heading), "-")
+            out[f"{src}#{anchor}"] = _plain(heading)
+    return out
 
 
-def validate(items: list[NewsItem], control_pages: dict[str, str]) -> list[str]:
+def validate(items: list[NewsItem], docs_dir: Path) -> list[str]:
     problems = []
     for it in items:
         where = f"news item {it.date} '{it.title[:50]}'"
         if not it.label:
-            problems.append(f"{where}: no MASO verdict or coverage block")
+            problems.append(f"{where}: no verdict or coverage block")
             continue
         if not it.bottom_line:
             problems.append(f"{where}: verdict block has no bottom line")
         if not it.owned_by:
             problems.append(f"{where}: verdict block has no 'Owned by' line")
         if not it.controls:
-            problems.append(f"{where}: verdict table names no MASO control")
-        for cid in it.controls:
-            if cid not in control_pages:
-                problems.append(f"{where}: unknown control {cid}")
+            problems.append(f"{where}: verdict table links no control")
+        for _, target in it.controls:
+            page = target.partition("#")[0]
+            if page.startswith("archive/") or not (docs_dir / page).exists():
+                problems.append(f"{where}: control link to {target} is not a current page")
     return problems
 
 
@@ -232,12 +231,6 @@ def validate(items: list[NewsItem], control_pages: dict[str, str]) -> list[str]:
 
 def _fmt_date(d: date) -> str:
     return f"{d.day} {d.strftime('%b %Y')}"
-
-
-def _rel(from_src: str, to_src: str) -> str:
-    """Relative markdown link from one docs page to another."""
-    depth = from_src.count("/")
-    return "../" * depth + to_src
 
 
 def render_latest(items: list[NewsItem], count: int = 3) -> str:
@@ -268,7 +261,7 @@ def scoreline(items: list[NewsItem]) -> str:
     v, n, c, span = _verdict_summary(items)
     line = (
         f"Retrospective assessment of the {len(v)} incidents on the news page ({span}): "
-        f"MASO implemented as specified would have prevented {n['success']}, "
+        f"the controls on this site, in place as described, would have prevented {n['success']}, "
         f"contained {n['warning']}, and not prevented {n['danger']}."
     )
     if c:
@@ -294,30 +287,16 @@ def render_scoreboard(items: list[NewsItem]) -> str:
     if c:
         out += (
             f"\n\nA further {len(c)} entries are research, guidance, or product launches rather than "
-            "incidents. Those carry a **coverage** rating instead: whether MASO already specifies what "
-            "the item calls for."
+            "incidents. Those carry a **coverage** rating instead: whether the controls on this site already "
+            "do what the item calls for."
         )
     return out
-
-
-OWNER_LABELS = {
-    "vulnerability-management": "Vulnerability management and application security",
-    "vendors": "Vendors",
-    "enterprise-identity": "Enterprise identity and platform security",
-    "security-operations": "Security operations and endpoint security",
-    "model-providers": "Model providers",
-    "platform-engineering": "Platform engineering",
-    "data-governance": "Data governance",
-    "risk-and-compliance": "Risk, compliance, and legal",
-    "roles": "The agent owner or AI security",
-}
-SCOPE_SRC = "archive/core/scope-and-responsibilities.md"
 
 
 def render_scoreline_md(items: list[NewsItem]) -> str:
     v, n, c, span = _verdict_summary(items)
     out = (
-        f"Of the **{len(v)} incidents** on this page ({span}), MASO implemented as specified would have "
+        f"Of the **{len(v)} incidents** on this page ({span}), the controls on this site, in place as described, would have "
         f"**prevented {n['success']}** and **contained {n['warning']}**. "
         f"It would **not have prevented {n['danger']}**. These are retrospective assessments made "
         "from public reporting, not results from a deployment."
@@ -330,86 +309,93 @@ def render_scoreline_md(items: list[NewsItem]) -> str:
     return out
 
 
+def _section_label(target: str) -> str:
+    page = target.partition("#")[0]
+    title = _page_titles.get(page, page)
+    section = _sections.get(target)
+    return f"{title}: {section}" if section and "#" in target else title
+
+
 def render_top_controls(items: list[NewsItem], limit: int = 6) -> str:
+    """Count prevented and contained incidents by the section of the site each control links to."""
     counts: dict[str, int] = {}
     for it in items:
         if it.kind == "verdict" and it.vtype in ("success", "warning"):
-            for cid in it.controls:
-                counts[cid] = counts.get(cid, 0) + 1
-    top = sorted(counts.items(), key=lambda kv: (-kv[1], _control_sort_key(kv[0])))[:limit]
-    rows = []
-    for cid, n in top:
-        page = _control_pages.get(cid)
-        name = _control_names.get(cid, "")
-        label = f"[{cid} {name}]({page})" if page else cid
-        rows.append(f"| {label} | {n} |")
+            for target in {t for _, t in it.controls}:
+                counts[target] = counts.get(target, 0) + 1
+    top = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))[:limit]
+    rows = [f"| [{_md_escape(_section_label(t))}]({t}) | {n} |" for t, n in top]
     return "| Control | Incidents it prevented or contained |\n|---|---|\n" + "\n".join(rows)
 
 
 def _after_first_sentence(text: str) -> str:
-    """Drop the verdict sentence ("MASO would not have prevented this.") that the list already implies."""
+    """Drop the verdict sentence ("The controls would not have prevented this.") that the list already implies."""
     head, sep, rest = text.partition(". ")
     return rest if sep and rest else text
+
+
+def _owner(text: str) -> str:
+    """The first function named in an "Owned by" line, normalised."""
+    head = re.split(r"[.,;(]| and | for | at | as | who | which | through ", text, maxsplit=1)[0].strip()
+    head = {"The vendor": "Vendors and product security", "Vendors": "Vendors and product security",
+            "The model provider": "Model providers"}.get(head, head)
+    return head[:1].upper() + head[1:]
 
 
 def render_limits(items: list[NewsItem]) -> str:
     out = []
     missed = [i for i in items if i.kind == "verdict" and i.vtype == "danger"]
     if missed:
-        out.append("**Incidents MASO would not have prevented:**\n")
+        out.append("**Incidents the controls would not have prevented:**\n")
         out += [f"- [{_md_escape(i.title)}](#{i.anchor}). {_after_first_sentence(i.bottom_line)}" for i in missed]
         out.append("")
     gaps = [i for i in items if i.owned_by.startswith("Nobody yet")]
     if gaps:
-        out.append("**Open gaps in MASO itself**, where nobody owns the problem yet:\n")
+        out.append("**Open gaps**, where nobody owns the problem yet:\n")
         out += [f"- [{_md_escape(i.title)}](#{i.anchor})" for i in gaps]
         out.append("")
     owners: dict[str, int] = {}
     for it in items:
-        if it.owner_anchor:
-            owners[it.owner_anchor] = owners.get(it.owner_anchor, 0) + 1
+        if it.owned_by and not it.owned_by.startswith("Nobody yet"):
+            o = _owner(it.owned_by)
+            owners[o] = owners.get(o, 0) + 1
     if owners:
-        out.append("**Who owns what MASO does not cover**, across every entry on this page:\n")
+        out.append("**Who owns what the controls do not cover**, across every entry on this page "
+                   "(see [Who owns what](traditional-controls.md#who-owns-what)):\n")
         out.append("| Owner | Entries |\n|---|---|")
-        for anchor, n in sorted(owners.items(), key=lambda kv: -kv[1]):
-            label = OWNER_LABELS.get(anchor, anchor)
-            out.append(f"| [{label}]({SCOPE_SRC}#{anchor}) | {n} |")
+        for owner, n in sorted(owners.items(), key=lambda kv: (-kv[1], kv[0])):
+            out.append(f"| {owner} | {n} |")
     return "\n".join(out)
 
 
 def _next_links(it: NewsItem) -> list[tuple[str, str, str]]:
     """Pick the site pages most worth opening after reading an entry.
 
-    Returns (kind, label, target) in reading order: the threat pattern, then
-    insight articles, then guides, then the controls named in the verdict table.
+    Returns (kind, label, target) in reading order: the threats the entry
+    links to, then guides, then the controls named in the verdict table.
     """
-    threats, insights, guides = [], [], []
+    threats, guides = [], []
     seen: set[str] = set()
-    for text, target in it.links:
-        page, _, frag = target.partition("#")
-        if page in NEXT_SKIP or page.startswith(CONTROLS_DIR) or target in seen:
+    control_targets = {t for _, t in it.controls}
+    for _, target in it.links:
+        page = target.partition("#")[0]
+        if target in NEXT_SKIP or page in NEXT_SKIP or target in control_targets or page == NEWS_SRC:
             continue
-        if page == ET_SRC:
-            m = re.match(r"ET-\d+", _plain(text))
-            et = m.group(0) if m else ""
-            if not et or any(et == t[1].split(":")[0] for t in threats):
-                continue
-            seen.add(target)
-            threats.append(("Threat pattern", f"{et}: {_et_titles.get(et, _plain(text))}", target))
-            continue
-        if page.startswith("insights/") and page not in seen:
+        if page == THREATS_SRC and "#" in target:
+            if target not in seen:
+                seen.add(target)
+                threats.append(("Threat", _sections.get(target, _page_titles.get(page, page)), target))
+        elif page not in seen:
             seen.add(page)
-            insights.append(("Insight", _page_titles.get(page, _plain(text)), page))
-        elif page not in seen and not page.startswith("insights/"):
-            seen.add(page)
-            guides.append(("Guide", _page_titles.get(page, _plain(text)), target))
-    # One control per control page: several links to the same page add nothing.
+            guides.append(("Guide", _page_titles.get(page, page), target))
+    # One control per page: several links to the same page add nothing.
     controls, pages = [], set()
-    for cid in it.controls:
-        if cid in _control_pages and _control_pages[cid] not in pages:
-            pages.add(_control_pages[cid])
-            controls.append(("Control", f"{cid} {_control_names.get(cid, '')}".strip(), _control_pages[cid]))
-    picks = threats[:2] + insights[:2] + guides[:1]
+    for _, target in it.controls:
+        page = target.partition("#")[0]
+        if page not in pages:
+            pages.add(page)
+            controls.append(("Control", _section_label(target), target))
+    picks = threats[:2] + guides[:2]
     return picks + controls[: min(2, max(0, 5 - len(picks)))]
 
 
@@ -452,50 +438,6 @@ def add_next_panels(markdown: str, items: list[NewsItem]) -> str:
     return "\n".join(out)
 
 
-def render_control_section(page_src: str, page_controls: set[str], items: list[NewsItem]) -> str:
-    rows = []
-    for cid in sorted(page_controls, key=_control_sort_key):
-        for it in items:
-            if cid in it.controls:
-                link = f"{_rel(page_src, NEWS_SRC)}#{it.anchor}"
-                rows.append(
-                    f"| **{cid}** | [{_fmt_date(it.date)}: {_md_escape(it.title)}]({link}) | {it.label} |"
-                )
-    if not rows:
-        return ""
-    return (
-        f"## {SECTION_TITLE}\n\n"
-        "Recent incidents and research from the [news page]"
-        f"({_rel(page_src, NEWS_SRC)}) that cite a control on this page, with the verdict given there. "
-        "This list is generated from the news page at build time.\n\n"
-        "| Control | News item | Verdict |\n|---|---|---|\n" + "\n".join(rows) + "\n"
-    )
-
-
-def render_by_control(page_src: str, items: list[NewsItem]) -> str:
-    by: dict[str, list[NewsItem]] = {}
-    for it in items:
-        for cid in it.controls:
-            by.setdefault(cid, []).append(it)
-    rows = []
-    for cid in sorted(by, key=_control_sort_key):
-        page = _control_pages.get(cid)
-        name = _control_names.get(cid, "")
-        ctrl = f"[{cid} {name}]({_rel(page_src, page)})" if page else cid
-        refs = "<br>".join(
-            f"[{_fmt_date(i.date)}]({_rel(page_src, NEWS_SRC)}#{i.anchor}): {i.label}" for i in by[cid]
-        )
-        rows.append(f"| {ctrl} | {len(by[cid])} | {refs} |")
-    return "| Control | Items | News items and verdicts |\n|---|---|---|\n" + "\n".join(rows) + "\n"
-
-
-def _control_sort_key(cid: str):
-    prefix, num = cid.split("-")
-    major, minor = num.split(".")
-    minor_digits = re.match(r"\d+", minor).group(0)
-    return (prefix, int(major), int(minor_digits), minor)
-
-
 def _md_escape(text: str) -> str:
     return text.replace("|", "\\|").replace("[", "\\[").replace("]", "\\]")
 
@@ -507,7 +449,7 @@ def render_feed(items: list[NewsItem], site_url: str) -> str:
     for it in items:
         url = f"{base}news/#{it.anchor}"
         when = datetime(it.date.year, it.date.month, it.date.day, tzinfo=timezone.utc).isoformat()
-        prefix = "MASO verdict" if it.kind == "verdict" else "MASO coverage"
+        prefix = "Verdict" if it.kind == "verdict" else "Coverage"
         content = f"{prefix}: {it.label}. {it.bottom_line}\n\n{it.summary}"
         entries.append(
             "  <entry>\n"
@@ -524,7 +466,7 @@ def render_feed(items: list[NewsItem], site_url: str) -> str:
         '<?xml version="1.0" encoding="utf-8"?>\n'
         '<feed xmlns="http://www.w3.org/2005/Atom">\n'
         "  <title>AI Runtime Security News</title>\n"
-        "  <subtitle>Agentic AI incidents and research, each checked against the MASO controls.</subtitle>\n"
+        "  <subtitle>Agentic AI incidents and research, each checked against the controls on this site.</subtitle>\n"
         f'  <link href="{base}news/"/>\n'
         f'  <link rel="self" href="{base}feed.xml"/>\n'
         f"  <id>{base}news/</id>\n"
@@ -537,22 +479,18 @@ def render_feed(items: list[NewsItem], site_url: str) -> str:
 # ── mkdocs events ──────────────────────────────────────────────────────────
 
 def on_config(config, **kwargs):
-    global _items, _control_pages, _control_names
+    global _items, _sections
     docs_dir = Path(config["docs_dir"])
     news_path = docs_dir / NEWS_SRC
-    _control_pages, _control_names = index_controls(docs_dir)
     _page_titles.clear()
-    _et_titles.clear()
     for path in docs_dir.rglob("*.md"):
         text = path.read_text(encoding="utf-8")
         m = FM_TITLE_RE.match(text) or H1_RE.search(text)
         if m:
-            _page_titles[path.relative_to(docs_dir).as_posix()] = _plain(m.group(1))
-    et_path = docs_dir / ET_SRC
-    if et_path.exists():
-        _et_titles.update(dict(ET_HEADING_RE.findall(et_path.read_text(encoding="utf-8"))))
+            _page_titles[path.relative_to(docs_dir).as_posix()] = _plain(m.group(1).strip('"'))
+    _sections = index_sections(docs_dir)
     _items = parse_news(news_path.read_text(encoding="utf-8")) if news_path.exists() else []
-    for problem in validate(_items, _control_pages):
+    for problem in validate(_items, docs_dir):
         log.warning(problem)
     if _items:
         config["extra"]["news_latest"] = _items[0].date.isoformat()
@@ -576,20 +514,6 @@ def on_page_markdown(markdown, page, config, files, **kwargs):
         ):
             markdown = markdown.replace(marker, render(_items))
         return add_next_panels(markdown, _items)
-
-    if src == "archive/validated-against.md" and "<!-- NEWS_BY_CONTROL -->" in markdown:
-        return markdown.replace("<!-- NEWS_BY_CONTROL -->", render_by_control(src, _items))
-
-    if src.startswith(CONTROLS_DIR):
-        defined = {cid for cid, page_src in _control_pages.items() if page_src == src}
-        section = render_control_section(src, defined, _items)
-        if not section:
-            return markdown
-        marker = '\n!!! info "References"'
-        pos = markdown.rfind(marker)
-        if pos == -1:
-            return markdown.rstrip() + "\n\n" + section
-        return markdown[:pos].rstrip() + "\n\n" + section + "\n" + markdown[pos:]
 
     return markdown
 

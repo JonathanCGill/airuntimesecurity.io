@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Fail if any news item is missing its MASO verdict block or cites an unknown control.
+"""Fail if any news item is missing its verdict block or links a control to a page that does not exist.
 
 Uses the same parser as the MkDocs hook (hooks/news.py), so what passes here is
-what the home page, control pages, and feed will render.
+what the home page, news page, and feed will render.
 """
 
 import sys
@@ -17,8 +17,7 @@ import news  # noqa: E402
 def main() -> int:
     docs = ROOT / "docs"
     items = news.parse_news((docs / "news.md").read_text(encoding="utf-8"))
-    pages, _ = news.index_controls(docs)
-    problems = news.validate(items, pages)
+    problems = news.validate(items, docs)
     for problem in problems:
         print(f"ERROR: {problem}")
     if not problems:
