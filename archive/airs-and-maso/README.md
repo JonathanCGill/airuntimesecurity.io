@@ -14,7 +14,7 @@ cd airuntimesecurity.io/archive/airs-and-maso
 
 The pages are Markdown and read directly on GitHub or in any editor. Links between archived pages, and to the images and PDFs in `images/` and `downloads/`, resolve within this folder. Links to the current guidance point into `docs/`.
 
-Also here: `MASO-CONTROL-AUDIT.md` (the control index), `maso-mas-trm.md` (the MAS TRM crosswalk), `CHANGELOG-before-2026-12.md` (the change history of the framework), and `tooling/` (the build hooks, PDF config and catalog script the old site used; they are kept for reference and are not wired into anything).
+Also here: `MASO-CONTROL-AUDIT.md` (the control index), `maso-mas-trm.md` (the MAS TRM crosswalk), `CHANGELOG-before-2026-12.md` (the change history of the framework), `sdk-package/` (the reference Python SDK: code, tests, examples and `pyproject.toml`), and `tooling/` (the build hooks, PDF config and catalog script the old site used; they are kept for reference and are not wired into anything).
 
 The current guidance starts at [the home page](../../docs/README.md) and [the principles](../../docs/principles.md).
 

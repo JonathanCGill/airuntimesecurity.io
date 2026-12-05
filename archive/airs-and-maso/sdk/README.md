@@ -4,6 +4,9 @@ description: Overview of the AIRS Python SDK, a model-agnostic reference impleme
 
 # AIRS Python SDK
 
+!!! info "Where the code is"
+    The SDK code, tests and examples are in [`../sdk-package/`](../sdk-package/README.md). Run the commands on these pages from that folder.
+
 **Turn the framework into running code.**
 
 ## Purpose

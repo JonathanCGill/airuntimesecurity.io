@@ -50,7 +50,7 @@ The two have been merged into this site and cut down to about thirty pages, buil
 
 The specific detail a reviewer needs from the earlier pages, such as credential lifetimes, delegation rules, monitoring profiles, threat descriptions and the incident record, has been folded into the current pages. Old URLs redirect to the page that now covers the topic.
 
-The earlier framework is no longer published, but it is kept, unmaintained, in the repository under `archive/airs-and-maso/`: the MASO control domains, tiers, red-team playbook and threat intelligence, the AIRS core pages, insights, infrastructure controls, the SDK documentation, the PDFs and the change history. If you want it, clone the repository:
+The earlier framework is no longer published, but it is kept, unmaintained, in the repository under `archive/airs-and-maso/`: the MASO control domains, tiers, red-team playbook and threat intelligence, the AIRS core pages, insights, infrastructure controls, the PDFs, the change history, and the reference Python SDK with its code, tests and examples (`sdk-package/`). If you want it, clone the repository:
 
 ```bash
 git clone https://github.com/JonathanCGill/airuntimesecurity.io.git

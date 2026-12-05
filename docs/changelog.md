@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
-- **Earlier framework moved out of the site.** The earlier pages, their images and PDFs, the control audit, the MAS TRM crosswalk, the build hooks for control priorities and archive banners, the PDF build and the catalog script now live unpublished in the repository archive (see [About](about.md#the-earlier-framework)). Before that, the specific detail reviewers need was folded into the current pages, the incident tracker became `incidents.md`, and News verdicts were relinked to the sections that describe each control. Old URLs redirect to the current page for the topic.
+- **Earlier framework moved out of the site.** The earlier pages, their images and PDFs, the control audit, the MAS TRM crosswalk, the build hooks for control priorities and archive banners, the PDF build, the catalog script and the reference Python SDK (code, tests, examples and `pyproject.toml`) now live unpublished in the repository archive (see [About](about.md#the-earlier-framework)). Before that, the specific detail reviewers need was folded into the current pages, the incident tracker became `incidents.md`, and News verdicts were relinked to the sections that describe each control. Old URLs redirect to the current page for the topic.
 - Every page now uses the home page's warm paper background. Material's default scheme had been resetting documentation pages to white. Diagrams are framed as cards on the paper.
 
 ### Added
