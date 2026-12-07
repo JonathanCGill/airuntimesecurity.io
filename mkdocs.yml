@@ -40,6 +40,7 @@ theme:
 
 hooks:
   - hooks/news.py
+  - hooks/sitemap.py
 
 plugins:
   - search
